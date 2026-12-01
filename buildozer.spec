@@ -36,6 +36,10 @@ android.api = 33
 android.minapi = 26
 android.accept_sdk_license = True
 android.archs = arm64-v8a
+
+# Kunci versi toolchain agar build stabil (lihat .github/workflows/build-apk.yml)
+p4a.branch = v2024.01.21
+android.ndk = 25b
 android.allow_backup = True
 android.debug_artifact = apk
 android.release_artifact = apk

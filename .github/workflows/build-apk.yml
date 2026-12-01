@@ -23,19 +23,31 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-
-      # Memakai Docker image resmi Buildozer (versi Python/pip/Cython/NDK sudah dikunci agar cocok).
-      # Ini menghindari masalah "capture_logging / pip terlalu baru" saat Buildozer dipasang manual.
-      - name: Build APK debug
-        uses: ArtemSBulgakov/buildozer-action@v1
-        id: buildozer
+      - uses: actions/setup-python@v5
         with:
-          command: buildozer android debug
-          repository_root: .
-
-      - name: Unggah APK
-        uses: actions/upload-artifact@v4
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Pasang dependensi sistem
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip autoconf automake libtool libltdl-dev pkg-config \
+            zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev
+      # Versi dikunci: Buildozer 1.5.0 + python-for-android v2024.01.21 (Python 3.11, NDK 25b).
+      # p4a versi terbaru (master) memakai Python 3.14 dan gagal dengan galat pip "capture_logging".
+      - name: Pasang Buildozer
+        run: pip install "buildozer==1.5.0" "cython<3.0" "setuptools<71"
+      - name: Cache Buildozer
+        uses: actions/cache@v4
+        with:
+          path: ~/.buildozer
+          key: buildozer-p4a2024-${{ hashFiles('buildozer.spec') }}
+      - name: Build APK debug
+        run: yes | buildozer -v android debug
+      - uses: actions/upload-artifact@v4
         with:
           name: genta-waktu-apk
-          path: ${{ steps.buildozer.outputs.filename }}
+          path: bin/*.apk
           if-no-files-found: error

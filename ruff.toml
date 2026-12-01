@@ -1,0 +1,16 @@
+line-length = 130
+
+[lint]
+select = ["E", "F", "W", "I"]
+# gaya ringkas dipakai di skrip uji & data (beberapa pernyataan per baris, lambda bernama)
+ignore = ["E702", "E731", "E741"]
+
+[lint.per-file-ignores]
+# baris data (SVG, katalog nada) dan skrip uji dengan JavaScript sebaris
+"tools/ikon.py" = ["E501"]
+"tools/maskot.py" = ["E501"]
+"tools/generate_assets.py" = ["E501"]
+"tools/nada_daerah.py" = ["E501", "E731"]
+"tools/pemandangan.py" = ["E501", "E702", "E231", "E401"]
+"gentawaktu/core/catalog.py" = ["E501"]
+"tests/*" = ["E501"]

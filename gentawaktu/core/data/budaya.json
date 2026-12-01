@@ -1,0 +1,1197 @@
+{
+ "kategori": {
+  "musik": "Alat Musik",
+  "tari": "Tarian",
+  "bahasa": "Bahasa & Aksara",
+  "kuliner": "Kuliner",
+  "rumah": "Rumah Adat",
+  "cerita": "Cerita Rakyat",
+  "main": "Permainan Tradisional",
+  "lain": "Kriya & Tradisi Lain"
+ },
+ "pulau": [
+  "Sumatra",
+  "Jawa",
+  "Bali & Nusa Tenggara",
+  "Kalimantan",
+  "Sulawesi",
+  "Maluku & Papua",
+  "Lintas daerah"
+ ],
+ "portal": {
+  "t": "Portal Warisan Budaya Takbenda Indonesia",
+  "u": "https://warisanbudaya.kemdikbud.go.id/"
+ },
+ "entri": [
+  {
+   "id": "angklung",
+   "k": "musik",
+   "p": "Jawa",
+   "n": "Angklung",
+   "d": "Sunda, Jawa Barat dan Banten",
+   "r": "Alat musik bambu yang digoyang. Satu angklung umumnya berbunyi satu nada, jadi lagu dimainkan bersama-sama.",
+   "i": [
+    "Angklung terdiri dari dua sampai empat tabung bambu yang digantung pada rangka bambu dan diikat rotan. Saat digoyang, tabung-tabungnya berbunyi.",
+    "Karena tiap angklung umumnya hanya menghasilkan satu nada, sebuah lagu dimainkan beramai-ramai: setiap pemain memegang nadanya sendiri. Itu sebabnya angklung lekat dengan nilai kerja sama dan saling menghargai.",
+    "Angklung tradisional memakai tangga nada pentatonis. Pada 1938, Daeng Soetigna membuat angklung bertangga nada diatonis yang dikenal sebagai angklung padaeng."
+   ],
+   "f": "Angklung masuk Daftar Representatif Warisan Budaya Takbenda UNESCO pada 2010.",
+   "s": {
+    "t": "UNESCO: Indonesian Angklung",
+    "u": "https://ich.unesco.org/en/RL/00393"
+   },
+   "q": [
+    "Bagaimana cara memainkan angklung?",
+    "Digoyangkan",
+    "Ditiup",
+    "Dipetik",
+    "Digesek"
+   ]
+  },
+  {
+   "id": "gamelan",
+   "k": "musik",
+   "p": "Jawa",
+   "n": "Gamelan",
+   "d": "Jawa, Bali, Sunda, Lombok, dan daerah lain",
+   "r": "Orkestra tradisional yang didominasi alat musik pukul seperti gong, saron, bonang, dan kendang.",
+   "i": [
+    "Gamelan adalah sebutan untuk orkestra tradisional Indonesia sekaligus seperangkat alat musiknya: gong, bonang, saron, kendang, hingga suling dan rebab.",
+    "Gamelan berpusat di Jawa Tengah, Yogyakarta, Jawa Timur, dan Bali, lalu menyebar ke banyak provinsi lain. Gamelan Jawa, Bali, Sunda, dan Lombok punya karakter masing-masing.",
+    "Bermain gamelan menuntut pemain saling mendengarkan, karena setiap alat mengisi bagian yang berbeda dari satu gending."
+   ],
+   "f": "Gamelan masuk Daftar Representatif Warisan Budaya Takbenda UNESCO pada 2021.",
+   "s": {
+    "t": "UNESCO: Gamelan",
+    "u": "https://ich.unesco.org/en/RL/gamelan-01607"
+   },
+   "q": [
+    "Gamelan paling tepat disebut sebagai...",
+    "Orkestra yang didominasi alat musik pukul",
+    "Alat musik tiup tunggal",
+    "Tarian berpasangan",
+    "Jenis kain tradisional"
+   ]
+  },
+  {
+   "id": "kolintang",
+   "k": "musik",
+   "p": "Sulawesi",
+   "n": "Kolintang",
+   "d": "Minahasa, Sulawesi Utara",
+   "r": "Deretan bilah kayu dengan panjang berbeda yang dipukul hingga menghasilkan nada.",
+   "i": [
+    "Kolintang adalah alat musik pukul dari Minahasa. Bilah-bilah kayunya disusun dari yang panjang ke yang pendek; makin pendek bilahnya, makin tinggi nadanya.",
+    "Kolintang biasanya dimainkan dalam ansambel beberapa pemain untuk mengiringi lagu daerah maupun lagu populer."
+   ],
+   "f": "Kolintang diakui UNESCO pada 2024 bersama balafon dari Mali, Burkina Faso, dan Pantai Gading, sesama alat musik bilah kayu.",
+   "s": {
+    "t": "UNESCO: Balafon dan Kolintang",
+    "u": "https://ich.unesco.org/en/RL/cultural-practices-and-expressions-linked-to-balafon-and-kolintang-in-mali-burkina-faso-cote-d-ivoire-and-indonesia-02131"
+   },
+   "q": [
+    "Kolintang berasal dari daerah...",
+    "Minahasa, Sulawesi Utara",
+    "Gayo, Aceh",
+    "Pulau Rote, NTT",
+    "Toraja, Sulawesi Selatan"
+   ]
+  },
+  {
+   "id": "sasando",
+   "k": "musik",
+   "p": "Bali & Nusa Tenggara",
+   "n": "Sasando",
+   "d": "Pulau Rote, Nusa Tenggara Timur",
+   "r": "Alat musik petik bertabung bambu, dikelilingi wadah anyaman daun lontar sebagai penguat suara.",
+   "i": [
+    "Sasando dimainkan dengan cara dipetik. Dawai-dawainya direntangkan mengelilingi sebuah tabung bambu.",
+    "Tabung itu dikelilingi wadah setengah lingkaran dari anyaman daun lontar yang memantulkan dan menguatkan suara."
+   ],
+   "q": [
+    "Bagian sasando yang terbuat dari anyaman daun lontar berfungsi untuk...",
+    "Menguatkan suara",
+    "Menjadi tempat duduk pemain",
+    "Menghias kepala penari",
+    "Menyimpan dawai cadangan"
+   ]
+  },
+  {
+   "id": "saman",
+   "k": "tari",
+   "p": "Sumatra",
+   "n": "Tari Saman",
+   "d": "Masyarakat Gayo, Aceh",
+   "r": "Tari berbaris rapat sambil duduk berlutut, dengan tepukan tangan dan dada yang cepat dan serempak.",
+   "i": [
+    "Tari Saman adalah bagian dari warisan budaya masyarakat Gayo di Aceh. Para penari duduk di atas tumit atau berlutut dalam barisan yang rapat.",
+    "Gerakannya berupa tepukan tangan, dada, dan paha, ayunan badan, serta gerak kepala yang serempak, diiringi syair. Syairnya bisa berisi nasihat, keagamaan, romantis, atau jenaka.",
+    "Secara tradisi, Saman ditarikan oleh anak laki-laki dan pemuda."
+   ],
+   "f": "Tari Saman masuk Daftar Warisan Budaya Takbenda UNESCO yang Memerlukan Pelindungan Mendesak pada 2011.",
+   "s": {
+    "t": "UNESCO: Saman dance",
+    "u": "https://ich.unesco.org/en/RL/saman-dance-00509"
+   },
+   "q": [
+    "Dalam posisi apa Tari Saman umumnya ditarikan?",
+    "Duduk berlutut dalam barisan rapat",
+    "Berdiri di atas egrang",
+    "Berpasangan sambil berputar",
+    "Sambil membawa piring di telapak tangan"
+   ]
+  },
+  {
+   "id": "reog",
+   "k": "tari",
+   "p": "Jawa",
+   "n": "Reog Ponorogo",
+   "d": "Ponorogo, Jawa Timur",
+   "r": "Seni pertunjukan dengan topeng raksasa Dadak Merak: kepala harimau berhias bulu merak.",
+   "i": [
+    "Reog Ponorogo adalah seni tari-drama yang memadukan tari, musik, kostum, dan cerita rakyat. Ikon utamanya adalah Dadak Merak, topeng besar berbentuk kepala harimau berhias bulu merak.",
+    "Reog ditampilkan pada banyak kesempatan, seperti upacara bersih desa, pernikahan, hari besar keagamaan, dan hari nasional."
+   ],
+   "f": "Reog Ponorogo masuk Daftar Warisan Budaya Takbenda UNESCO yang Memerlukan Pelindungan Mendesak pada 2024.",
+   "s": {
+    "t": "UNESCO: Reog Ponorogo performing art",
+    "u": "https://ich.unesco.org/en/USL/01969"
+   },
+   "q": [
+    "Topeng besar yang menjadi ikon Reog Ponorogo disebut...",
+    "Dadak Merak",
+    "Barong Ket",
+    "Ondel-ondel",
+    "Topeng Sidakarya"
+   ]
+  },
+  {
+   "id": "piring",
+   "k": "tari",
+   "p": "Sumatra",
+   "n": "Tari Piring",
+   "d": "Minangkabau, Sumatera Barat",
+   "r": "Penari bergerak lincah sambil menyeimbangkan piring di telapak tangan.",
+   "i": [
+    "Dalam Tari Piring, penari membawa piring di kedua telapak tangan dan mengayunkannya dengan gerakan cepat tanpa menjatuhkannya.",
+    "Tarian ini berasal dari Minangkabau dan sering ditampilkan pada acara adat dan penyambutan tamu."
+   ],
+   "q": [
+    "Benda apa yang dibawa di telapak tangan dalam tarian khas Minangkabau ini?",
+    "Piring",
+    "Kipas",
+    "Selendang",
+    "Payung"
+   ]
+  },
+  {
+   "id": "bahasa718",
+   "k": "bahasa",
+   "p": "Lintas daerah",
+   "n": "718 Bahasa Daerah",
+   "d": "Seluruh Indonesia",
+   "r": "Indonesia punya ratusan bahasa daerah. Badan Bahasa telah memetakan 718 di antaranya.",
+   "i": [
+    "Badan Pengembangan dan Pembinaan Bahasa memetakan 718 bahasa daerah di Indonesia hingga Oktober 2019, belum termasuk ratusan dialeknya.",
+    "Banyak bahasa daerah kini terancam karena makin jarang diwariskan ke anak-anak. Menyapa dengan bahasa daerah di rumah adalah salah satu cara sederhana untuk menjaganya."
+   ],
+   "f": "Badan Bahasa mencatat 718 bahasa daerah di Indonesia yang telah dipetakan hingga Oktober 2019.",
+   "s": {
+    "t": "Badan Bahasa: Peta Bahasa",
+    "u": "https://petabahasa.kemdikbud.go.id/"
+   },
+   "q": [
+    "Berapa bahasa daerah di Indonesia yang telah dipetakan Badan Bahasa?",
+    "718",
+    "34",
+    "150",
+    "1.340"
+   ]
+  },
+  {
+   "id": "krama",
+   "k": "bahasa",
+   "p": "Jawa",
+   "n": "Unggah-ungguh Basa Jawa",
+   "d": "Jawa Tengah, Yogyakarta, dan Jawa Timur",
+   "r": "Bahasa Jawa punya tingkat tutur: ngoko untuk yang akrab, krama untuk yang dihormati.",
+   "i": [
+    "Dalam bahasa Jawa, pilihan kata menyesuaikan lawan bicara. Ngoko dipakai dengan teman sebaya atau yang lebih muda, sedangkan krama dipakai untuk orang yang lebih tua atau dihormati.",
+    "Contohnya, kata \"makan\" bisa menjadi mangan (ngoko), nedha (krama), atau dhahar (krama inggil, untuk menghormati orang lain).",
+    "Sapaan \"Sugeng enjing\" yang muncul di aplikasi ini berarti \"selamat pagi\"."
+   ],
+   "q": [
+    "Tingkat tutur bahasa Jawa untuk menghormati orang yang lebih tua disebut...",
+    "Krama",
+    "Ngoko",
+    "Pantun",
+    "Gurindam"
+   ]
+  },
+  {
+   "id": "aksara",
+   "k": "bahasa",
+   "p": "Jawa",
+   "n": "Aksara Jawa (Hanacaraka)",
+   "d": "Jawa",
+   "r": "Aksara Jawa punya 20 huruf dasar yang urutannya dimulai ha-na-ca-ra-ka.",
+   "i": [
+    "Aksara Jawa, juga disebut hanacaraka atau carakan, memiliki 20 aksara dasar. Urutannya dimulai ha, na, ca, ra, ka.",
+    "Aksara ini ditulis dari kiri ke kanan tanpa spasi antarkata, dan dilengkapi sandhangan untuk mengubah bunyi vokal."
+   ],
+   "q": [
+    "Berapa jumlah aksara dasar (carakan) dalam Aksara Jawa?",
+    "20",
+    "26",
+    "12",
+    "44"
+   ]
+  },
+  {
+   "id": "rendang",
+   "k": "kuliner",
+   "p": "Sumatra",
+   "n": "Rendang",
+   "d": "Minangkabau, Sumatera Barat",
+   "r": "Daging dimasak berjam-jam dengan santan dan bumbu sampai kering dan awet.",
+   "i": [
+    "Rendang dimasak perlahan dalam waktu lama bersama santan dan rempah seperti cabai, bawang, jahe, lengkuas, dan serai, hingga kuahnya habis dan bumbunya meresap.",
+    "Karena kering dan tahan lama, rendang secara tradisi cocok dijadikan bekal, termasuk bagi perantau Minang."
+   ],
+   "q": [
+    "Rendang adalah masakan khas masyarakat...",
+    "Minangkabau",
+    "Toraja",
+    "Betawi",
+    "Dayak"
+   ]
+  },
+  {
+   "id": "papeda",
+   "k": "kuliner",
+   "p": "Maluku & Papua",
+   "n": "Papeda",
+   "d": "Maluku dan Papua",
+   "r": "Bubur sagu bening dan kenyal, biasa disantap dengan ikan berkuah kuning.",
+   "i": [
+    "Papeda dibuat dari tepung sagu yang diseduh air panas sambil diaduk hingga bening dan lengket.",
+    "Papeda biasa disantap bersama ikan kuah kuning yang segar dan asam. Cara mengambilnya khas: digulung dengan sepasang sumpit kayu."
+   ],
+   "q": [
+    "Bahan utama papeda adalah...",
+    "Sagu",
+    "Beras ketan",
+    "Jagung",
+    "Singkong parut"
+   ]
+  },
+  {
+   "id": "gudeg",
+   "k": "kuliner",
+   "p": "Jawa",
+   "n": "Gudeg",
+   "d": "Yogyakarta dan Jawa Tengah",
+   "r": "Nangka muda dimasak lama dengan santan dan gula aren hingga manis dan berwarna cokelat.",
+   "i": [
+    "Gudeg dibuat dari nangka muda (gori) yang dimasak berjam-jam dengan santan, gula aren, dan bumbu.",
+    "Warna cokelatnya secara tradisi didapat dari daun jati yang ikut dimasak. Gudeg biasa disajikan dengan krecek, telur, dan ayam."
+   ],
+   "q": [
+    "Bahan utama gudeg adalah...",
+    "Nangka muda",
+    "Daun singkong",
+    "Rebung",
+    "Pepaya muda"
+   ]
+  },
+  {
+   "id": "gadang",
+   "k": "rumah",
+   "p": "Sumatra",
+   "n": "Rumah Gadang",
+   "d": "Minangkabau, Sumatera Barat",
+   "r": "Atapnya runcing melengkung ke atas, disebut gonjong, menyerupai tanduk kerbau.",
+   "i": [
+    "Rumah Gadang adalah rumah adat Minangkabau. Cirinya yang paling mudah dikenali adalah atap gonjong yang runcing dan melengkung ke atas.",
+    "Rumah ini secara tradisi dihuni keluarga besar dari garis keturunan ibu (matrilineal), sesuai adat Minangkabau."
+   ],
+   "q": [
+    "Atap runcing melengkung pada Rumah Gadang disebut...",
+    "Gonjong",
+    "Joglo",
+    "Limasan",
+    "Bubungan tinggi"
+   ]
+  },
+  {
+   "id": "tongkonan",
+   "k": "rumah",
+   "p": "Sulawesi",
+   "n": "Tongkonan",
+   "d": "Toraja, Sulawesi Selatan",
+   "r": "Rumah panggung beratap melengkung seperti perahu, dihias ukiran dan tanduk kerbau.",
+   "i": [
+    "Tongkonan adalah rumah adat Toraja. Atapnya besar dan melengkung, sering dikaitkan dengan bentuk perahu.",
+    "Tanduk kerbau dipasang berjajar di bagian depan rumah sebagai penanda status keluarga, dan dindingnya dipenuhi ukiran bermotif khas Toraja.",
+    "Tongkonan juga menjadi pusat ikatan keluarga besar, bukan sekadar tempat tinggal."
+   ],
+   "q": [
+    "Apa yang biasa dipasang berjajar di depan Tongkonan?",
+    "Tanduk kerbau",
+    "Gong perunggu",
+    "Bulu merak",
+    "Kerang laut"
+   ]
+  },
+  {
+   "id": "honai",
+   "k": "rumah",
+   "p": "Maluku & Papua",
+   "n": "Honai",
+   "d": "Lembah Baliem, Papua Pegunungan",
+   "r": "Rumah bulat beratap jerami tanpa jendela, menjaga hangat di udara pegunungan.",
+   "i": [
+    "Honai adalah rumah adat di pegunungan Papua, seperti di Lembah Baliem. Bentuknya bulat dengan atap jerami berbentuk kubah.",
+    "Honai dibuat tanpa jendela dan berpintu kecil agar hangat tetap tertahan di dalam, karena udara pegunungan sangat dingin."
+   ],
+   "q": [
+    "Mengapa honai dibuat tanpa jendela?",
+    "Agar udara di dalam tetap hangat",
+    "Agar mudah dipindahkan",
+    "Agar tahan banjir",
+    "Agar cahaya bulan masuk dari atap"
+   ]
+  },
+  {
+   "id": "betang",
+   "k": "rumah",
+   "p": "Kalimantan",
+   "n": "Rumah Betang",
+   "d": "Masyarakat Dayak, Kalimantan",
+   "r": "Rumah panggung yang sangat panjang, dihuni banyak keluarga sekaligus.",
+   "i": [
+    "Rumah Betang atau rumah panjang adalah rumah adat masyarakat Dayak. Bangunannya berupa rumah panggung memanjang yang bisa dihuni banyak keluarga.",
+    "Tinggal bersama di bawah satu atap mencerminkan nilai kebersamaan dan gotong royong."
+   ],
+   "q": [
+    "Ciri utama Rumah Betang adalah...",
+    "Sangat panjang dan dihuni banyak keluarga",
+    "Berbentuk bulat dengan atap jerami",
+    "Beratap gonjong seperti tanduk",
+    "Dibangun di atas perahu"
+   ]
+  },
+  {
+   "id": "malin",
+   "k": "cerita",
+   "p": "Sumatra",
+   "n": "Malin Kundang",
+   "d": "Sumatera Barat",
+   "r": "Kisah anak yang durhaka kepada ibunya lalu dikutuk menjadi batu.",
+   "i": [
+    "Malin Kundang merantau dan menjadi kaya, tetapi saat pulang ia malu mengakui ibunya yang miskin.",
+    "Sang ibu yang sakit hati berdoa, lalu Malin dan kapalnya dikutuk menjadi batu. Di Pantai Air Manis, Padang, ada batu yang dikenal warga sebagai Batu Malin Kundang.",
+    "Pesannya: hormati orang tua, setinggi apa pun pencapaianmu."
+   ],
+   "q": [
+    "Pesan utama legenda Malin Kundang adalah...",
+    "Menghormati orang tua",
+    "Rajin menabung",
+    "Menjaga kebersihan laut",
+    "Berani merantau sendirian"
+   ]
+  },
+  {
+   "id": "sangkuriang",
+   "k": "cerita",
+   "p": "Jawa",
+   "n": "Sangkuriang",
+   "d": "Sunda, Jawa Barat",
+   "r": "Legenda yang dikaitkan dengan asal-usul Gunung Tangkuban Parahu di Bandung.",
+   "i": [
+    "Sangkuriang ingin menikahi Dayang Sumbi tanpa tahu bahwa ia adalah ibunya sendiri. Dayang Sumbi memberi syarat: buatkan danau dan perahu dalam satu malam.",
+    "Ketika pekerjaan hampir selesai, Dayang Sumbi membuat seolah fajar telah tiba. Sangkuriang yang gagal lalu menendang perahunya hingga terbalik.",
+    "Perahu terbalik itu dipercaya menjadi Gunung Tangkuban Parahu, yang berarti \"perahu terbalik\"."
+   ],
+   "q": [
+    "Menurut legenda Sangkuriang, Gunung Tangkuban Parahu berasal dari...",
+    "Perahu yang ditendang hingga terbalik",
+    "Batu yang dikutuk",
+    "Telur naga raksasa",
+    "Tumpukan padi panen"
+   ]
+  },
+  {
+   "id": "toba",
+   "k": "cerita",
+   "p": "Sumatra",
+   "n": "Legenda Danau Toba",
+   "d": "Tanah Batak, Sumatera Utara",
+   "r": "Kisah janji yang dilanggar hingga air meluap dan membentuk danau.",
+   "i": [
+    "Seorang petani menangkap ikan yang berubah menjadi perempuan. Mereka menikah dengan satu janji: asal-usul sang istri tidak boleh diungkit.",
+    "Suatu hari, karena marah, si petani mengatai anaknya \"anak ikan\". Janji pun dilanggar, air menyembur deras dan menenggelamkan lembah hingga menjadi Danau Toba.",
+    "Pesannya: tepati janji dan jaga ucapan saat marah."
+   ],
+   "q": [
+    "Dalam legenda Danau Toba, apa yang menyebabkan bencana?",
+    "Janji yang dilanggar",
+    "Gunung yang meletus karena dewa",
+    "Perahu yang tenggelam",
+    "Pohon keramat yang ditebang"
+   ]
+  },
+  {
+   "id": "congklak",
+   "k": "main",
+   "p": "Lintas daerah",
+   "n": "Congklak (Dakon)",
+   "d": "Banyak daerah; di Jawa dikenal sebagai dakon",
+   "r": "Permainan papan berlubang dengan biji atau kerang yang dibagikan satu per satu.",
+   "i": [
+    "Congklak dimainkan dua orang dengan papan berlubang dan biji-bijian atau kerang kecil. Biji diambil dari satu lubang lalu dibagikan satu per satu ke lubang berikutnya.",
+    "Pemenangnya adalah yang mengumpulkan biji terbanyak di lubang besar miliknya. Permainan ini melatih berhitung dan strategi."
+   ],
+   "q": [
+    "Kemampuan apa yang paling dilatih oleh permainan congklak?",
+    "Berhitung dan strategi",
+    "Kecepatan berlari",
+    "Kekuatan melempar",
+    "Keseimbangan badan"
+   ]
+  },
+  {
+   "id": "egrang",
+   "k": "main",
+   "p": "Lintas daerah",
+   "n": "Egrang",
+   "d": "Banyak daerah di Indonesia",
+   "r": "Berjalan di atas sepasang tongkat bambu tinggi yang diberi pijakan kaki.",
+   "i": [
+    "Egrang terbuat dari dua batang bambu panjang yang diberi pijakan kaki. Pemain berdiri di pijakan itu lalu melangkah sambil memegang ujung bambu.",
+    "Permainan ini melatih keseimbangan dan keberanian, dan sering dilombakan saat perayaan 17 Agustus."
+   ],
+   "q": [
+    "Egrang terutama melatih...",
+    "Keseimbangan",
+    "Hafalan",
+    "Ketepatan memanah",
+    "Kelenturan jari"
+   ]
+  },
+  {
+   "id": "gasing",
+   "k": "main",
+   "p": "Lintas daerah",
+   "n": "Gasing",
+   "d": "Banyak daerah, dari Sumatra hingga Maluku",
+   "r": "Mainan kayu yang diputar dengan tali, dilombakan siapa yang berputar paling lama.",
+   "i": [
+    "Gasing biasanya dibuat dari kayu. Tali dililitkan pada badannya, lalu gasing dilempar sambil tali ditarik agar berputar.",
+    "Banyak daerah punya bentuk dan nama gasing sendiri. Permainannya sering dilombakan: siapa yang berputar paling lama atau bisa menjatuhkan gasing lawan."
+   ],
+   "q": [
+    "Bagaimana gasing dibuat berputar?",
+    "Dililit tali lalu dilempar sambil ditarik",
+    "Ditiup dengan bambu",
+    "Didorong dengan kaki",
+    "Diputar dengan dua tongkat"
+   ]
+  },
+  {
+   "id": "batik",
+   "k": "lain",
+   "p": "Lintas daerah",
+   "n": "Batik",
+   "d": "Jawa dan banyak daerah lain",
+   "r": "Kain bermotif yang digambar dengan lilin panas untuk menahan pewarna.",
+   "i": [
+    "Perajin batik menggambar motif pada kain dengan titik dan garis lilin panas (malam). Bagian yang tertutup lilin tidak terkena pewarna saat kain dicelup.",
+    "Proses mencelup dan meluruhkan lilin bisa diulang untuk menghasilkan banyak warna. Motif batik sarat makna dan hadir dalam hidup orang Indonesia sejak lahir hingga akhir hayat."
+   ],
+   "f": "Batik Indonesia masuk Daftar Representatif Warisan Budaya Takbenda UNESCO pada 2009.",
+   "s": {
+    "t": "UNESCO: Indonesian Batik",
+    "u": "https://ich.unesco.org/en/RL/indonesian-batik-00170"
+   },
+   "q": [
+    "Bahan apa yang dipakai untuk menahan pewarna saat membatik?",
+    "Lilin panas (malam)",
+    "Getah karet",
+    "Lumpur sungai",
+    "Tepung kanji kering"
+   ]
+  },
+  {
+   "id": "noken",
+   "k": "lain",
+   "p": "Maluku & Papua",
+   "n": "Noken",
+   "d": "Papua dan Papua Barat",
+   "r": "Tas rajut dari serat kayu atau daun, dipakai membawa hasil kebun hingga bayi.",
+   "i": [
+    "Noken dibuat dari serat kayu atau daun. Ranting atau kulit kayu dipanaskan dan direndam, lalu seratnya dikeringkan dan dipintal menjadi tali sebelum dirajut dengan tangan.",
+    "Noken dipakai laki-laki dan perempuan untuk membawa hasil kebun, tangkapan ikan, kayu bakar, bahkan bayi. Menguasai cara membuatnya butuh waktu berbulan-bulan."
+   ],
+   "f": "Noken masuk Daftar Warisan Budaya Takbenda UNESCO yang Memerlukan Pelindungan Mendesak pada 2012.",
+   "s": {
+    "t": "UNESCO: Noken",
+    "u": "https://ich.unesco.org/en/USL/noken-multifunctional-knotted-or-woven-bag-handicraft-of-the-people-of-papua-00619"
+   },
+   "q": [
+    "Noken adalah...",
+    "Tas rajut dari serat kayu atau daun",
+    "Alat musik tiup dari bambu",
+    "Rumah bulat beratap jerami",
+    "Kain tenun ikat"
+   ]
+  },
+  {
+   "id": "pinisi",
+   "k": "lain",
+   "p": "Sulawesi",
+   "n": "Pinisi",
+   "d": "Sulawesi Selatan",
+   "r": "Seni membuat kapal layar kayu yang menjadi ikon pelaut Nusantara.",
+   "i": [
+    "Pinisi merujuk pada tali-temali dan layar \"sekunar Sulawesi\" yang terkenal. Kapal ini dibangun dengan pengetahuan turun-temurun tentang bentuk kapal dan komponennya yang sangat banyak.",
+    "Pusat pembuatannya ada di Tana Beru, Bira, dan Batu Licin. Di sana, sekitar 70 persen penduduk hidup dari pekerjaan yang berkaitan dengan pembuatan kapal dan pelayaran."
+   ],
+   "f": "Pinisi, seni pembuatan perahu di Sulawesi Selatan, masuk Daftar Representatif Warisan Budaya Takbenda UNESCO pada 2017.",
+   "s": {
+    "t": "UNESCO: Pinisi",
+    "u": "https://ich.unesco.org/en/RL/pinisi-art-of-boatbuilding-in-south-sulawesi-01197"
+   },
+   "q": [
+    "Pinisi terkenal sebagai...",
+    "Kapal layar kayu dari Sulawesi Selatan",
+    "Kain tenun dari NTT",
+    "Tarian dari Aceh",
+    "Alat musik dari Minahasa"
+   ]
+  },
+  {
+   "id": "wayang",
+   "k": "lain",
+   "p": "Jawa",
+   "n": "Wayang",
+   "d": "Jawa dan Bali, lalu menyebar ke Lombok, Madura, Sumatra, dan Kalimantan",
+   "r": "Seni bercerita dengan boneka yang digerakkan dalang, diiringi gamelan.",
+   "i": [
+    "Ada dua jenis utama: wayang kulit yang pipih dari kulit dan dimainkan sebagai bayangan di layar, serta wayang golek berupa boneka kayu tiga dimensi.",
+    "Dalang menggerakkan boneka dengan tongkat tipis, menghafal banyak lakon, sekaligus melantunkan syair dengan jenaka dan kreatif. Ceritanya mengambil tokoh dari mitos lokal, epos India, hingga kisah Persia."
+   ],
+   "f": "Wayang diakui UNESCO sebagai mahakarya warisan budaya pada 2003, lalu masuk Daftar Representatif pada 2008.",
+   "s": {
+    "t": "UNESCO: Wayang puppet theatre",
+    "u": "https://ich.unesco.org/en/RL/wayang-puppet-theatre-00063"
+   },
+   "q": [
+    "Sebutan untuk orang yang memainkan wayang adalah...",
+    "Dalang",
+    "Sinden",
+    "Pawang",
+    "Penghulu"
+   ]
+  },
+  {
+   "id": "silat",
+   "k": "lain",
+   "p": "Lintas daerah",
+   "n": "Pencak Silat",
+   "d": "Seluruh Nusantara, berakar di Sumatera Barat dan Jawa Barat",
+   "r": "Bela diri yang memadukan olahraga, seni gerak, dan nilai mental-spiritual.",
+   "i": [
+    "Selain olahraga, pencak silat mencakup aspek mental-spiritual, bela diri, dan seni. Gerakannya sering selaras dengan musik pengiring.",
+    "Istilah \"pencak\" lebih dikenal di Jawa, sedangkan \"silat\" lebih dikenal di Sumatera Barat. Setiap daerah punya gaya, musik, dan kostumnya sendiri."
+   ],
+   "f": "Tradisi Pencak Silat masuk Daftar Representatif Warisan Budaya Takbenda UNESCO pada 2019.",
+   "s": {
+    "t": "UNESCO: Traditions of Pencak Silat",
+    "u": "https://ich.unesco.org/en/RL/traditions-of-pencak-silat-01391"
+   },
+   "q": [
+    "Istilah \"pencak\" lebih dikenal di Jawa, sedangkan \"silat\" lebih dikenal di...",
+    "Sumatera Barat",
+    "Papua",
+    "Bali",
+    "Sulawesi Utara"
+   ]
+  },
+  {
+   "id": "selaso",
+   "k": "rumah",
+   "p": "Sumatra",
+   "n": "Rumah Selaso Jatuh Kembar",
+   "d": "Melayu, Riau",
+   "r": "Rumah panggung Melayu dengan dua selasar di sisinya.",
+   "i": [
+    "Selaso Jatuh Kembar adalah rumah adat Melayu Riau. \"Selaso\" berarti selasar, dan rumah ini punya dua selasar yang lantainya lebih rendah dari ruang tengah.",
+    "Rumah ini biasa dipakai untuk pertemuan dan musyawarah, bukan sekadar tempat tinggal."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "\"Selaso\" pada Rumah Selaso Jatuh Kembar berarti…",
+    "Selasar",
+    "Atap",
+    "Tiang",
+    "Dapur"
+   ]
+  },
+  {
+   "id": "telukbelanga",
+   "k": "lain",
+   "p": "Sumatra",
+   "n": "Baju Teluk Belanga",
+   "d": "Melayu, Riau dan Kepulauan Riau",
+   "r": "Baju kurung Melayu untuk laki-laki dengan leher bulat tanpa kerah.",
+   "i": [
+    "Teluk Belanga adalah baju kurung laki-laki Melayu. Lehernya bulat tanpa kerah tegak.",
+    "Biasanya dipakai bersama celana panjang, kain samping songket di pinggang, dan tanjak di kepala."
+   ],
+   "s": {
+    "t": "Fortune IDN: Daftar Pakaian Adat Indonesia",
+    "u": "https://www.fortuneidn.com/news/daftar-pakaian-adat-indonesia-terlengkap-00-fykp7-n7gt20"
+   },
+   "q": [
+    "Ciri leher baju Teluk Belanga adalah…",
+    "Bulat tanpa kerah tegak",
+    "Berkerah tinggi",
+    "Berbentuk V lebar",
+    "Berkancing banyak"
+   ]
+  },
+  {
+   "id": "kajangleko",
+   "k": "rumah",
+   "p": "Sumatra",
+   "n": "Rumah Panggung Kajang Leko",
+   "d": "Melayu, Jambi",
+   "r": "Rumah panggung Melayu Jambi dengan atap melengkung seperti perahu.",
+   "i": [
+    "Kajang Leko adalah rumah panggung masyarakat Melayu Jambi. Tiangnya tinggi sehingga kolong rumah aman dari banjir dan binatang.",
+    "Ujung bubungan atapnya melengkung ke atas, menyerupai bentuk perahu."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Ujung bubungan atap Kajang Leko melengkung menyerupai…",
+    "Perahu",
+    "Tanduk kerbau",
+    "Daun pisang",
+    "Payung"
+   ]
+  },
+  {
+   "id": "bubunganlima",
+   "k": "rumah",
+   "p": "Sumatra",
+   "n": "Rumah Bubungan Lima",
+   "d": "Bengkulu",
+   "r": "Rumah panggung Bengkulu beratap limas.",
+   "i": [
+    "Bubungan Lima adalah rumah adat Bengkulu. Namanya berasal dari bentuk atapnya yang berbentuk limas.",
+    "Rumah ini berpanggung, dibangun dari kayu, dan bagian bawahnya terbuka."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Nama Rumah Bubungan Lima berasal dari bentuk…",
+    "Atapnya yang berbentuk limas",
+    "Lima pintunya",
+    "Lima kamarnya",
+    "Lima tiangnya"
+   ]
+  },
+  {
+   "id": "limas",
+   "k": "rumah",
+   "p": "Sumatra",
+   "n": "Rumah Limas",
+   "d": "Palembang, Sumatera Selatan",
+   "r": "Rumah panggung beratap limas dengan lantai bertingkat-tingkat.",
+   "i": [
+    "Rumah Limas adalah rumah adat Sumatera Selatan. Atapnya berbentuk limas.",
+    "Lantai di dalamnya dibuat bertingkat-tingkat. Dalam tradisi, tingkatan lantai ini berkaitan dengan kedudukan orang yang duduk di sana saat acara adat."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Lantai di dalam Rumah Limas dibuat…",
+    "Bertingkat-tingkat",
+    "Dari batu",
+    "Di bawah tanah",
+    "Melingkar"
+   ]
+  },
+  {
+   "id": "siger",
+   "k": "lain",
+   "p": "Sumatra",
+   "n": "Siger",
+   "d": "Lampung",
+   "r": "Mahkota emas pengantin perempuan Lampung yang bercabang.",
+   "i": [
+    "Siger adalah mahkota berwarna emas yang dipakai pengantin perempuan Lampung. Bentuknya bercabang-cabang.",
+    "Siger menjadi lambang Provinsi Lampung dan bentuknya dipakai pada Menara Siger di Bakauheni."
+   ],
+   "s": {
+    "t": "Fortune IDN: Daftar Pakaian Adat Indonesia",
+    "u": "https://www.fortuneidn.com/news/daftar-pakaian-adat-indonesia-terlengkap-00-fykp7-n7gt20"
+   },
+   "q": [
+    "Siger dipakai oleh…",
+    "Pengantin perempuan Lampung",
+    "Penari Saman",
+    "Raja Bali",
+    "Prajurit Dayak"
+   ]
+  },
+  {
+   "id": "dambus",
+   "k": "musik",
+   "p": "Sumatra",
+   "n": "Dambus",
+   "d": "Bangka Belitung",
+   "r": "Alat musik petik Melayu Bangka, kepalanya berukir hewan.",
+   "i": [
+    "Dambus adalah alat musik petik masyarakat Melayu di Bangka Belitung, sekerabat dengan gambus.",
+    "Dambus mengiringi lagu dan tari Melayu. Ujung kepalanya sering diukir menyerupai kepala hewan."
+   ],
+   "s": {
+    "t": "detikJogja: Daftar Alat Musik Tradisional 38 Provinsi",
+    "u": "https://www.detik.com/jogja/budaya/d-7761408/daftar-alat-musik-tradisional-38-provinsi-di-indonesia-dan-cara-memainkannya"
+   },
+   "q": [
+    "Cara memainkan dambus adalah…",
+    "Dipetik",
+    "Ditiup",
+    "Digesek",
+    "Digoyang"
+   ]
+  },
+  {
+   "id": "baduy",
+   "k": "rumah",
+   "p": "Jawa",
+   "n": "Rumah Adat Baduy",
+   "d": "Lebak, Banten",
+   "r": "Rumah panggung dari bambu, kayu, dan ijuk milik masyarakat Baduy.",
+   "i": [
+    "Masyarakat Baduy di Lebak, Banten, membangun rumah dari bahan alam: bambu, kayu, dan atap ijuk atau daun.",
+    "Rumahnya berpanggung, sederhana, dan dibangun bergotong royong, sesuai adat yang menjaga keselarasan dengan alam."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Rumah adat Baduy dibangun dari…",
+    "Bambu, kayu, dan ijuk",
+    "Batu bata dan semen",
+    "Besi dan kaca",
+    "Tanah liat saja"
+   ]
+  },
+  {
+   "id": "tanjidor",
+   "k": "musik",
+   "p": "Jawa",
+   "n": "Tanjidor",
+   "d": "Betawi, DKI Jakarta",
+   "r": "Ansambel musik tiup dan pukul khas Betawi.",
+   "i": [
+    "Tanjidor adalah kesenian musik Betawi yang memakai alat tiup seperti klarinet, terompet, dan trombon, ditambah tambur atau genderang.",
+    "Tanjidor sering dimainkan sambil berjalan dalam arak-arakan dan perayaan."
+   ],
+   "s": {
+    "t": "detikJogja: Daftar Alat Musik Tradisional 38 Provinsi",
+    "u": "https://www.detik.com/jogja/budaya/d-7761408/daftar-alat-musik-tradisional-38-provinsi-di-indonesia-dan-cara-memainkannya"
+   },
+   "q": [
+    "Tanjidor adalah kesenian musik dari…",
+    "Betawi",
+    "Bugis",
+    "Minangkabau",
+    "Asmat"
+   ]
+  },
+  {
+   "id": "joglo",
+   "k": "rumah",
+   "p": "Jawa",
+   "n": "Rumah Joglo",
+   "d": "Jawa Tengah, Yogyakarta, dan Jawa Timur",
+   "r": "Rumah Jawa dengan atap tinggi di tengah yang ditopang empat tiang utama.",
+   "i": [
+    "Joglo adalah rumah adat Jawa. Atap bagian tengahnya menjulang paling tinggi.",
+    "Atap tengah itu ditopang empat tiang utama yang disebut saka guru. Bagian depannya, pendapa, terbuka untuk menerima tamu."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Empat tiang utama penopang atap joglo disebut…",
+    "Saka guru",
+    "Gonjong",
+    "Pendapa",
+    "Kolong"
+   ]
+  },
+  {
+   "id": "rindik",
+   "k": "musik",
+   "p": "Bali & Nusa Tenggara",
+   "n": "Rindik",
+   "d": "Bali",
+   "r": "Alat musik bilah bambu Bali yang dipukul.",
+   "i": [
+    "Rindik adalah alat musik Bali dari bilah-bilah bambu yang disusun dan dipukul dengan pemukul kayu.",
+    "Bunyinya lembut sehingga sering terdengar sebagai musik penyambut tamu atau pengiring acara."
+   ],
+   "s": {
+    "t": "detikJogja: Daftar Alat Musik Tradisional 38 Provinsi",
+    "u": "https://www.detik.com/jogja/budaya/d-7761408/daftar-alat-musik-tradisional-38-provinsi-di-indonesia-dan-cara-memainkannya"
+   },
+   "q": [
+    "Rindik terbuat dari bilah…",
+    "Bambu",
+    "Logam",
+    "Kaca",
+    "Batu"
+   ]
+  },
+  {
+   "id": "gendangbeleq",
+   "k": "musik",
+   "p": "Bali & Nusa Tenggara",
+   "n": "Gendang Beleq",
+   "d": "Sasak, Lombok, Nusa Tenggara Barat",
+   "r": "Gendang besar Sasak yang dimainkan sambil berjalan.",
+   "i": [
+    "\"Beleq\" dalam bahasa Sasak berarti besar. Gendang Beleq adalah gendang berukuran besar dari Lombok.",
+    "Gendang ini dimainkan beramai-ramai sambil berdiri dan berjalan, misalnya dalam arak-arakan adat."
+   ],
+   "s": {
+    "t": "detikJogja: Daftar Alat Musik Tradisional 38 Provinsi",
+    "u": "https://www.detik.com/jogja/budaya/d-7761408/daftar-alat-musik-tradisional-38-provinsi-di-indonesia-dan-cara-memainkannya"
+   },
+   "q": [
+    "\"Beleq\" dalam bahasa Sasak berarti…",
+    "Besar",
+    "Kecil",
+    "Merah",
+    "Tua"
+   ]
+  },
+  {
+   "id": "rumahpanjang",
+   "k": "rumah",
+   "p": "Kalimantan",
+   "n": "Rumah Panjang",
+   "d": "Dayak, Kalimantan Barat",
+   "r": "Rumah panggung yang sangat panjang, dihuni banyak keluarga Dayak.",
+   "i": [
+    "Rumah Panjang adalah rumah adat masyarakat Dayak di Kalimantan Barat. Bentuknya memanjang dan berpanggung tinggi.",
+    "Satu rumah dihuni banyak keluarga yang masing-masing punya bilik, dengan ruang bersama di bagian depan."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Satu Rumah Panjang Dayak dihuni oleh…",
+    "Banyak keluarga",
+    "Hanya kepala suku",
+    "Hanya tamu",
+    "Hanya anak muda"
+   ]
+  },
+  {
+   "id": "bubungantinggi",
+   "k": "rumah",
+   "p": "Kalimantan",
+   "n": "Rumah Bubungan Tinggi",
+   "d": "Banjar, Kalimantan Selatan",
+   "r": "Rumah Banjar dengan atap sangat curam yang menjulang.",
+   "i": [
+    "Bubungan Tinggi adalah rumah adat Banjar di Kalimantan Selatan.",
+    "Cirinya atap yang sangat curam dan tinggi di bagian tengah. Rumahnya berpanggung karena banyak dibangun di tanah rawa dan tepi sungai."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Rumah Bubungan Tinggi berpanggung karena banyak dibangun di…",
+    "Tanah rawa dan tepi sungai",
+    "Puncak gunung",
+    "Padang pasir",
+    "Gua batu"
+   ]
+  },
+  {
+   "id": "lamin",
+   "k": "rumah",
+   "p": "Kalimantan",
+   "n": "Rumah Lamin",
+   "d": "Dayak, Kalimantan Timur",
+   "r": "Rumah panjang Dayak Kalimantan Timur yang berhias ukiran.",
+   "i": [
+    "Lamin adalah rumah panjang masyarakat Dayak di Kalimantan Timur. Satu lamin bisa dihuni beberapa keluarga.",
+    "Dinding dan tiangnya dihias ukiran dan lukisan bermotif khas Dayak."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Dinding dan tiang Rumah Lamin biasanya dihias dengan…",
+    "Ukiran dan lukisan khas Dayak",
+    "Keramik Tiongkok",
+    "Kaca patri",
+    "Batik tulis"
+   ]
+  },
+  {
+   "id": "baloy",
+   "k": "rumah",
+   "p": "Kalimantan",
+   "n": "Rumah Baloy",
+   "d": "Tidung, Kalimantan Utara",
+   "r": "Rumah adat suku Tidung dari Kalimantan Utara.",
+   "i": [
+    "Baloy adalah rumah adat suku Tidung di Kalimantan Utara. Rumah ini berpanggung dan dibuat dari kayu.",
+    "Baloy dipakai untuk kegiatan adat, misalnya musyawarah dan menyelesaikan perkara."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Rumah Baloy adalah rumah adat suku…",
+    "Tidung",
+    "Toraja",
+    "Sasak",
+    "Asmat"
+   ]
+  },
+  {
+   "id": "dulohupa",
+   "k": "rumah",
+   "p": "Sulawesi",
+   "n": "Rumah Dulohupa",
+   "d": "Gorontalo",
+   "r": "Rumah panggung Gorontalo untuk musyawarah adat.",
+   "i": [
+    "Dulohupa adalah rumah adat Gorontalo. Bentuknya rumah panggung dari kayu.",
+    "Dulohupa dipakai sebagai tempat musyawarah adat, bukan sekadar tempat tinggal."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Rumah Dulohupa dipakai sebagai tempat…",
+    "Musyawarah adat",
+    "Menyimpan padi",
+    "Berdagang",
+    "Menenun"
+   ]
+  },
+  {
+   "id": "boyang",
+   "k": "rumah",
+   "p": "Sulawesi",
+   "n": "Rumah Boyang",
+   "d": "Mandar, Sulawesi Barat",
+   "r": "Rumah panggung suku Mandar.",
+   "i": [
+    "Boyang adalah rumah adat suku Mandar di Sulawesi Barat. Rumahnya berpanggung dan berdinding kayu.",
+    "Dalam adat Mandar dikenal Boyang Adaq untuk kaum bangsawan dan Boyang Beasa untuk masyarakat biasa."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Boyang Adaq dalam adat Mandar diperuntukkan bagi…",
+    "Kaum bangsawan",
+    "Para nelayan",
+    "Anak-anak",
+    "Pedagang asing"
+   ]
+  },
+  {
+   "id": "souraja",
+   "k": "rumah",
+   "p": "Sulawesi",
+   "n": "Rumah Souraja",
+   "d": "Kaili, Sulawesi Tengah",
+   "r": "Rumah adat Kaili yang dulu menjadi kediaman raja.",
+   "i": [
+    "Souraja adalah rumah adat suku Kaili di Sulawesi Tengah. Dulu rumah ini menjadi kediaman raja dan keluarganya.",
+    "Souraja berupa rumah panggung dari kayu dengan ukiran di beberapa bagiannya."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Dulu Rumah Souraja menjadi kediaman…",
+    "Raja dan keluarganya",
+    "Para petani",
+    "Pedagang",
+    "Prajurit"
+   ]
+  },
+  {
+   "id": "buton",
+   "k": "rumah",
+   "p": "Sulawesi",
+   "n": "Rumah Adat Buton",
+   "d": "Buton, Sulawesi Tenggara",
+   "r": "Rumah panggung kayu masyarakat Buton.",
+   "i": [
+    "Rumah adat Buton di Sulawesi Tenggara berupa rumah panggung dari kayu yang bertingkat.",
+    "Dalam tradisi Buton, bagian-bagian rumah disambung dengan pasak kayu."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Dalam tradisi Buton, bagian-bagian rumah adat disambung dengan…",
+    "Pasak kayu",
+    "Paku besi",
+    "Lem",
+    "Semen"
+   ]
+  },
+  {
+   "id": "sasadu",
+   "k": "rumah",
+   "p": "Maluku & Papua",
+   "n": "Rumah Sasadu",
+   "d": "Sahu, Halmahera, Maluku Utara",
+   "r": "Balai adat suku Sahu yang terbuka tanpa dinding.",
+   "i": [
+    "Sasadu adalah rumah adat suku Sahu di Halmahera, Maluku Utara.",
+    "Sasadu dipakai untuk pertemuan dan pesta adat. Bangunannya terbuka tanpa dinding sehingga siapa pun dapat masuk, melambangkan keterbukaan."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Bangunan Sasadu terbuka tanpa dinding, melambangkan…",
+    "Keterbukaan",
+    "Kemewahan",
+    "Kerahasiaan",
+    "Peperangan"
+   ]
+  },
+  {
+   "id": "kakiseribu",
+   "k": "rumah",
+   "p": "Maluku & Papua",
+   "n": "Rumah Kaki Seribu",
+   "d": "Arfak, Papua Barat",
+   "r": "Rumah panggung suku Arfak yang bertiang sangat banyak.",
+   "i": [
+    "Rumah Kaki Seribu, atau Mod Aki Aksa, adalah rumah adat suku Arfak di Papua Barat.",
+    "Rumah ini berdiri di atas banyak sekali tiang kayu kecil, sehingga disebut \"kaki seribu\"."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Rumah Kaki Seribu disebut begitu karena…",
+    "Berdiri di atas sangat banyak tiang kayu",
+    "Punya seribu pintu",
+    "Dibangun oleh seribu orang",
+    "Dihiasi seribu kaki hewan"
+   ]
+  },
+  {
+   "id": "jew",
+   "k": "rumah",
+   "p": "Maluku & Papua",
+   "n": "Rumah Jew",
+   "d": "Asmat, Papua Selatan",
+   "r": "Rumah panjang suku Asmat untuk berkumpul dan bermusyawarah.",
+   "i": [
+    "Jew adalah rumah panjang suku Asmat di Papua Selatan, didirikan di atas tiang kayu.",
+    "Jew menjadi tempat berkumpul dan bermusyawarah, sekaligus tempat menyimpan benda-benda adat."
+   ],
+   "s": {
+    "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+    "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+   },
+   "q": [
+    "Rumah Jew adalah rumah panjang suku…",
+    "Asmat",
+    "Dani",
+    "Kaili",
+    "Banjar"
+   ]
+  },
+  {
+   "id": "pikon",
+   "k": "musik",
+   "p": "Maluku & Papua",
+   "n": "Pikon",
+   "d": "Pegunungan Papua",
+   "r": "Alat musik tiup kecil dari bambu khas pegunungan Papua.",
+   "i": [
+    "Pikon adalah alat musik tiup dari bambu kecil yang dikenal di pegunungan Papua.",
+    "Pikon dimainkan dengan menempelkannya di mulut sambil menarik talinya, sehingga lidah bambu bergetar dan berbunyi."
+   ],
+   "s": {
+    "t": "detikJogja: Daftar Alat Musik Tradisional 38 Provinsi",
+    "u": "https://www.detik.com/jogja/budaya/d-7761408/daftar-alat-musik-tradisional-38-provinsi-di-indonesia-dan-cara-memainkannya"
+   },
+   "q": [
+    "Pikon dimainkan dengan cara…",
+    "Ditempel di mulut sambil menarik talinya",
+    "Dipukul dengan kayu",
+    "Digesek dengan busur",
+    "Digoyang seperti angklung"
+   ]
+  },
+  {
+   "id": "triton",
+   "k": "musik",
+   "p": "Maluku & Papua",
+   "n": "Triton",
+   "d": "Pesisir Papua",
+   "r": "Alat musik tiup dari cangkang kerang laut.",
+   "i": [
+    "Triton adalah alat musik tiup dari cangkang kerang besar yang dikenal di pesisir Papua.",
+    "Bunyinya keras dan panjang, sehingga dulu dipakai untuk memanggil orang atau memberi tanda."
+   ],
+   "s": {
+    "t": "detikJogja: Daftar Alat Musik Tradisional 38 Provinsi",
+    "u": "https://www.detik.com/jogja/budaya/d-7761408/daftar-alat-musik-tradisional-38-provinsi-di-indonesia-dan-cara-memainkannya"
+   },
+   "q": [
+    "Alat musik triton terbuat dari…",
+    "Cangkang kerang laut",
+    "Bambu",
+    "Kulit kambing",
+    "Tempurung kelapa"
+   ]
+  }
+ ]
+}

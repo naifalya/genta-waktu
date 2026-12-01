@@ -1,0 +1,3 @@
+# Menjalankan di desktop (Windows / macOS / Linux)
+kivy[base]==2.3.1
+plyer==2.1.0

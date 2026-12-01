@@ -1,0 +1,930 @@
+{
+ "sumber": {
+  "R": {
+   "t": "Telkomsel: 38 Keanekaragaman Rumah Adat di Indonesia",
+   "u": "https://www.telkomsel.com/jelajah/jelajah-nusantara/38-keanekaragaman-rumah-adat-di-indonesia"
+  },
+  "M": {
+   "t": "detikJogja: Daftar Alat Musik Tradisional 38 Provinsi",
+   "u": "https://www.detik.com/jogja/budaya/d-7761408/daftar-alat-musik-tradisional-38-provinsi-di-indonesia-dan-cara-memainkannya"
+  },
+  "P": {
+   "t": "Fortune IDN: Daftar Pakaian Adat Indonesia",
+   "u": "https://www.fortuneidn.com/news/daftar-pakaian-adat-indonesia-terlengkap-00-fykp7-n7gt20"
+  }
+ },
+ "provinsi": [
+  {
+   "id": "aceh",
+   "nama": "Aceh",
+   "pulau": "Sumatra",
+   "rumah": "Rumah Krong Bade",
+   "musik": {
+    "n": "Serune Kalee",
+    "cara": "ditiup"
+   },
+   "pakaian": "Ulee Balang",
+   "topi": {
+    "n": "Meukeutop",
+    "bentuk": "meukeutop"
+   },
+   "sapaan": {
+    "t": "Seulamat beungoh!",
+    "b": "Bahasa Aceh",
+    "yakin": true
+   },
+   "nada": "aceh",
+   "bunyi": "serunai",
+   "budaya": "saman",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "sumut",
+   "nama": "Sumatera Utara",
+   "pulau": "Sumatra",
+   "rumah": "Rumah Bolon",
+   "musik": {
+    "n": "Gordang Sambilan",
+    "cara": "dipukul"
+   },
+   "pakaian": "Ulos",
+   "topi": {
+    "n": "Tali-tali ulos",
+    "bentuk": "ulos"
+   },
+   "sapaan": {
+    "t": "Horas!",
+    "b": "Salam Batak",
+    "yakin": true
+   },
+   "nada": "sumut",
+   "bunyi": "gendang",
+   "budaya": "toba",
+   "rumah_bentuk": "bolon"
+  },
+  {
+   "id": "sumbar",
+   "nama": "Sumatera Barat",
+   "pulau": "Sumatra",
+   "rumah": "Rumah Gadang",
+   "musik": {
+    "n": "Talempong",
+    "cara": "dipukul"
+   },
+   "pakaian": "Bundo Kanduang",
+   "topi": {
+    "n": "Tengkuluk tanduk",
+    "bentuk": "tengkuluk"
+   },
+   "sapaan": {
+    "t": "Salamaik pagi!",
+    "b": "Bahasa Minang",
+    "yakin": false
+   },
+   "nada": "talempong",
+   "bunyi": "gong",
+   "budaya": "gadang",
+   "rumah_bentuk": "gonjong"
+  },
+  {
+   "id": "riau",
+   "nama": "Riau",
+   "pulau": "Sumatra",
+   "rumah": "Rumah Selaso Jatuh Kembar",
+   "musik": {
+    "n": "Gambus",
+    "cara": "dipetik"
+   },
+   "pakaian": "Teluk Belanga",
+   "topi": {
+    "n": "Tanjak",
+    "bentuk": "tanjak"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Melayu",
+    "yakin": true
+   },
+   "nada": "riau",
+   "bunyi": "gambus",
+   "budaya": "selaso",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "kepri",
+   "nama": "Kepulauan Riau",
+   "pulau": "Sumatra",
+   "rumah": "Rumah Atap Limas Potong",
+   "musik": {
+    "n": "Gendang Panjang",
+    "cara": "dipukul"
+   },
+   "pakaian": "Teluk Belanga",
+   "topi": {
+    "n": "Tanjak",
+    "bentuk": "tanjak2"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Melayu",
+    "yakin": true
+   },
+   "nada": "kepri",
+   "bunyi": "gendang",
+   "budaya": "telukbelanga",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "jambi",
+   "nama": "Jambi",
+   "pulau": "Sumatra",
+   "rumah": "Rumah Panggung Kajang Leko",
+   "musik": {
+    "n": "Kelintang Kayu",
+    "cara": "dipukul"
+   },
+   "pakaian": "Baju Kurung Tanggung",
+   "topi": {
+    "n": "Lacak",
+    "bentuk": "lacak"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Melayu",
+    "yakin": true
+   },
+   "nada": "jambi",
+   "bunyi": "kayu",
+   "budaya": "kajangleko",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "bengkulu",
+   "nama": "Bengkulu",
+   "pulau": "Sumatra",
+   "rumah": "Rumah Bubungan Lima",
+   "musik": {
+    "n": "Dol",
+    "cara": "dipukul"
+   },
+   "pakaian": "Rejang Lebong",
+   "topi": {
+    "n": "Destar",
+    "bentuk": "destar"
+   },
+   "sapaan": {
+    "t": "Pueng tu pagi!",
+    "b": "Bahasa daerah Bengkulu",
+    "yakin": false
+   },
+   "nada": "bengkulu",
+   "bunyi": "gendang",
+   "budaya": "bubunganlima",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "sumsel",
+   "nama": "Sumatera Selatan",
+   "pulau": "Sumatra",
+   "rumah": "Rumah Limas",
+   "musik": {
+    "n": "Akordeon",
+    "cara": "dipompa dan ditekan"
+   },
+   "pakaian": "Aesan Gede",
+   "topi": {
+    "n": "Mahkota Aesan Gede",
+    "bentuk": "mahkota"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Indonesia",
+    "yakin": true
+   },
+   "nada": "sumsel",
+   "bunyi": "akordeon",
+   "budaya": "limas",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "lampung",
+   "nama": "Lampung",
+   "pulau": "Sumatra",
+   "rumah": "Rumah Nuwo Sesat",
+   "musik": {
+    "n": "Gamolan",
+    "cara": "dipukul"
+   },
+   "pakaian": "Tulang Bawang",
+   "topi": {
+    "n": "Siger",
+    "bentuk": "siger"
+   },
+   "sapaan": {
+    "t": "Selamat tukuk!",
+    "b": "Bahasa Lampung",
+    "yakin": false
+   },
+   "nada": "lampung",
+   "bunyi": "bambu",
+   "budaya": "siger",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "babel",
+   "nama": "Kepulauan Bangka Belitung",
+   "pulau": "Sumatra",
+   "rumah": "Rumah Rakit",
+   "musik": {
+    "n": "Dambus",
+    "cara": "dipetik"
+   },
+   "pakaian": "Paksian",
+   "topi": {
+    "n": "Mahkota Paksian",
+    "bentuk": "paksian"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Melayu",
+    "yakin": true
+   },
+   "nada": "babel",
+   "bunyi": "gambus",
+   "budaya": "dambus",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "banten",
+   "nama": "Banten",
+   "pulau": "Jawa",
+   "rumah": "Rumah Baduy",
+   "musik": {
+    "n": "Rampak Bedug",
+    "cara": "dipukul"
+   },
+   "pakaian": "Baju Pangsi",
+   "topi": {
+    "n": "Iket Pangsi",
+    "bentuk": "iket_hitam"
+   },
+   "sapaan": {
+    "t": "Wilujeng enjing!",
+    "b": "Bahasa Sunda",
+    "yakin": true
+   },
+   "nada": "banten",
+   "bunyi": "gendang",
+   "budaya": "baduy",
+   "rumah_bentuk": "sunda"
+  },
+  {
+   "id": "jakarta",
+   "nama": "DKI Jakarta",
+   "pulau": "Jawa",
+   "rumah": "Rumah Kebaya",
+   "musik": {
+    "n": "Tanjidor",
+    "cara": "ditiup dan dipukul"
+   },
+   "pakaian": "Sadariah",
+   "topi": {
+    "n": "Peci",
+    "bentuk": "peci"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Indonesia",
+    "yakin": true
+   },
+   "nada": "jakarta",
+   "bunyi": "tanjidor",
+   "budaya": "tanjidor",
+   "rumah_bentuk": "kebaya"
+  },
+  {
+   "id": "jabar",
+   "nama": "Jawa Barat",
+   "pulau": "Jawa",
+   "rumah": "Rumah Kasepuhan",
+   "musik": {
+    "n": "Angklung",
+    "cara": "digoyang"
+   },
+   "pakaian": "Kebaya Sunda",
+   "topi": {
+    "n": "Iket Sunda",
+    "bentuk": "iket"
+   },
+   "sapaan": {
+    "t": "Wilujeng enjing!",
+    "b": "Bahasa Sunda",
+    "yakin": true
+   },
+   "nada": "angklung",
+   "bunyi": "bambu",
+   "budaya": "angklung",
+   "rumah_bentuk": "sunda"
+  },
+  {
+   "id": "jateng",
+   "nama": "Jawa Tengah",
+   "pulau": "Jawa",
+   "rumah": "Rumah Joglo",
+   "musik": {
+    "n": "Gamelan Jawa",
+    "cara": "dipukul"
+   },
+   "pakaian": "Jawi Jangkep",
+   "topi": {
+    "n": "Blangkon Surakarta",
+    "bentuk": "blangkon_solo"
+   },
+   "sapaan": {
+    "t": "Sugeng enjing!",
+    "b": "Bahasa Jawa",
+    "yakin": true
+   },
+   "nada": "gamelan",
+   "bunyi": "gong",
+   "budaya": "joglo",
+   "rumah_bentuk": "joglo"
+  },
+  {
+   "id": "diy",
+   "nama": "DI Yogyakarta",
+   "pulau": "Jawa",
+   "rumah": "Rumah Joglo",
+   "musik": {
+    "n": "Rebab",
+    "cara": "digesek"
+   },
+   "pakaian": "Kesatrian Ageng",
+   "topi": {
+    "n": "Blangkon Yogyakarta",
+    "bentuk": "blangkon"
+   },
+   "sapaan": {
+    "t": "Sugeng enjing!",
+    "b": "Bahasa Jawa",
+    "yakin": true
+   },
+   "nada": "diy",
+   "bunyi": "rebab",
+   "budaya": "gudeg",
+   "rumah_bentuk": "joglo"
+  },
+  {
+   "id": "jatim",
+   "nama": "Jawa Timur",
+   "pulau": "Jawa",
+   "rumah": "Rumah Joglo",
+   "musik": {
+    "n": "Bonang",
+    "cara": "dipukul"
+   },
+   "pakaian": "Pesa'an",
+   "topi": {
+    "n": "Odheng",
+    "bentuk": "odheng"
+   },
+   "sapaan": {
+    "t": "Sugeng enjing!",
+    "b": "Bahasa Jawa",
+    "yakin": true
+   },
+   "nada": "jatim",
+   "bunyi": "gong",
+   "budaya": "reog",
+   "rumah_bentuk": "joglo"
+  },
+  {
+   "id": "bali",
+   "nama": "Bali",
+   "pulau": "Bali & Nusa Tenggara",
+   "rumah": "Rumah Gapura Candi Bentar",
+   "musik": {
+    "n": "Rindik",
+    "cara": "dipukul"
+   },
+   "pakaian": "Payas Agung",
+   "topi": {
+    "n": "Udeng",
+    "bentuk": "udeng"
+   },
+   "sapaan": {
+    "t": "Rahajeng semeng!",
+    "b": "Bahasa Bali",
+    "yakin": true
+   },
+   "nada": "bali",
+   "bunyi": "bambu",
+   "budaya": "rindik",
+   "rumah_bentuk": "candi_bentar"
+  },
+  {
+   "id": "ntb",
+   "nama": "Nusa Tenggara Barat",
+   "pulau": "Bali & Nusa Tenggara",
+   "rumah": "Rumah Dalam Loka",
+   "musik": {
+    "n": "Gendang Beleq",
+    "cara": "dipukul"
+   },
+   "pakaian": "Pegon",
+   "topi": {
+    "n": "Sapuq",
+    "bentuk": "sapuq"
+   },
+   "sapaan": {
+    "t": "Selamat kelemak!",
+    "b": "Bahasa Sasak",
+    "yakin": false
+   },
+   "nada": "ntb",
+   "bunyi": "gendang",
+   "budaya": "gendangbeleq",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "ntt",
+   "nama": "Nusa Tenggara Timur",
+   "pulau": "Bali & Nusa Tenggara",
+   "rumah": "Rumah Musalaki",
+   "musik": {
+    "n": "Sasando",
+    "cara": "dipetik"
+   },
+   "pakaian": "Baju Adat Sabu",
+   "topi": {
+    "n": "Ti'i Langga",
+    "bentuk": "tiilangga"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Indonesia",
+    "yakin": true
+   },
+   "nada": "ntt",
+   "bunyi": "sasando",
+   "budaya": "sasando",
+   "rumah_bentuk": "musalaki"
+  },
+  {
+   "id": "kalbar",
+   "nama": "Kalimantan Barat",
+   "pulau": "Kalimantan",
+   "rumah": "Rumah Panjang",
+   "musik": {
+    "n": "Sampe",
+    "cara": "dipetik"
+   },
+   "pakaian": "King Baba",
+   "topi": {
+    "n": "Tengkulas bulu",
+    "bentuk": "dayak_bulu"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Indonesia",
+    "yakin": true
+   },
+   "nada": "kalbar",
+   "bunyi": "sampe",
+   "budaya": "rumahpanjang",
+   "rumah_bentuk": "panjang"
+  },
+  {
+   "id": "kalteng",
+   "nama": "Kalimantan Tengah",
+   "pulau": "Kalimantan",
+   "rumah": "Rumah Betang",
+   "musik": {
+    "n": "Garantung",
+    "cara": "dipukul"
+   },
+   "pakaian": "Upak Nyamu",
+   "topi": {
+    "n": "Lawung",
+    "bentuk": "dayak_lawung"
+   },
+   "sapaan": {
+    "t": "Salamat hanjewu!",
+    "b": "Bahasa Dayak Ngaju",
+    "yakin": true
+   },
+   "nada": "kalteng",
+   "bunyi": "gong",
+   "budaya": "betang",
+   "rumah_bentuk": "panjang"
+  },
+  {
+   "id": "kalsel",
+   "nama": "Kalimantan Selatan",
+   "pulau": "Kalimantan",
+   "rumah": "Rumah Bubungan Tinggi",
+   "musik": {
+    "n": "Panting",
+    "cara": "dipetik"
+   },
+   "pakaian": "Babaju Kun Galung Pacinan",
+   "topi": {
+    "n": "Laung",
+    "bentuk": "laung"
+   },
+   "sapaan": {
+    "t": "Selamat bisukan!",
+    "b": "Bahasa Banjar",
+    "yakin": true
+   },
+   "nada": "kalsel",
+   "bunyi": "gambus",
+   "budaya": "bubungantinggi",
+   "rumah_bentuk": "bubungan_tinggi"
+  },
+  {
+   "id": "kaltim",
+   "nama": "Kalimantan Timur",
+   "pulau": "Kalimantan",
+   "rumah": "Rumah Lamin",
+   "musik": {
+    "n": "Sampe",
+    "cara": "dipetik"
+   },
+   "pakaian": "Kustin",
+   "topi": {
+    "n": "Topi bulu enggang",
+    "bentuk": "dayak_enggang"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Indonesia",
+    "yakin": true
+   },
+   "nada": "kaltim",
+   "bunyi": "sampe",
+   "budaya": "lamin",
+   "rumah_bentuk": "panjang"
+  },
+  {
+   "id": "kaltara",
+   "nama": "Kalimantan Utara",
+   "pulau": "Kalimantan",
+   "rumah": "Rumah Baloy",
+   "musik": {
+    "n": "Jatung Utang",
+    "cara": "dipukul"
+   },
+   "pakaian": "Ta'a dan Sapei Sapaq",
+   "topi": {
+    "n": "Ikat manik",
+    "bentuk": "dayak_manik"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Indonesia",
+    "yakin": true
+   },
+   "nada": "kaltara",
+   "bunyi": "kayu",
+   "budaya": "baloy",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "gorontalo",
+   "nama": "Gorontalo",
+   "pulau": "Sulawesi",
+   "rumah": "Rumah Dulohupa",
+   "musik": {
+    "n": "Polopalo",
+    "cara": "dipukul"
+   },
+   "pakaian": "Biliu dan Makuta",
+   "topi": {
+    "n": "Makuta",
+    "bentuk": "makuta"
+   },
+   "sapaan": {
+    "t": "Paladu u dumodupo!",
+    "b": "Bahasa Gorontalo",
+    "yakin": true
+   },
+   "nada": "gorontalo",
+   "bunyi": "kayu",
+   "budaya": "dulohupa",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "sulbar",
+   "nama": "Sulawesi Barat",
+   "pulau": "Sulawesi",
+   "rumah": "Rumah Boyang",
+   "musik": {
+    "n": "Kecapi",
+    "cara": "dipetik"
+   },
+   "pakaian": "Pattuqduq Towaine",
+   "topi": {
+    "n": "Passapu",
+    "bentuk": "passapu"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Indonesia",
+    "yakin": true
+   },
+   "nada": "sulbar",
+   "bunyi": "kecapi",
+   "budaya": "boyang",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "sulteng",
+   "nama": "Sulawesi Tengah",
+   "pulau": "Sulawesi",
+   "rumah": "Rumah Souraja",
+   "musik": {
+    "n": "Ganda",
+    "cara": "dipukul"
+   },
+   "pakaian": "Baju Nggembe",
+   "topi": {
+    "n": "Siga",
+    "bentuk": "siga"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Indonesia",
+    "yakin": true
+   },
+   "nada": "sulteng",
+   "bunyi": "gendang",
+   "budaya": "souraja",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "sulut",
+   "nama": "Sulawesi Utara",
+   "pulau": "Sulawesi",
+   "rumah": "Rumah Walewangko",
+   "musik": {
+    "n": "Kolintang",
+    "cara": "dipukul"
+   },
+   "pakaian": "Laku Tepu",
+   "topi": {
+    "n": "Porong",
+    "bentuk": "porong"
+   },
+   "sapaan": {
+    "t": "Slamat pagi!",
+    "b": "Bahasa Manado",
+    "yakin": false
+   },
+   "nada": "sulut",
+   "bunyi": "kayu",
+   "budaya": "kolintang",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "sultra",
+   "nama": "Sulawesi Tenggara",
+   "pulau": "Sulawesi",
+   "rumah": "Rumah Buton",
+   "musik": {
+    "n": "Gambus",
+    "cara": "dipetik"
+   },
+   "pakaian": "Kinawo dan Babu Nggawi",
+   "topi": {
+    "n": "Kampurui",
+    "bentuk": "kampurui"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Indonesia",
+    "yakin": true
+   },
+   "nada": "sultra",
+   "bunyi": "gambus",
+   "budaya": "buton",
+   "rumah_bentuk": "panggung"
+  },
+  {
+   "id": "sulsel",
+   "nama": "Sulawesi Selatan",
+   "pulau": "Sulawesi",
+   "rumah": "Rumah Tongkonan",
+   "musik": {
+    "n": "Kecapi",
+    "cara": "dipetik"
+   },
+   "pakaian": "Baju Bodo",
+   "topi": {
+    "n": "Songkok Recca",
+    "bentuk": "songkok"
+   },
+   "sapaan": {
+    "t": "Salama' bari' basaa'!",
+    "b": "Bahasa Bugis-Makassar",
+    "yakin": true
+   },
+   "nada": "sulsel",
+   "bunyi": "kecapi",
+   "budaya": "tongkonan",
+   "rumah_bentuk": "tongkonan"
+  },
+  {
+   "id": "maluku",
+   "nama": "Maluku",
+   "pulau": "Maluku & Papua",
+   "rumah": "Rumah Baileo",
+   "musik": {
+    "n": "Tifa Totobuang",
+    "cara": "dipukul"
+   },
+   "pakaian": "Cele",
+   "topi": {
+    "n": "Kain Berang Cakalele",
+    "bentuk": "berang"
+   },
+   "sapaan": {
+    "t": "Salamat pagi!",
+    "b": "Bahasa Ambon",
+    "yakin": true
+   },
+   "nada": "maluku",
+   "bunyi": "tifa",
+   "budaya": "papeda",
+   "rumah_bentuk": "baileo"
+  },
+  {
+   "id": "malut",
+   "nama": "Maluku Utara",
+   "pulau": "Maluku & Papua",
+   "rumah": "Rumah Sasadu",
+   "musik": {
+    "n": "Korno",
+    "cara": "ditiup"
+   },
+   "pakaian": "Manteren Lamo",
+   "topi": {
+    "n": "Destar Manteren",
+    "bentuk": "destar_malut"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Indonesia",
+    "yakin": true
+   },
+   "nada": "malut",
+   "bunyi": "triton",
+   "budaya": "sasadu",
+   "rumah_bentuk": "baileo"
+  },
+  {
+   "id": "papua",
+   "nama": "Papua",
+   "pulau": "Maluku & Papua",
+   "rumah": "Rumah Kariwari",
+   "musik": {
+    "n": "Tifa",
+    "cara": "dipukul"
+   },
+   "pakaian": "Koteka atau Holim",
+   "topi": {
+    "n": "Mahkota bulu",
+    "bentuk": "bulu"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Indonesia",
+    "yakin": true
+   },
+   "nada": "suling",
+   "bunyi": "suling",
+   "budaya": "noken",
+   "rumah_bentuk": "kariwari"
+  },
+  {
+   "id": "papuabarat",
+   "nama": "Papua Barat",
+   "pulau": "Maluku & Papua",
+   "rumah": "Rumah Mod Aki Aksa (Kaki Seribu)",
+   "musik": {
+    "n": "Guoto",
+    "cara": "dipetik"
+   },
+   "pakaian": "Ewer",
+   "topi": {
+    "n": "Mahkota bulu",
+    "bentuk": "bulu_barat"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Indonesia",
+    "yakin": true
+   },
+   "nada": "papuabarat",
+   "bunyi": "sampe",
+   "budaya": "kakiseribu",
+   "rumah_bentuk": "kaki_seribu"
+  },
+  {
+   "id": "papuaselatan",
+   "nama": "Papua Selatan",
+   "pulau": "Maluku & Papua",
+   "rumah": "Rumah Jew",
+   "musik": {
+    "n": "Tifa",
+    "cara": "dipukul"
+   },
+   "pakaian": "Pummi",
+   "topi": {
+    "n": "Mahkota bulu",
+    "bentuk": "bulu_selatan"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Indonesia",
+    "yakin": true
+   },
+   "nada": "papuaselatan",
+   "bunyi": "tifa",
+   "budaya": "jew",
+   "rumah_bentuk": "panjang"
+  },
+  {
+   "id": "papuatengah",
+   "nama": "Papua Tengah",
+   "pulau": "Maluku & Papua",
+   "rumah": "Rumah Karapao",
+   "musik": {
+    "n": "Pikon",
+    "cara": "ditiup"
+   },
+   "pakaian": "Koteka atau Holim",
+   "topi": {
+    "n": "Mahkota bulu",
+    "bentuk": "bulu_tengah"
+   },
+   "sapaan": {
+    "t": "Amole!",
+    "b": "Bahasa Damal",
+    "yakin": true
+   },
+   "nada": "papuatengah",
+   "bunyi": "pikon",
+   "budaya": "pikon",
+   "rumah_bentuk": "honai"
+  },
+  {
+   "id": "papuapegunungan",
+   "nama": "Papua Pegunungan",
+   "pulau": "Maluku & Papua",
+   "rumah": "Rumah Honai",
+   "musik": {
+    "n": "Pikon",
+    "cara": "ditiup"
+   },
+   "pakaian": "Koteka atau Holim",
+   "topi": {
+    "n": "Mahkota bulu",
+    "bentuk": "bulu_gunung"
+   },
+   "sapaan": {
+    "t": "Selamat pagi!",
+    "b": "Bahasa Indonesia",
+    "yakin": true
+   },
+   "nada": "papuapegunungan",
+   "bunyi": "pikon",
+   "budaya": "honai",
+   "rumah_bentuk": "honai"
+  },
+  {
+   "id": "papuabaratdaya",
+   "nama": "Papua Barat Daya",
+   "pulau": "Maluku & Papua",
+   "rumah": "Rumah Kaki Seribu",
+   "musik": {
+    "n": "Triton",
+    "cara": "ditiup"
+   },
+   "pakaian": "Topi Kasuari",
+   "topi": {
+    "n": "Topi Kasuari",
+    "bentuk": "kasuari"
+   },
+   "sapaan": {
+    "t": "Lawobok!",
+    "b": "Bahasa Moi",
+    "yakin": true
+   },
+   "nada": "papuabaratdaya",
+   "bunyi": "triton",
+   "budaya": "triton",
+   "rumah_bentuk": "kaki_seribu"
+  }
+ ]
+}

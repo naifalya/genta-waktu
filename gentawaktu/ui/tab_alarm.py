@@ -3,7 +3,7 @@ from datetime import datetime
 
 from kivy.animation import Animation
 from kivy.clock import Clock
-from kivy.graphics import Color, Line, PopMatrix, PushMatrix, Rectangle, Rotate, Triangle
+from kivy.graphics import Color, Line, Rectangle, Triangle
 from kivy.metrics import dp, sp
 from kivy.uix.behaviors import ButtonBehavior
 from kivy.uix.boxlayout import BoxLayout
@@ -13,6 +13,7 @@ from kivy.uix.widget import Widget
 from ..core import culture, scheduler
 from ..core.models import HARI
 from . import gerak as G
+from .dering import Goyang
 from .halaman import (
     CHI,
     Halaman,
@@ -131,38 +132,28 @@ class TabAlarm(Halaman):
         for w in (self.k_ket, self.k_besar, self.k_sub):
             kol.add_widget(w)
         atas.add_widget(kol)
-        atas.add_widget(Widget(size_hint_x=None, width=dp(92)))            # tempat Si Genta (digambar di kanvas)
-        kol.bind(minimum_height=lambda w, h: setattr(atas, 'height', max(h, dp(88))))
-        k.add_widget(atas)
-        bawah = BoxLayout(size_hint_y=None, height=dp(34), spacing=dp(8))
-        # Si Genta di kartu: wajahnya = kebiasaan bangunmu (core/teman.py), topinya = nada / provinsi asal
+        # Si Genta: widget gambar biasa di slot kanan (dulu digambar langsung di kanvas kartu dan bisa tidak muncul)
         nb0 = self.app.ctl.berikutnya()
         tm = app.ctl.teman()
+        self.gun = Goyang(source=maskot(tm['suasana'], kunci_topi(nb0[1].sound if nb0 else '')),
+                          size_hint=(None, None), size=(dp(96), dp(96)), pos_hint={'top': 1})
+        atas.add_widget(self.gun)
+        kol.bind(minimum_height=lambda w, h: setattr(atas, 'height', max(h, dp(96))))
+        k.add_widget(atas)
+        bawah = BoxLayout(size_hint_y=None, height=dp(34), spacing=dp(8))
+        # wajah Si Genta = kebiasaan bangunmu (core/teman.py), topinya = nada / provinsi asal
         if tm['lencana']:
             lc = lencana_teman(tm)
             lc.pos_hint = {'center_y': .5}
             lc.bind(on_release=lambda *a: app.buka('terlewat'))          # pantau hari bangun kapan saja
             bawah.add_widget(lc)
-        with k.canvas.after:
-            PushMatrix()
-            putar = Rotate(angle=0)
-            Color(1, 1, 1, 1)
-            orn = Rectangle(source=maskot(tm['suasana'], kunci_topi(nb0[1].sound if nb0 else '')))
-            PopMatrix()
-        self._putar = G.Putar(putar)
 
-        def posisi(*_):
-            orn.pos, orn.size = (k.right - dp(110), k.top - dp(112)), (dp(100), dp(100))
-            putar.origin = (orn.pos[0] + dp(50), orn.pos[1] + dp(92))     # berayun dari gagang, seperti lonceng
-        k.bind(pos=posisi, size=posisi)
-
-        def ketuk(w, sentuh):                 # ketuk Si Genta: goyang + satu kalimat pendek
-            x, y = orn.pos
-            if x <= sentuh.x <= x + dp(100) and y <= sentuh.y <= y + dp(100):
-                G.goyang(self._putar)
-                self.gelembung(app.ctl.kalimat_teman(), k, orn)
+        def ketuk(w, sentuh):                 # ketuk Si Genta: berayun dari gagang + satu kalimat pendek
+            if w.collide_point(*sentuh.pos):
+                G.goyang(w)
+                self.gelembung(app.ctl.kalimat_teman(), k, w)
                 return True
-        k.bind(on_touch_down=ketuk)
+        self.gun.bind(on_touch_down=ketuk)
         pita_tumpal(k, C['kunyit'], dp(10), sisi=R['xl'] * .6)
         # S5: bangun sebelum alarm -> "Lewati sekali" langsung dari kartu bila alarm sudah dekat
         nb = self.app.ctl.berikutnya()

@@ -59,8 +59,12 @@ def dalam(t, now=None):
 
 
 def teks_lewati(x):
-    t = datetime.strptime(x, '%Y-%m-%d %H:%M')
-    return '%s %s' % (HARI[(t.weekday() + 1) % 7], x[-5:])
+    return kapan(datetime.strptime(x, '%Y-%m-%d %H:%M'))
+
+
+def kapan(t):
+    """datetime -> 'Sab 09:40' (nama hari lebih mudah dibaca daripada tanggal angka)."""
+    return '%s %s' % (HARI[(t.weekday() + 1) % 7], t.strftime('%H:%M'))
 
 
 def teks_alasan(r, singkat=False):

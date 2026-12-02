@@ -325,7 +325,7 @@ def test_pengingat_jatah_darurat_habis():
     app.buka('ubah_alarm', alarm=None)
     Clock.jalankan()
     teks = ' '.join(w.text for w in app.sm.current_screen.walk() if isinstance(w, kivy_palsu.Label))
-    assert 'Jatah mode darurat habis' in teks
+    assert 'Jatah darurat lagi habis' in teks
 
 
 def test_kotak_ketik_mudah_difokus_dan_tidak_digulir():
@@ -418,3 +418,38 @@ def test_tumpal_jumlah_segitiga_bulat():
     w.x, w.y, w.width, w.height = 0, 0, 347, 100
     r = pita_tumpal(w, (1, 1, 1, 1), 10)
     assert r.size[0] == 340 and r.pos[0] == 3.5                            # 17 segitiga utuh, ditengahkan
+
+
+def test_si_genta_tetap_ada_di_kartu_sesudah_alarm():
+    """Regresi (HP): sesudah 1 alarm (ada lencana, alarm berikutnya masih jauh) Si Genta hilang dari kartu."""
+    from datetime import datetime
+
+    from gentawaktu.ui.dering import Goyang
+    app = app_baru('sumbar')
+    a = app.ctl.alarms[0]
+    a.on = True
+    app.ctl.simpan()
+    app.ctl.riwayat = {datetime.now().date().isoformat(): 'bangun'}
+    app.buka_tab('alarm')
+    Clock.jalankan()
+    kartu_genta = [w for w in app.sm.current_screen.walk() if isinstance(w, Goyang)]
+    assert len(kartu_genta) == 1
+    assert os.path.exists(kartu_genta[0].source) and kartu_genta[0].source.endswith('.png')
+    assert kartu_genta[0].parent is not None and kartu_genta[0].opacity == 1
+
+
+def test_atur_jatah_langsung_ke_bagian_mode_darurat(monkeypatch):
+    """Tombol 'Atur jatah' di pengingat membuka Pengaturan tepat di bagian Mode darurat, bukan di atas."""
+    import time as _t
+
+    from gentawaktu.ui.widgets import GulirAman, Tombol
+    tujuan = []
+    monkeypatch.setattr(GulirAman, 'scroll_to', lambda self, w, **kw: tujuan.append(w.text), raising=False)
+    app = app_baru()
+    app.ctl.darurat = [_t.time() - 60, _t.time() - 30]
+    app.ingatkan_darurat()
+    teks = ' '.join(w.text for w in app.notif['darurat'].walk() if isinstance(w, kivy_palsu.Label))
+    assert 'Jatah darurat sudah habis' in teks and 'Balik lagi' in teks
+    [b for b in app.notif['darurat'].walk() if isinstance(b, Tombol) and b.label.text == 'Atur jatah'][0].tekan()
+    Clock.jalankan()
+    assert app.sm.current == 'pengaturan' and tujuan == ['MODE DARURAT']

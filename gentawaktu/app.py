@@ -109,10 +109,10 @@ class GentaWaktuApp(App):
         p['ingat_darurat'] = date.today().isoformat()
         tulis_json(self._pref(), p)
         pulih = self.ctl.darurat_pulih()
-        self.kabar('darurat', 'Jatah mode darurat habis',
-                   ('Pulih %s. ' % pulih.strftime('%d/%m %H:%M') if pulih else '') +
-                   'Pilih tantangan yang sanggup kamu selesaikan.', tetap=True,
-                   aksi=[('Atur jatah', lambda: self.buka('pengaturan')), ('Oke', lambda: None)])
+        from .ui.halaman import kapan
+        self.kabar('darurat', 'Jatah darurat sudah habis',
+                   ('Balik lagi %s. ' % kapan(pulih) if pulih else '') + 'Kalau perlu, tambah jatahnya di Pengaturan.',
+                   tetap=True, aksi=[('Atur jatah', lambda: self.buka('pengaturan', fokus='darurat')), ('Oke', lambda: None)])
 
     def keandalan(self, segar=False):
         if segar or self._kandal is None:
@@ -301,6 +301,8 @@ class GentaWaktuApp(App):
             s.siapkan(data['kat'])
         elif nama == 'detail':
             s.siapkan(data['eid'])
+        elif nama == 'pengaturan':
+            s.fokus = data.get('fokus')        # 'darurat': langsung gulir ke bagian Mode darurat
         self.riwayat.append(self.sm.current)
         self.sm.transition = self._transisi('maju')
         self.sm.current = nama

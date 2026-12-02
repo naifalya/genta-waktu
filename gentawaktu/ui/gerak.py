@@ -138,20 +138,10 @@ def tekan(w, turun):
         (Animation(skala=.95, d=.04) + Animation(skala=1, d=.32, t='out_back')).start(g)
 
 
-class Putar(EventDispatcher):
-    """Sudut putar untuk gambar yang digambar langsung di kanvas (mis. Si Genta di kartu alarm)."""
-
-    sudut = NumericProperty(0)
-
-    def __init__(self, rotate):
-        super().__init__()
-        self.bind(sudut=lambda *a: setattr(rotate, 'angle', self.sudut))
-
-
-def goyang(putar):
-    """Si Genta diketuk: goyang kiri-kanan sebentar seperti lonceng."""
+def goyang(w):
+    """Si Genta diketuk: goyang kiri-kanan sebentar seperti lonceng (w punya properti `sudut`, mis. Goyang)."""
     if not gerak_aktif():
         return
-    Animation.cancel_all(putar)
+    Animation.cancel_all(w)
     (Animation(sudut=12, d=.09, t='out_quad') + Animation(sudut=-10, d=.14, t='in_out_sine')
-     + Animation(sudut=6, d=.12, t='in_out_sine') + Animation(sudut=0, d=.22, t='out_back')).start(putar)
+     + Animation(sudut=6, d=.12, t='in_out_sine') + Animation(sudut=0, d=.22, t='out_back')).start(w)

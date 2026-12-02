@@ -58,14 +58,38 @@ def tumpal(path):
 
 
 def presplash(path):
+    """Layar pembuka: tenun samar, pita tumpal, Si Genta besar, nama, tagline, dan 4 Si Genta bertopi daerah."""
+    from PIL import ImageDraw, ImageFont
     w, h = 1080, 1920
-    tmp = path + '.g.png'
-    render(maskot.svg('senang'), tmp, 360)
-    bg = Image.new('RGBA', (w, h), NILA + (255,))      # splash: Si Genta di atas nila
-    g = Image.open(tmp)
-    bg.alpha_composite(g, ((w - 360) // 2, int(h * .36)))
+    bg = Image.new('RGBA', (w, h), NILA + (255,))
+    tenun = Image.open(os.path.join(IMAGES, 'tenun.png')).convert('RGBA')
+    pola = Image.new('RGBA', tenun.size, (255, 255, 255, 0))
+    pola.putalpha(tenun.getchannel('A').point(lambda a: a * 18 // 100))     # tenun putih ~18% (samar)
+    for x in range(0, w, pola.width):
+        for y in range(0, h, pola.height):
+            bg.alpha_composite(pola, (x, y))
+    pita = Image.open(os.path.join(IMAGES, 'tumpal.png')).convert('RGBA').resize((64, 32), Image.NEAREST)
+    kunyit = Image.new('RGBA', pita.size, (255, 184, 28, 255))
+    kunyit.putalpha(pita.getchannel('A'))
+    for x in range(0, w, pita.width):                       # pucuk rebung di atas (terbalik) dan bawah
+        bg.alpha_composite(kunyit.transpose(Image.FLIP_TOP_BOTTOM), (x, 0))
+        bg.alpha_composite(kunyit, (x, h - pita.height))
+
+    def genta(suasana, kunci, ukuran, xy):
+        tmp = path + '.%s.png' % kunci
+        render(maskot.svg(suasana, kunci), tmp, ukuran)
+        bg.alpha_composite(Image.open(tmp).convert('RGBA'), xy)
+        os.unlink(tmp)
+
+    genta('senang', '', 460, ((w - 460) // 2, 470))
+    d = ImageDraw.Draw(bg)
+    judul = ImageFont.truetype(os.path.join(FONTS, 'Poppins-Bold.ttf'), 112)
+    isi = ImageFont.truetype(os.path.join(FONTS, 'Inter-Medium.otf'), 42)
+    d.text((w / 2, 1040), 'Genta Waktu', font=judul, fill=(255, 184, 28), anchor='mm')
+    d.text((w / 2, 1130), 'Bangun bareng budaya Nusantara', font=isi, fill=(255, 247, 236, 220), anchor='mm')
+    for i, prov in enumerate(('aceh', 'jateng', 'bali', 'papua')):            # topi dari barat ke timur
+        genta('senang', prov, 170, (int(w / 2 - 2 * 190 + i * 190 + 10), 1260))
     bg.convert('RGB').save(path)
-    os.unlink(tmp)
 
 
 def main():

@@ -412,8 +412,9 @@ class ModalDarurat(ModalView):
         k.add_widget(Teks('Mode darurat', 'h2', font=FONT_DISP, tebal=True))
         if sisa <= 0:
             pulih = ctl.darurat_pulih()
-            k.add_widget(Teks('Jatah darurat habis%s. Selesaikan tantangannya, kamu pasti bisa.'
-                              % (' (pulih %s)' % pulih.strftime('%d/%m %H:%M') if pulih else ''), 'kecil', C['muted']))
+            from .halaman import kapan
+            k.add_widget(Teks('Jatah darurat lagi habis%s. Selesaikan tantangannya dulu, ya.'
+                              % (' (balik lagi %s)' % kapan(pulih) if pulih else ''), 'kecil', C['muted']))
         else:
             k.add_widget(Teks('Matikan tanpa tantangan. Sisa jatah: %d dari %d (per 7 hari).'
                               % (sisa, ctl.jatah_darurat()), 'kecil', C['muted']))

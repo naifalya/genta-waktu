@@ -19,6 +19,7 @@ from .halaman import (
     KPENDEK,
     Halaman,
     dalam,
+    kapan,
     teks_ch,
     teks_hari,
 )
@@ -118,8 +119,8 @@ class UbahAlarm(Halaman):
         if self.app.ctl.sisa_darurat() <= 0:       # saat mengatur alarm: ingatkan bahwa jatah darurat habis
             pulih = self.app.ctl.darurat_pulih()
             pv = Permukaan(otomatis=True, warna=C['mengkudu_s'], radius=R['md'], padding=(SP['md'], SP['sm']))
-            pv.add_widget(Teks('Jatah mode darurat habis%s. Pilih tantangan yang sanggup kamu selesaikan.'
-                               % (' sampai %s' % pulih.strftime('%d/%m %H:%M') if pulih else ''),
+            pv.add_widget(Teks('Jatah darurat lagi habis%s. Pilih tantangan yang masih bisa kamu kerjakan '
+                               'pas baru bangun.' % (' (balik lagi %s)' % kapan(pulih) if pulih else ''),
                                'kecil', C['mengkudu_d'], tebal=True))
             isi.add_widget(pv)
         hari = BoxLayout(size_hint_y=None, height=dp(48), spacing=dp(4))

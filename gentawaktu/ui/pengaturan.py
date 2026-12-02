@@ -1,5 +1,6 @@
 """Pengaturan, Provinsi asal, Tentang, dan Riwayat alarm (terlewat + kebiasaan bangun)."""
 
+from kivy.clock import Clock
 from kivy.metrics import dp
 from kivy.uix.image import Image
 from kivy.uix.stacklayout import StackLayout
@@ -9,6 +10,7 @@ from . import gerak as G
 from .halaman import (
     BULAN,
     Halaman,
+    kapan,
     kosong,
     teks_alasan,
 )
@@ -29,6 +31,7 @@ class Pengaturan(Halaman):
 
     def __init__(self, app, **kw):
         super().__init__(app, name='pengaturan', **kw)
+        self.fokus = None
 
     def segarkan(self):
         app, atur = self.app, self.app.ctl.atur
@@ -61,9 +64,10 @@ class Pengaturan(Halaman):
         isi.add_widget(Seksi('Saat alarm berbunyi'))
         pilihan('Bunyi paling lama', None, 'bunyi_maks', (1, 3, 5, 10), lambda v: '%d menit' % v)
         pilihan('Cek bangun setelah', None, 'cek_bangun_menit', (2, 3, 5), lambda v: '%d menit' % v)
-        isi.add_widget(Seksi('Mode darurat'))
+        seksi_darurat = Seksi('Mode darurat')
+        isi.add_widget(seksi_darurat)
         sisa, pulih = app.ctl.sisa_darurat(), app.ctl.darurat_pulih()
-        ket = 'Sisa sekarang: %d' % sisa + (' · pulih %s' % pulih.strftime('%d/%m %H:%M') if pulih else '')
+        ket = 'Sisa %d' % sisa + (' · balik lagi %s' % kapan(pulih) if pulih else '')
         pilihan('Jatah per 7 hari', ket, 'jatah_darurat', (1, 2, 3, 5), lambda v: '%dx' % v)
         isi.add_widget(Seksi('Notifikasi'))
         pilihan('Ingatkan sebelum alarm', None, 'mendatang',
@@ -95,6 +99,9 @@ class Pengaturan(Halaman):
         t = kd3.tambah(BarisDaftar('Tentang Genta Waktu'))
         t.bind(on_release=lambda *a: app.buka('tentang'))
         isi.add_widget(kd3)
+        if getattr(self, 'fokus', None) == 'darurat':    # dibuka dari pengingat "jatah darurat habis"
+            self.fokus = None
+            Clock.schedule_once(lambda dt: sv.scroll_to(seksi_darurat, padding=dp(12), animate=False), 0)
 
 
 class PilihProvinsi(Halaman):

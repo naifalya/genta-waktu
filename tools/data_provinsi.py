@@ -31,6 +31,16 @@ SUMBER = {
 
 ID_SAPA = ('Selamat pagi!', 'Bahasa Indonesia', True)
 
+# Sapaan siang, sore, malam per bahasa, hanya yang ada sumbernya (Jawa: IDN Times & UW-Madison LCTL;
+# Sunda: Akurat.co; Bali: Kamus Bali-Indonesia Balai Bahasa Bali via Wiktionary). Bahasa lain: tidak dikarang.
+WAKTU = {
+    'Selamat pagi!': ('Selamat siang!', 'Selamat sore!', 'Selamat malam!'),
+    'Sugeng enjing!': ('Sugeng siang!', 'Sugeng sonten!', 'Sugeng dalu!'),
+    'Wilujeng enjing!': ('Wilujeng siang!', 'Wilujeng sonten!', 'Wilujeng wengi!'),
+    'Rahajeng semeng!': ('Rahajeng tengai!', 'Rahajeng sanja!', 'Rahajeng wengi!'),
+}
+SEPANJANG_HARI = {'Horas!', 'Amole!', 'Lawobok!'}     # salam yang dipakai kapan saja, bukan khusus pagi
+
 # id, nama, pulau, rumah, alat musik (cara), pakaian, topi (nama, bentuk), sapaan (teks, bahasa, yakin), nada, bunyi, budaya
 P = [
     # ---------------- Sumatra
@@ -298,7 +308,9 @@ def main():
         out.append({'id': pid, 'nama': nama, 'pulau': pulau, 'rumah': 'Rumah ' + rumah,
                     'musik': {'n': musik[0], 'cara': musik[1]}, 'pakaian': pakaian,
                     'topi': {'n': topi[0], 'bentuk': topi[1]},
-                    'sapaan': {'t': sapa[0], 'b': sapa[1], 'yakin': sapa[2]},
+                    'sapaan': dict({'t': sapa[0], 'b': sapa[1], 'yakin': sapa[2]},
+                                   **dict(zip(('siang', 'sore', 'malam'), WAKTU.get(sapa[0], ()))),
+                                   **({'semua': True} if sapa[0] in SEPANJANG_HARI else {})),
                     'nada': nada, 'bunyi': bunyi, 'budaya': budaya, 'rumah_bentuk': RUMAH_BENTUK[pid]})
     assert len(out) == 38 and len({p['id'] for p in out}) == 38
     data = {'sumber': SUMBER, 'provinsi': out}

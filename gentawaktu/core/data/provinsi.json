@@ -55,7 +55,8 @@
    "sapaan": {
     "t": "Horas!",
     "b": "Salam Batak",
-    "yakin": true
+    "yakin": true,
+    "semua": true
    },
    "nada": "sumut",
    "bunyi": "gendang",
@@ -103,7 +104,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Melayu",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "riau",
    "bunyi": "gambus",
@@ -127,7 +131,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Melayu",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "kepri",
    "bunyi": "gendang",
@@ -151,7 +158,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Melayu",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "jambi",
    "bunyi": "kayu",
@@ -199,7 +209,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Indonesia",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "sumsel",
    "bunyi": "akordeon",
@@ -247,7 +260,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Melayu",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "babel",
    "bunyi": "gambus",
@@ -271,7 +287,10 @@
    "sapaan": {
     "t": "Wilujeng enjing!",
     "b": "Bahasa Sunda",
-    "yakin": true
+    "yakin": true,
+    "siang": "Wilujeng siang!",
+    "sore": "Wilujeng sonten!",
+    "malam": "Wilujeng wengi!"
    },
    "nada": "banten",
    "bunyi": "gendang",
@@ -295,7 +314,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Indonesia",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "jakarta",
    "bunyi": "tanjidor",
@@ -319,7 +341,10 @@
    "sapaan": {
     "t": "Wilujeng enjing!",
     "b": "Bahasa Sunda",
-    "yakin": true
+    "yakin": true,
+    "siang": "Wilujeng siang!",
+    "sore": "Wilujeng sonten!",
+    "malam": "Wilujeng wengi!"
    },
    "nada": "angklung",
    "bunyi": "bambu",
@@ -343,7 +368,10 @@
    "sapaan": {
     "t": "Sugeng enjing!",
     "b": "Bahasa Jawa",
-    "yakin": true
+    "yakin": true,
+    "siang": "Sugeng siang!",
+    "sore": "Sugeng sonten!",
+    "malam": "Sugeng dalu!"
    },
    "nada": "gamelan",
    "bunyi": "gong",
@@ -367,7 +395,10 @@
    "sapaan": {
     "t": "Sugeng enjing!",
     "b": "Bahasa Jawa",
-    "yakin": true
+    "yakin": true,
+    "siang": "Sugeng siang!",
+    "sore": "Sugeng sonten!",
+    "malam": "Sugeng dalu!"
    },
    "nada": "diy",
    "bunyi": "rebab",
@@ -391,7 +422,10 @@
    "sapaan": {
     "t": "Sugeng enjing!",
     "b": "Bahasa Jawa",
-    "yakin": true
+    "yakin": true,
+    "siang": "Sugeng siang!",
+    "sore": "Sugeng sonten!",
+    "malam": "Sugeng dalu!"
    },
    "nada": "jatim",
    "bunyi": "gong",
@@ -415,7 +449,10 @@
    "sapaan": {
     "t": "Rahajeng semeng!",
     "b": "Bahasa Bali",
-    "yakin": true
+    "yakin": true,
+    "siang": "Rahajeng tengai!",
+    "sore": "Rahajeng sanja!",
+    "malam": "Rahajeng wengi!"
    },
    "nada": "bali",
    "bunyi": "bambu",
@@ -463,7 +500,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Indonesia",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "ntt",
    "bunyi": "sasando",
@@ -487,7 +527,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Indonesia",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "kalbar",
    "bunyi": "sampe",
@@ -559,7 +602,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Indonesia",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "kaltim",
    "bunyi": "sampe",
@@ -583,7 +629,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Indonesia",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "kaltara",
    "bunyi": "kayu",
@@ -631,7 +680,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Indonesia",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "sulbar",
    "bunyi": "kecapi",
@@ -655,7 +707,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Indonesia",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "sulteng",
    "bunyi": "gendang",
@@ -703,7 +758,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Indonesia",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "sultra",
    "bunyi": "gambus",
@@ -775,7 +833,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Indonesia",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "malut",
    "bunyi": "triton",
@@ -799,7 +860,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Indonesia",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "suling",
    "bunyi": "suling",
@@ -823,7 +887,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Indonesia",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "papuabarat",
    "bunyi": "sampe",
@@ -847,7 +914,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Indonesia",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "papuaselatan",
    "bunyi": "tifa",
@@ -871,7 +941,8 @@
    "sapaan": {
     "t": "Amole!",
     "b": "Bahasa Damal",
-    "yakin": true
+    "yakin": true,
+    "semua": true
    },
    "nada": "papuatengah",
    "bunyi": "pikon",
@@ -895,7 +966,10 @@
    "sapaan": {
     "t": "Selamat pagi!",
     "b": "Bahasa Indonesia",
-    "yakin": true
+    "yakin": true,
+    "siang": "Selamat siang!",
+    "sore": "Selamat sore!",
+    "malam": "Selamat malam!"
    },
    "nada": "papuapegunungan",
    "bunyi": "pikon",
@@ -919,7 +993,8 @@
    "sapaan": {
     "t": "Lawobok!",
     "b": "Bahasa Moi",
-    "yakin": true
+    "yakin": true,
+    "semua": true
    },
    "nada": "papuabaratdaya",
    "bunyi": "triton",

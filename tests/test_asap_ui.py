@@ -454,3 +454,21 @@ def test_atur_jatah_langsung_ke_bagian_mode_darurat(monkeypatch):
     [b for b in app.notif['darurat'].walk() if isinstance(b, Tombol) and b.label.text == 'Atur jatah'][0].tekan()
     Clock.jalankan()
     assert app.sm.current == 'pengaturan' and tujuan == ['MODE DARURAT']
+
+
+def test_volume_100_tersimpan_dan_dipakai_saat_berbunyi():
+    """Laporan HP: volume diatur 100 tapi dering terasa tetap 15%."""
+    app = app_baru()
+    a = app.ctl.alarm_baru()
+    app.ctl.simpan_alarm(a)
+    app.buka('ubah_alarm', alarm=app.ctl.alarms[0])
+    ua = app.layar['ubah_alarm']
+    app.buka('nada', obj=ua.a, ks='sound', kv='vol')
+    app.layar['nada']._vol(100)
+    app.kembali()
+    ua.simpan()
+    assert app.ctl.alarms[0].vol == 100
+    putar = []
+    app.pemutar.putar = lambda k, v: putar.append(v)
+    app.dering(app.ctl.alarms[0], uji=True)
+    assert putar == [1.0]

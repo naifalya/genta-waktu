@@ -214,7 +214,11 @@ def test_sapaan_nada_menjembatani_alarm_ke_budaya():
     from gentawaktu.core import catalog, culture
     assert catalog.sapaan_nada('gamelan', 6)[0] == 'Sugeng enjing!'
     assert catalog.sapaan_nada('angklung', 6)[0] == 'Wilujeng enjing!'
-    assert catalog.sapaan_nada('gamelan', 20)[0] == 'Selamat malam!'
+    assert catalog.sapaan_nada('gamelan', 20)[0] == 'Sugeng dalu!'
+    assert catalog.sapaan_nada('gamelan', 13)[0] == 'Sugeng siang!'
+    assert catalog.sapaan_nada('gamelan', 2)[0] == 'Sugeng dalu!'            # dini hari = malam
+    assert catalog.sapaan_nada('sumut', 16)[0] == 'Horas!'                  # salam sepanjang hari
+    assert catalog.sapaan_nada('aceh', 13) [:2] == ('Selamat siang!', 'Kalau pagi: Seulamat beungoh!')
     from gentawaktu.core import provinsi
     for p in provinsi.SEMUA:
         assert culture.by_id(p['budaya']) is not None, p['id']

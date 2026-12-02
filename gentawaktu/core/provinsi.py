@@ -58,10 +58,12 @@ def dari_teks(teks):
 def sapaan(nada, jam):
     """(sapaan, keterangan, id_budaya atau None) untuk layar Selamat Pagi, mengikuti provinsi nada alarm."""
     p = dari_nada(nada)
-    if 4 <= jam < 11 and p:
-        s = p['sapaan']
-        return s['t'], '%s · %s' % (s['b'], p['nama']), p['budaya']
-    if 4 <= jam < 11:
-        return 'Selamat pagi!', 'Kamu berhasil bangun.', None
-    s = 'Selamat siang!' if 11 <= jam < 15 else 'Selamat sore!' if 15 <= jam < 18 else 'Selamat malam!'
-    return s, 'Kamu berhasil bangun.', p['budaya'] if p else None
+    waktu = 'pagi' if 4 <= jam < 11 else 'siang' if 11 <= jam < 15 else 'sore' if 15 <= jam < 18 else 'malam'
+    if not p:
+        return 'Selamat %s!' % waktu, 'Kamu berhasil bangun.', None
+    s = p['sapaan']
+    teks = s['t'] if waktu == 'pagi' or s.get('semua') else s.get(waktu)
+    if teks:
+        return teks, '%s · %s' % (s['b'], p['nama']), p['budaya']
+    # bahasa ini baru punya sapaan pagi di data kami: pakai bahasa Indonesia, sapaan paginya tetap ditunjukkan
+    return 'Selamat %s!' % waktu, 'Kalau pagi: %s' % s['t'], p['budaya']

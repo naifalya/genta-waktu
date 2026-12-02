@@ -387,7 +387,7 @@ class Nada(Halaman):
 
     def _vol(self, v):
         setattr(self.obj, self.kv, v)
-        self.l_vol.text = '%d%%%s' % (v, ' · naik perlahan ke 100%% dalam 25 detik' if self.ks == 'sound' else '')
+        self.l_vol.text = '%d%%%s' % (v, ' · naik perlahan ke 100%% dalam 25 detik' if self.ks == 'sound' and getattr(self.obj, 'naik', False) else '')
 
     def _pilih(self, k):
         setattr(self.obj, self.ks, k)

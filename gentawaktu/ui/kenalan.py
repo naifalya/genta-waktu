@@ -177,10 +177,8 @@ class Kenalan(Screen):
         return kd
 
     def _perbaiki(self, kunci):
-        if kunci == 'notifikasi':
-            self.app.jembatan.minta_izin()
-        else:
-            self.app.jembatan.buka_pengaturan(kunci)
+        # Notifikasi juga lewat halaman pengaturan: Android berhenti menampilkan dialog izin setelah ditolak 2x
+        self.app.jembatan.buka_pengaturan(kunci)
         Clock.schedule_once(lambda dt: self.tampilkan(), 2)   # periksa ulang setelah pengguna kembali
 
     # ---------- navigasi ----------

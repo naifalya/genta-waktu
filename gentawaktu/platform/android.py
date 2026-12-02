@@ -231,7 +231,12 @@ class JembatanAndroid(Jembatan):
                 return
             self.act.startActivity(it)
         except Exception as e:
+            # HP tertentu (mis. Realme/ColorOS) tidak punya halaman khusus itu: buka halaman info aplikasi saja
             _log('buka pengaturan', kunci, e)
+            try:
+                self.act.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, paket))
+            except Exception as e2:
+                _log('buka info aplikasi', e2)
 
     def buka_url(self, url):
         try:

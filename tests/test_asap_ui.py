@@ -394,7 +394,8 @@ def test_kartu_alarm_dekat_rapi():
     from gentawaktu.ui.widgets import Tombol
     app = app_baru()
     a = app.ctl.alarm_baru()
-    a.time, a.days, a.on = (datetime.now() + timedelta(seconds=50)).strftime('%H:%M'), list(range(7)), True
+    # menit berikutnya = selalu 1-60 detik lagi (dulu +50 detik dibulatkan bisa jatuh di menit yang sudah lewat)
+    a.time, a.days, a.on = (datetime.now() + timedelta(minutes=1)).strftime('%H:%M'), list(range(7)), True
     app.ctl.simpan_alarm(a)
     app.ctl.riwayat = {datetime.now().date().isoformat(): 'bangun'}
     app.buka_tab('alarm')

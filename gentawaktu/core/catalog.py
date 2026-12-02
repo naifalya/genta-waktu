@@ -47,7 +47,7 @@ def berkas_nada(k):
 # Rekomendasi alarm (hanya tantangan umum; budaya dipilih manual lewat menunya sendiri)
 REKOMENDASI_ALARM = [
     {'t': 'Mudah bangun', 'd': 'Gamelan lembut, volume naik perlahan. Matikan dengan mengetik pepatah.', 's': 'gamelan', 'v': 15, 'c': 'type', 'f': 0},
-    {'t': 'Bangun semangat', 'd': 'Angklung ceria. Matikan dengan mengikuti gerakan.', 's': 'angklung', 'v': 30, 'c': 'dance', 'f': 1},
+    {'t': 'Bangun semangat', 'd': 'Angklung ceria. Matikan dengan menggoyang HP.', 's': 'angklung', 'v': 30, 'c': 'shake', 'f': 1},
     {'t': 'Agak susah bangun', 'd': 'Talempong nyaring. Matikan dengan menggoyangkan HP.', 's': 'talempong', 'v': 40, 'c': 'shake', 'f': 1},
     {'t': 'Susah sekali bangun', 'd': 'Alarm darurat yang keras. Tantangan umum acak, tingkat sulit.', 's': 'rocket', 'v': 70, 'c': 'mix', 'f': 2},
 ]

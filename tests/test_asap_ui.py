@@ -185,3 +185,236 @@ def test_ketuk_si_genta_dan_selamat_pagi_dengan_hitungan():
     pagi = list(app.layar['pagi'].walk())
     assert any(isinstance(w, KartuMinggu) for w in pagi) and any(isinstance(w, Taburan) for w in pagi)
     assert any(getattr(w, 'source', '').endswith('ceria_udeng.png') for w in pagi)
+
+
+def _app_saat_layanan_berdering():
+    """Meniru HP: layanan latar sudah membunyikan alarm, lalu aplikasi baru dibuka (proses baru)."""
+    import time as _t
+
+    from gentawaktu.core.storage import Store
+    folder = tempfile.mkdtemp()
+    os.environ['GENTA_DATA_DIR'] = folder
+    from gentawaktu.core.controller import Controller
+    c = Controller(Store(folder))
+    c.ubah_pengaturan(kenalan=True)
+    a = c.alarms[0]
+    a.on = True
+    c.simpan()
+    st = c.store.status()
+    st['dering'] = {'alarm_id': a.id, 'key': '%d@2026-12-02 06:17' % a.id, 'ke': 1, 'tunda': 0,
+                    'mulai': _t.time(), 'mulai_asli': _t.time(), 'jadwal': '2026-12-02 06:17', 'dicoba': []}
+    c.store.simpan_status(st)
+    from gentawaktu.app import GentaWaktuApp
+    app = GentaWaktuApp()
+    app.build()                 # Kivy palsu: detak pertama berjalan di sini, SEBELUM _mulai (seperti HP lambat)
+    Clock.jalankan()            # _mulai berjalan
+    return app
+
+
+def test_alarm_dari_layanan_langsung_tampil_saat_aplikasi_dibuka():
+    """Regresi (HP sungguhan): suara berbunyi tetapi layar tantangan tidak muncul saat aplikasi dibuka."""
+    app = _app_saat_layanan_berdering()
+    assert app.sm.current == 'dering'
+    assert app.ctl.sesi is not None and not app.ctl.sesi.uji
+
+
+def test_layar_dering_kembali_bila_tertimpa():
+    """Selama berdering, layar lain tidak boleh menutupi tantangan: detak berikutnya mengembalikannya."""
+    app = _app_saat_layanan_berdering()
+    sesi = app.ctl.sesi
+    app.buka_tab('alarm')                    # misal ada navigasi lain yang menimpa
+    assert app.sm.current == 'alarm'
+    app._detak(0)
+    assert app.sm.current == 'dering' and app.ctl.sesi is sesi     # tantangan yang sama, tidak diulang
+
+
+def test_roda_jam_bisa_digeser_di_dalam_halaman_bergulir():
+    """Regresi (HP): menggeser roda jam malah menggulir halaman, jadi jam hanya bisa diubah dengan diketuk."""
+    import types
+
+    from gentawaktu.ui.widgets import GulirAman, RodaAngka
+    app = app_baru()
+    app.buka('ubah_alarm', alarm=None)
+    Clock.jalankan()
+    sv = [w for w in app.sm.current_screen.walk() if isinstance(w, GulirAman)][0]
+    roda = [w for w in sv.walk() if isinstance(w, RodaAngka)][0]
+    roda.x, roda.y, roda.width, roda.height = 50, 300, dp(96), dp(240)
+    sv.x, sv.y, sv.width, sv.height = 0, 0, 400, 800
+    sv.do_scroll_y = True
+    def sentuhan(x, y):
+        return types.SimpleNamespace(pos=(x, y), x=x, y=y, dx=0, dy=0, ud={}, grab_current=None,
+                                     grab=lambda w: None, ungrab=lambda w: None)
+    di_roda = sentuhan(roda.center_x, roda.center_y)
+    sv.on_touch_down(di_roda)
+    assert sv.do_scroll_y is False            # selama jari di roda, halaman tidak ikut bergulir
+    sv.on_touch_up(di_roda)
+    assert sv.do_scroll_y is True             # setelah jari diangkat, halaman bisa digulir lagi
+    di_luar = sentuhan(380, 20)
+    sv.on_touch_down(di_luar)
+    assert sv.do_scroll_y is True             # sentuhan di luar roda tetap menggulir halaman
+
+
+@pytest.mark.parametrize('jenis', ['math', 'tap', 'shake', 'type', 'memory', 'mix'])
+@pytest.mark.parametrize('dering', ['biasa', 'tunda_habis', 'cek_bangun'])
+def test_setiap_tantangan_di_setiap_jenis_dering(jenis, dering):
+    """Regresi (HP): aplikasi keluar sendiri saat tantangan dibuka. Penyebab: 'Ingat urutan' memakai
+    self.pos sebagai penghitung (di Kivy, pos = posisi widget). Sekarang setiap tantangan dicoba di
+    dering biasa, dering setelah jatah tunda habis, dan dering 'masih bangun?'."""
+    import time as _t
+
+    from gentawaktu.core.controller import Controller
+    from gentawaktu.core.storage import Store
+    folder = tempfile.mkdtemp()
+    os.environ['GENTA_DATA_DIR'] = folder
+    c = Controller(Store(folder))
+    c.ubah_pengaturan(kenalan=True)
+    a = c.alarms[0]
+    a.on, a.ch, a.tunda_maks = True, jenis, 2
+    c.simpan()
+    d = {'alarm_id': a.id, 'key': '1@2026-12-02 06:40', 'ke': 1, 'tunda': 0, 'mulai': _t.time(),
+         'mulai_asli': _t.time(), 'jadwal': '2026-12-02 06:40', 'dicoba': []}
+    if dering == 'tunda_habis':
+        d.update(ke=3, tunda=2)
+    elif dering == 'cek_bangun':
+        d.update(key=d['key'] + '-cek', cek=True, tunda=2)
+    st = c.store.status()
+    st['dering'] = d
+    c.store.simpan_status(st)
+    from gentawaktu.app import GentaWaktuApp
+    app = GentaWaktuApp()
+    app.build()
+    Clock.jalankan()
+    assert app.sm.current == 'dering'
+    layar = app.layar['dering']
+    layar._mulai_tantangan()
+    for _ in range(4):                     # jalankan detak & semua jadwal tantangan (memutar urutan, dll.)
+        app._detak(0)
+        Clock.jalankan()
+    assert app.sm.current == 'dering'      # tidak keluar / berpindah sendiri
+    layar.selesai()
+    Clock.jalankan()
+    assert app.sm.current == 'pagi' and app.ctl.status().get('dering') is None
+
+
+def test_mode_darurat_langsung_tersedia_dan_jatah_bisa_diatur():
+    """Darurat bisa dipakai sejak detik pertama; jumlah jatahnya mengikuti Pengaturan."""
+    app = app_baru()
+    a = contoh_alarm(app)
+    app.dering(a)
+    Clock.jalankan()
+    layar = app.layar['dering']
+    teks = [w.label.text for w in tombol(layar) if hasattr(w, 'label')]
+    assert any('Mode darurat' in t for t in teks)               # tampil sebelum tantangan dibuka
+    app.ctl.ubah_pengaturan(jatah_darurat=5)
+    assert app.ctl.sisa_darurat() == 5
+    app.ctl.ubah_pengaturan(jatah_darurat=7)                    # nilai tak valid -> bawaan
+    assert app.ctl.jatah_darurat() == 2
+
+
+def test_pengingat_jatah_darurat_habis():
+    """Jatah habis: diingatkan sekali per hari saat aplikasi dibuka, dan ada catatan di halaman Ubah alarm."""
+    import time as _t
+    app = app_baru()
+    app.ctl.darurat = [_t.time() - 60, _t.time() - 30]          # 2 dari 2 sudah dipakai
+    assert app.ctl.sisa_darurat() == 0 and app.ctl.darurat_pulih() is not None
+    app.ingatkan_darurat()
+    assert 'darurat' in app.notif
+    app.tutup_kabar('darurat', cepat=True)
+    app.ingatkan_darurat()                                    # hari yang sama: tidak diulang
+    assert 'darurat' not in app.notif
+    app.buka('ubah_alarm', alarm=None)
+    Clock.jalankan()
+    teks = ' '.join(w.text for w in app.sm.current_screen.walk() if isinstance(w, kivy_palsu.Label))
+    assert 'Jatah mode darurat habis' in teks
+
+
+def test_kotak_ketik_mudah_difokus_dan_tidak_digulir():
+    """Regresi (HP): setelah keluar dari kotak ketik, harus mengetuk berkali-kali agar keyboard muncul lagi."""
+    import types
+
+    from gentawaktu.ui.tantangan import KotakKetik
+    from gentawaktu.ui.widgets import GulirAman
+    app = app_baru()
+    a = contoh_alarm(app)
+    a.ch = 'type'
+    app.dering(a)
+    Clock.jalankan()
+    app.layar['dering']._mulai_tantangan()
+    Clock.jalankan()
+    kotak = [w for w in app.sm.current_screen.walk() if isinstance(w, KotakKetik)][0]
+    sv = [w for w in app.sm.current_screen.walk() if isinstance(w, GulirAman)][0]
+    kotak.x, kotak.y, kotak.width, kotak.height = 20, 300, 300, 60
+    sv.x, sv.y, sv.width, sv.height, sv.do_scroll_y = 0, 0, 400, 800, True
+    pinggir = types.SimpleNamespace(pos=(25, 305), x=25, y=305, ud={})   # pojok kotak, jauh dari teks
+    assert sv._di_atas_roda(pinggir)                                     # halaman tidak mencuri ketukan
+    kotak.ti.focus = False
+    assert kotak.on_touch_down(pinggir) is True and kotak.ti.focus is True
+    assert kotak.ti.multiline is True                                    # pepatah panjang terbungkus
+
+
+def test_pengingat_berbunyi_walau_layanan_latar_aktif():
+    """Regresi (HP): pengingat yang muncul saat aplikasi terbuka tidak bersuara (suara diserahkan ke layanan)."""
+    from gentawaktu.ui.dering import PengingatAgenda
+    app = app_baru()
+    app.jembatan.layanan_aktif = True
+    diputar = []
+    app.pemutar.pratinjau = lambda kunci, vol, detik=5, selesai=None: diputar.append(kunci)
+    PengingatAgenda(app, {'k': 'a1', 'time': '12:00', 'text': 'Makan siang', 'snd': 'chime', 'vol': 60,
+                          'rep': 30, 'speak': False})
+    assert diputar and set(diputar) == {'chime'}      # bersuara (dulu: tidak sama sekali)
+
+
+def test_suara_alarm_tidak_sunyi_dan_tidak_dobel():
+    """Layanan beku -> aplikasi membunyikan sendiri; layanan hidup/menyusul -> aplikasi diam (tidak dobel)."""
+    app = app_baru()
+    app.jembatan.layanan_aktif = True
+    a = contoh_alarm(app)
+    diputar = []
+    app.pemutar.putar = lambda kunci, vol: diputar.append(kunci)
+    app.pemutar.hentikan = lambda: diputar.append('henti')
+    entri = {'key': '1@2026-12-02 06:30', 'ke': 1, 'alarm_id': a.id}
+    app.dering(a, entri=entri)                    # belum ada detak layanan = layanan beku
+    layar = app.layar['dering']
+    assert layar.suara_lokal and a.sound in diputar
+    app.ctl.store.detak_layanan(bunyi='1@2026-12-02 06:30#1')   # layanan bangun & ikut berbunyi
+    layar.serah_ke_layanan()
+    assert not layar.suara_lokal and diputar[-1] == 'henti'
+    layar._bersihkan()
+    app.ctl.sesi = None
+    diputar.clear()
+    app.ctl.store.detak_layanan()                 # layanan hidup sejak awal
+    app.dering(a, entri=dict(entri, key='1@2026-12-03 06:30'))
+    assert not app.layar['dering'].suara_lokal and a.sound not in diputar
+
+
+def test_kartu_alarm_dekat_rapi():
+    """Regresi (HP): alarm < 1 menit lagi + lencana + Lewati sekali membuat kartu memanjang & berantakan."""
+    from datetime import datetime, timedelta
+
+    from gentawaktu.ui.widgets import Tombol
+    app = app_baru()
+    a = app.ctl.alarm_baru()
+    a.time, a.days, a.on = (datetime.now() + timedelta(seconds=50)).strftime('%H:%M'), list(range(7)), True
+    app.ctl.simpan_alarm(a)
+    app.ctl.riwayat = {datetime.now().date().isoformat(): 'bangun'}
+    app.buka_tab('alarm')
+    Clock.jalankan()
+    layar = app.sm.current_screen
+    teks = [w.text for w in layar.walk() if isinstance(w, kivy_palsu.Label)]
+    assert 'Bangun bareng 1 hari' in teks
+    assert any(t in ('sebentar lagi', '1 menit') for t in teks)          # tidak lagi "kurang dari 1 menit"
+    lewati = [w for w in layar.walk() if isinstance(w, Tombol) and w.label.text == 'Lewati sekali']
+    assert lewati
+    from gentawaktu.ui.layar import Lencana
+    lc = [w for w in layar.walk() if isinstance(w, Lencana)][0]
+    assert lc.parent is lewati[0].parent                                   # satu baris, bukan dua baris terpisah
+    lc.tekan()
+    assert app.sm.current == 'terlewat'                                    # lencana membuka pantauan hari
+
+
+def test_tumpal_jumlah_segitiga_bulat():
+    from gentawaktu.ui.widgets import pita_tumpal
+    w = kivy_palsu.Widget()
+    w.x, w.y, w.width, w.height = 0, 0, 347, 100
+    r = pita_tumpal(w, (1, 1, 1, 1), 10)
+    assert r.size[0] == 340 and r.pos[0] == 3.5                            # 17 segitiga utuh, ditengahkan

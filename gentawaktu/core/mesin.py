@@ -57,6 +57,19 @@ def _antrean_lanjut(st, ts, ev):
         _masuk(st, st['antrean'].pop(0), ts, ev)
 
 
+def id_nyala():
+    """ID unik yang berganti setiap kali HP dinyalakan (Linux/Android). None bila tidak tersedia (mis. Windows).
+
+    Dipakai untuk membedakan alarm yang tidak sempat berbunyi karena HP MATI (ID berganti) dari karena
+    aplikasi DIBEKUKAN sistem/penghemat baterai saat HP tetap menyala (ID sama).
+    """
+    try:
+        with open('/proc/sys/kernel/random/boot_id') as f:
+            return f.read().strip() or None
+    except OSError:
+        return None
+
+
 def _catat_terlewat(st, a, entri, alasan, ts):
     jadwal = entri.get('jadwal') or _dt(entri.get('mulai_asli', ts)).strftime('%Y-%m-%d %H:%M')
     r = {'alarm_id': a.id, 'label': a.label or 'Alarm', 'jam': jadwal[-5:], 'tanggal': jadwal[:10],
@@ -64,6 +77,16 @@ def _catat_terlewat(st, a, entri, alasan, ts):
          'ts': ts, 'dilihat': False, 'key': entri.get('key', '')}
     st.setdefault('terlewat', []).append(r)
     return r
+
+
+def penyebab_tidak_sempat(r, singkat=False):
+    """Kalimat penyebab alarm 'tidak sempat berbunyi', jujur sesuai yang bisa diketahui."""
+    if r.get('hp_mati') is True:
+        return 'HP mati' if singkat else 'HP mati atau dinyalakan ulang saat jadwal alarm.'
+    if r.get('hp_mati') is False:
+        return 'Dibekukan sistem' if singkat else ('HP menyala, tetapi Genta Waktu dibekukan penghemat baterai. '
+                                                   'Atur baterai ke "Tidak dibatasi" dan nyalakan Mulai otomatis.')
+    return 'HP mati / dibekukan' if singkat else 'HP mati, atau Genta Waktu dibekukan penghemat baterai.'
 
 
 def _tunda(st, a, ts, otomatis):
@@ -82,8 +105,13 @@ def langkah(alarms, agenda, st, now, atur):
     peta = _peta(alarms)
     fired = set(st.get('fired', []))
 
-    # S4: jadwal yang lewat saat HP mati / aplikasi dihentikan
+    # S4: jadwal yang lewat saat HP mati / aplikasi dibekukan sistem
     akhir = st.get('terakhir_aktif')
+    nyala_lama, nyala = st.get('id_nyala'), id_nyala()
+    # True = HP sempat mati/nyala ulang, False = HP tetap menyala (aplikasi dibekukan), None = tidak diketahui
+    hp_mati = (nyala_lama != nyala) if (nyala_lama and nyala) else None
+    if nyala:
+        st['id_nyala'] = nyala
     if akhir and ts - akhir > 90:
         for a in alarms:
             if not a.on:
@@ -94,6 +122,7 @@ def langkah(alarms, agenda, st, now, atur):
                     continue
                 fired.add(k)
                 r = _catat_terlewat(st, a, {'jadwal': t.strftime('%Y-%m-%d %H:%M'), 'key': k}, 'tidak_sempat', ts)
+                r['hp_mati'] = hp_mati
                 ev.append(('terlewat', a, r))
                 if a.sekali:
                     ev.append(('nonaktif', a))

@@ -8,7 +8,8 @@ ATURAN PEMISAHAN (wajib):
 import random
 from dataclasses import dataclass
 
-TANTANGAN_UMUM = ('shake', 'math', 'tap', 'type', 'dance', 'memory')
+# 'Ikuti gerakan' (dance) dihapus: tidak andal dibaca di HP. Alarm lama otomatis diganti 'Goyang' (models.py).
+TANTANGAN_UMUM = ('shake', 'math', 'tap', 'type', 'memory')
 TANTANGAN_BUDAYA = ('budaya',)
 MODE_ACAK = 'mix'
 
@@ -17,14 +18,13 @@ LABEL = {
     'math': 'Soal matematika',
     'tap': 'Ketuk cepat',
     'type': 'Ketik pepatah',
-    'dance': 'Ikuti gerakan',
     'memory': 'Ingat urutan nada & warna',
     'mix': 'Acak (hanya tantangan umum)',
     'budaya': 'Kuis Budaya Nusantara',
 }
 LABEL_PENDEK = {
     'shake': 'Goyang', 'math': 'Matematika', 'tap': 'Ketuk cepat', 'type': 'Ketik pepatah',
-    'dance': 'Ikuti gerakan', 'memory': 'Ingat urutan', 'mix': 'Acak umum', 'budaya': 'Budaya',
+    'memory': 'Ingat urutan', 'mix': 'Acak umum', 'budaya': 'Budaya',
 }
 TINGKAT = ['Mudah', 'Sedang', 'Sulit']
 
@@ -34,7 +34,6 @@ TARGET = {
     'tap': (30, 60, 100),
     'math': (2, 3, 5),
     'memory': (3, 5, 7),
-    'dance': (4, 6, 9),
     'budaya': (3, 4, 5),
 }
 
@@ -126,18 +125,6 @@ def normalisasi_teks(s):
     s = s.lower()
     s = re.sub(r'[^\w\s-]', '', s)
     return re.sub(r'\s+', ' ', s).strip()
-
-
-GERAKAN = [
-    ('Joget bebas!', 'all'), ('Gerak ke kiri', 'L'), ('Gerak ke kanan', 'R'),
-    ('Angkat tangan tinggi-tinggi', 'T'), ('Lompat-lompat!', 'all'),
-    ('Goyang pinggul', 'B'), ('Tepuk lalu putar badan', 'all'),
-]
-
-
-def langkah_gerakan(tingkat, rng=None):
-    r = rng or random
-    return [r.choice(GERAKAN)[0] for _ in range(TARGET['dance'][tingkat])]
 
 
 def urutan_memori(tingkat, rng=None):

@@ -156,7 +156,7 @@ class Widget:
         for w in list(self.children):
             self.remove_widget(w)
 
-    def walk(self):
+    def walk(self, restrict=False, loopback=False):
         yield self
         for c in self.children:
             yield from c.walk()
@@ -263,6 +263,7 @@ class Label(Widget):
 class TextInput(Widget):
     text = ''
     focus = False
+    minimum_height = 40.0
 
 
 class Screen(Widget):

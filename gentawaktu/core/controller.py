@@ -12,7 +12,7 @@ from . import culture, mesin, provinsi, scheduler, teman
 from .challenges import catat_hasil, pilih_tantangan, tingkat_efektif
 from .models import Agenda, Alarm, pengaturan_bersih
 
-KUOTA_DARURAT = 2
+KUOTA_DARURAT = 2                 # bawaan; bisa diubah di Pengaturan (atur['jatah_darurat'])
 JENDELA_DARURAT = 7 * 86400
 
 
@@ -270,12 +270,21 @@ class Controller:
         mesin.jawab_cek_bangun(st)
         self.store.simpan_status(st)
 
+    def jatah_darurat(self):
+        return int(self.atur.get('jatah_darurat', KUOTA_DARURAT))
+
     def sisa_darurat(self, uji=False):
         if uji:
-            return KUOTA_DARURAT
+            return max(1, self.jatah_darurat())
         batas = time.time() - JENDELA_DARURAT
         self.darurat = [t for t in self.darurat if t > batas]
-        return max(0, KUOTA_DARURAT - len(self.darurat))
+        return max(0, self.jatah_darurat() - len(self.darurat))
+
+    def darurat_pulih(self):
+        """Kapan satu jatah darurat kembali (datetime), atau None bila masih ada sisa."""
+        if self.sisa_darurat() > 0 or not self.darurat:
+            return None
+        return datetime.fromtimestamp(min(self.darurat) + JENDELA_DARURAT)
 
     # ---------- Si Genta teman bangun ----------
     def teman(self, now=None):

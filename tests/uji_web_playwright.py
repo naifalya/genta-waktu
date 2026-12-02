@@ -156,7 +156,7 @@ with sync_playwright() as pw:
     p = buka(ctx)
     r = p.evaluate("""()=>{const T=window.__gentaWaktu;let b=0,u=0;
       for(let i=0;i<1000;i++){const x=T.pilihTantangan({ch:'budaya',bcat:'tari'});if(x.grup==='budaya'&&x.kat==='tari')b++}
-      for(const c of ['shake','math','tap','type','dance','memory','mix'])for(let i=0;i<200;i++)if(T.pilihTantangan({ch:c}).grup!=='umum')u++;
+      for(const c of ['shake','math','tap','type','memory','mix'])for(let i=0;i<200;i++)if(T.pilihTantangan({ch:c}).grup!=='umum')u++;
       return {b,u,irisan:T.TANTANGAN_UMUM.filter(x=>T.TANTANGAN_BUDAYA.includes(x))}}""")
     cek('Antrean budaya & umum tidak bercampur', r['b'] == 1000 and r['u'] == 0 and r['irisan'] == [], r)
     p.close()

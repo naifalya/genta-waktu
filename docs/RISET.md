@@ -35,7 +35,7 @@ Dokumen ini menjawab masukan tim:
 | S5 | Bangun sebelum alarm | Notifikasi *alarm mendatang* → **Lewati sekali**. Jadwal berulang tetap aktif |
 | S6 | Dua alarm pada menit yang sama, atau alarm baru jatuh tempo saat alarm lain berdering | Masuk **antrean** dan berbunyi setelah alarm pertama selesai |
 | S7 | Mematikan alarm lalu tidur lagi | **Cek bangun** (opsional): 3 menit setelah dimatikan muncul "Masih bangun?". Bila tidak dijawab dalam 60 detik, alarm berdering lagi |
-| S8 | HP harus segera dipakai | **Mode darurat** (tahan 5 detik + ketik DARURAT, jatah 2×/minggu). Tidak dihitung terlewat |
+| S8 | HP harus segera dipakai | **Mode darurat** (langsung tersedia, tahan 2 detik; jatah per 7 hari bisa diatur, bawaan 2×). Tidak dihitung terlewat |
 | S9 | Izin/sistem menghalangi (notifikasi mati, alarm tepat ditolak, layar penuh ditolak di Android 14, optimasi baterai, volume alarm 0) | **Pemeriksaan keandalan** menampilkan butir yang bermasalah dan tombol menuju pengaturannya |
 | S10 | Mode uji | Tidak memengaruhi tunda, terlewat, adaptif, maupun jatah darurat |
 

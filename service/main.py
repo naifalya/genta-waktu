@@ -28,7 +28,8 @@ from gentawaktu.platform import android_util as au  # noqa: E402
 SUARA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gentawaktu', 'assets', 'sounds')
 NID_DERING, NID_AGENDA, NID_LEWAT, NID_CEK = 1001, 1002, 1003, 1004
 NID_TUNDA, NID_MENDATANG = 2000, 3000          # + id alarm
-BATAS_BERBUNYI = 30 * 60          # pengaman: suara berhenti sendiri setelah 30 menit
+BATAS_BERBUNYI = 30 * 60
+HARI = ('Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min')          # pengaman: suara berhenti sendiri setelah 30 menit
 
 svc = autoclass('org.kivy.android.PythonService').mService
 Context = autoclass('android.content.Context')
@@ -135,7 +136,7 @@ def buka_aplikasi():
 
 def teks_alasan(r):
     if r.get('alasan') == 'tidak_sempat':
-        return 'Tidak sempat berbunyi: HP mati atau aplikasi dihentikan.'
+        return 'Tidak sempat berbunyi. ' + mesin.penyebab_tidak_sempat(r)
     d = r.get('dicoba', [])
     return 'Tidak ada respons' + (' setelah dibangunkan %d kali (%s).' % (len(d), ', '.join(d)) if len(d) > 1 else '.')
 
@@ -175,6 +176,7 @@ def main():
     berbunyi = None            # {'id', 'mulai', 'vol0'}
     jadwal_terakhir = None
     log('mulai, data di', store.folder)
+    teks_layanan = None
     while True:
         st = {}
         try:
@@ -246,8 +248,21 @@ def main():
             if t != jadwal_terakhir:
                 au.jadwalkan_bangun(svc, t)
                 jadwal_terakhir = t
+            # notifikasi layanan (wajib ada selama layanan berjalan): isinya alarm berikutnya, bisa diketuk
+            teks = ('Alarm berikutnya %s %s.' % (HARI[nb[0].weekday()], nb[0].strftime('%H:%M'))
+                    if nb else 'Tidak ada alarm aktif.')
+            if teks != teks_layanan:
+                try:
+                    au.notifikasi_layanan(svc, teks)
+                    teks_layanan = teks
+                except Exception as e:
+                    log('notifikasi layanan', e)
         except Exception as e:
             log('kesalahan putaran', e)
+        try:                     # detak jantung: aplikasi tahu layanan hidup & dering mana yang sedang diputar
+            store.detak_layanan(berbunyi['id'] if berbunyi else None)
+        except Exception as e:
+            log('detak', e)
         time.sleep(jeda_tidur(st, berbunyi))
 
 

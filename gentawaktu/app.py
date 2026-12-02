@@ -76,6 +76,7 @@ class GentaWaktuApp(App):
         self.nav.tandai('alarm')
         self.nav.tampil(False)              # bilah tab disembunyikan di layar muat & perkenalan
         self.akar = root
+        self._siap = False                  # detak baru boleh menampilkan dering setelah _mulai selesai
         Clock.schedule_interval(self._detak, 1)
         Clock.schedule_once(self._mulai, .9)
         Window.bind(on_keyboard=self._tombol)
@@ -86,15 +87,32 @@ class GentaWaktuApp(App):
 
     def _mulai(self, dt):
         """Dipanggil sekali setelah layar muat tampil."""
+        self._siap = True
         self.jembatan.mulai_layanan()
         self.jadwalkan()
         if self.ctl.atur['kenalan']:
             self.jembatan.minta_izin()
             self.buka_tab('alarm')
+            self.ingatkan_darurat()
         else:                               # pertama kali dibuka: perkenalan 3 langkah
             self.sm.transition = self._transisi('pudar')
             self.sm.current = 'kenalan'
         self._detak(0)
+
+    def ingatkan_darurat(self):
+        """Jatah mode darurat habis: ingatkan SEKALI per hari saat aplikasi dibuka (bukan saat berdering)."""
+        if self.ctl.sisa_darurat() > 0 or self.sm.current in ('dering', 'pagi'):
+            return
+        p = baca_json(self._pref(), {})
+        if p.get('ingat_darurat') == date.today().isoformat():
+            return
+        p['ingat_darurat'] = date.today().isoformat()
+        tulis_json(self._pref(), p)
+        pulih = self.ctl.darurat_pulih()
+        self.kabar('darurat', 'Jatah mode darurat habis',
+                   ('Pulih %s. ' % pulih.strftime('%d/%m %H:%M') if pulih else '') +
+                   'Pilih tantangan yang sanggup kamu selesaikan.', tetap=True,
+                   aksi=[('Atur jatah', lambda: self.buka('pengaturan')), ('Oke', lambda: None)])
 
     def keandalan(self, segar=False):
         if segar or self._kandal is None:
@@ -123,6 +141,11 @@ class GentaWaktuApp(App):
 
     # ---------- detak & kejadian (lihat core/mesin.py, skenario S1–S10) ----------
     def _detak(self, dt):
+        # PENTING: sebelum _mulai berjalan, jangan memproses kejadian. Dulu, di HP yang lambat, detak pertama
+        # sempat menampilkan layar dering, lalu _mulai langsung menimpanya dengan tab Alarm. Suara tetap
+        # berbunyi tetapi layar tantangan hilang.
+        if not self._siap:
+            return
         now = datetime.now()
         if self.sm.current == 'alarm' and now.second == 0:
             self.layar['alarm'].detak()
@@ -172,9 +195,37 @@ class GentaWaktuApp(App):
                                                          self.toast('Mantap!')))])
         elif not c and 'cek' in self.notif:
             self.tutup_kabar('cek')
+        self._pastikan_layar_dering()
         if ubah:
             self.jadwalkan()
             self._segarkan_tab()
+
+    def _pastikan_layar_dering(self):
+        """Jaring pengaman: selama alarm sungguhan berbunyi, layar tantangan HARUS tampil.
+
+        Apa pun penyebabnya (layar lain menimpa, aplikasi dibuka dari notifikasi, dll.), setiap detik
+        dicek: bila status bersama menyatakan ada dering tetapi layar dering tidak tampil, tampilkan lagi.
+        """
+        if self.sm.current in ('dering', 'pagi'):
+            return
+        d = self.ctl.status().get('dering')
+        if not d or d.get('uji'):
+            return
+        s = self.ctl.sesi
+        if s and not s.uji and s.key == d.get('key'):
+            # sesi masih berjalan, hanya layarnya tertimpa: kembali ke layar dering tanpa mengulang tantangan
+            for k in list(self.notif):
+                self.tutup_kabar(k, cepat=True)
+            self.nav.tampil(False)
+            self.sm.transition = self._transisi('pudar')
+            self.sm.current = 'dering'
+            return
+        if s and s.uji:                     # uji alarm sedang tampil: digantikan alarm sungguhan
+            s = None
+        if not s:
+            a = self.ctl.alarm(d['alarm_id'])
+            if a:
+                self.dering(a, entri=d)
 
     def _segarkan_tab(self):
         if self.sm.current in TAB:
@@ -284,7 +335,7 @@ class GentaWaktuApp(App):
     def kabar(self, kunci, judul, isi, aksi=None, merah=False, tetap=False):
         self.tutup_kabar(kunci, cepat=True)
         if not self.jembatan.layanan_aktif or merah:
-            self.jembatan.notifikasi(judul, isi)
+            self.jembatan.notifikasi(judul, isi, kanal='genta_info')
         p = Permukaan(orientation='vertical', size_hint=(None, None), warna=C['s1'], radius=R['lg'],
                       padding=(SP['lg'], SP['md'], SP['lg'], SP['sm']), spacing=dp(2))
         p.width = min(Window.width - dp(20), dp(460))
@@ -305,12 +356,19 @@ class GentaWaktuApp(App):
         def letak(*a):
             p.top = Window.height - dp(10) - sum(q.height + dp(8) for k, q in self.notif.items()
                                                   if list(self.notif).index(k) < list(self.notif).index(kunci))
+        # Posisi selalu dihitung dari tinggi akhir banner. Di HP, teks selesai diatur SETELAH banner tampil,
+        # sehingga banner memanjang; karena itu animasi masuk TIDAK boleh mengubah p.y (dulu bagian atas
+        # banner terdorong keluar layar). Animasi memakai geser kanvas (gerak.py) yang tidak mengubah posisi.
         p.bind(height=letak)
+        Window.bind(height=letak)
+        p._letak = letak
         letak()
-        if not self.ctl.atur.get('kurangi_animasi'):
-            p.opacity, y = 0, p.y
-            p.y = y + dp(14)
-            Animation(opacity=1, y=y, d=.28, t='out_cubic').start(p)
+        from .ui import gerak as G
+        if G.gerak_aktif():
+            g = G.gerak(p)
+            p.opacity, g.dy = 0, dp(14)
+            Animation(opacity=1, d=.22).start(p)
+            Animation(dy=0, d=.28, t='out_cubic').start(g)
         if not tetap:
             from kivy.clock import Clock as K
             K.schedule_once(lambda dt: self.tutup_kabar(kunci), 9)
@@ -319,10 +377,11 @@ class GentaWaktuApp(App):
         p = self.notif.pop(kunci, None)
         if p is None:
             return
+        Window.unbind(height=p._letak)
         if cepat or self.ctl.atur.get('kurangi_animasi'):
             self.akar.remove_widget(p)
             return
-        an = Animation(opacity=0, y=p.y + dp(12), d=.2, t='in_cubic')
+        an = Animation(opacity=0, d=.2, t='in_cubic')
         an.bind(on_complete=lambda *a: self.akar.remove_widget(p))
         an.start(p)
 
@@ -345,6 +404,7 @@ class GentaWaktuApp(App):
 
     def on_resume(self):
         self._detak(0)
+        self.ingatkan_darurat()
         self._kandal = None          # izin/baterai bisa berubah saat aplikasi di latar
         cur = self.layar.get(self.sm.current)
         if cur is not None and self.sm.current in TAB:

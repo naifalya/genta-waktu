@@ -188,3 +188,21 @@ def test_respons_menunda_tunda_otomatis(ctl):
     assert 'tunda_otomatis' not in jenis(ev)
     ev = ctl.tick(T0 + timedelta(seconds=111))
     assert 'tunda_otomatis' in jenis(ev)
+
+
+def test_terlewat_bedakan_hp_mati_dan_aplikasi_dibekukan(monkeypatch):
+    """Regresi (HP): membuka aplikasi lain lalu alarm terlewat dilaporkan 'HP mati', padahal HP menyala."""
+    from datetime import datetime
+
+    from gentawaktu.core import mesin
+    from gentawaktu.core.models import PENGATURAN_AWAL, Alarm
+    a = Alarm(id=1, time='06:30', days=[0, 1, 2, 3, 4, 5, 6], on=True)
+    atur = dict(PENGATURAN_AWAL)
+    for nyala_baru, harap in (('boot-A', False), ('boot-B', True)):
+        monkeypatch.setattr(mesin, 'id_nyala', lambda: nyala_baru)
+        st = {'terakhir_aktif': datetime(2026, 12, 2, 6, 0).timestamp(), 'id_nyala': 'boot-A'}
+        ev = mesin.langkah([a], [], st, datetime(2026, 12, 2, 6, 45), atur)
+        r = [e[2] for e in ev if e[0] == 'terlewat'][0]
+        assert r['hp_mati'] is harap
+    assert 'dibekukan' in mesin.penyebab_tidak_sempat({'hp_mati': False})
+    assert 'HP mati' in mesin.penyebab_tidak_sempat({'hp_mati': True})

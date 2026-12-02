@@ -543,6 +543,34 @@ class RodaAngka(Widget):
         return True
 
 
+class GulirAman(ScrollView):
+    """ScrollView yang TIDAK mencuri geseran dari roda jam (RodaAngka).
+
+    ScrollView Kivy biasanya menunggu sebentar untuk menebak apakah sentuhan itu "menggulir halaman".
+    Akibatnya geseran naik/turun di roda jam malah menggulir halaman. Di sini: bila sentuhan dimulai
+    di atas roda, guliran halaman dimatikan sampai jari diangkat, sehingga roda langsung bisa digeser.
+    """
+
+    def on_touch_down(self, t):
+        if self.collide_point(*t.pos) and self._di_atas_roda(t):
+            t.ud['gulir_aman'] = self
+            self._simpan = self.do_scroll_y
+            self.do_scroll_y = False        # halaman diam; sentuhan langsung diteruskan ke roda
+        return super().on_touch_down(t)
+
+    def on_touch_up(self, t):
+        hasil = super().on_touch_up(t)
+        if t.ud.get('gulir_aman') is self:
+            self.do_scroll_y = getattr(self, '_simpan', True)
+        return hasil
+
+    def _di_atas_roda(self, t):
+        """Sentuhan di atas roda jam atau widget lain yang menandai dirinya `tahan_gulir` (mis. kotak ketik)."""
+        xy = self.parent.to_window(*t.pos) if self.parent else t.pos     # posisi sentuhan di koordinat layar
+        return any((isinstance(w, RodaAngka) or getattr(w, 'tahan_gulir', False)) and w.collide_point(*w.to_widget(*xy))
+                   for w in self.walk(restrict=True))
+
+
 class PengaturJam(BoxLayout):
     def __init__(self, jam='06:00', saat_ubah=None, **kw):
         super().__init__(orientation='horizontal', size_hint_y=None, height=dp(240), **kw)
@@ -587,10 +615,12 @@ def pita_tumpal(w, warna, tinggi=dp(10), atas=False, sisi=0):
         r = Rectangle(texture=tx)
 
     def atur(*a):
-        lebar = max(0, w.width - sisi * 2)
-        r.pos = (w.x + sisi, w.top - tinggi if atas else w.y)
+        # Jumlah segitiga dibulatkan ke bilangan bulat lalu deretnya ditengahkan. Dulu jumlahnya pecahan
+        # (mis. 17,4) sehingga segitiga terakhir terpotong di tepi kanan.
+        n = int(max(0, w.width - sisi * 2) // (tinggi * 2))
+        lebar = n * tinggi * 2
+        r.pos = (w.x + (w.width - lebar) / 2, w.top - tinggi if atas else w.y)
         r.size = (lebar, tinggi)
-        n = lebar / (tinggi * 2)
         # tekstur dari berkas gambar Kivy tersimpan terbalik (v=1 di bawah): di bawah = tegak, di atas = terbalik
         r.tex_coords = (0, 0, n, 0, n, 1, 0, 1) if atas else (0, 1, n, 1, n, 0, 0, 0)
     w.bind(pos=atur, size=atur)

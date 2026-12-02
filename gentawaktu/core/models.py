@@ -57,6 +57,8 @@ class Alarm:
         """Bersihkan nilai tak dikenal (mis. dari versi lama) agar aman dipakai."""
         self.time = _jam_valid(self.time, '06:00')
         self.days = sorted({int(x) for x in (self.days or []) if str(x).lstrip('-').isdigit() and 0 <= int(x) <= 6})
+        if self.ch == 'dance':      # tantangan 'Ikuti gerakan' sudah dihapus: ganti ke Goyang HP
+            self.ch = 'shake'
         if self.ch not in TANTANGAN_UMUM and self.ch not in TANTANGAN_BUDAYA and self.ch != MODE_ACAK:
             self.ch = 'math'
         if self.bcat != 'semua' and self.bcat not in KATEGORI:
@@ -95,6 +97,7 @@ PENGATURAN_AWAL = {
     'langit': True,           # pemandangan tab Alarm mengikuti jam (pagi/siang/malam)
     'kenalan': False,         # layar perkenalan sudah dilihat
     'provinsi': '',           # provinsi asal pengguna ('' = belum dipilih); lihat core/provinsi.py
+    'jatah_darurat': 2,       # berapa kali mode darurat boleh dipakai per 7 hari (1, 2, 3, atau 5)
 }
 
 
@@ -107,6 +110,8 @@ def pengaturan_bersih(d):
         p['mendatang'] = 30
     if p['cek_bangun_menit'] not in (2, 3, 5):
         p['cek_bangun_menit'] = 3
+    if p['jatah_darurat'] not in (1, 2, 3, 5):
+        p['jatah_darurat'] = 2
     p['kurangi_animasi'] = bool(p['kurangi_animasi'])
     p['langit'] = p['langit'] is not False
     p['kenalan'] = bool(p['kenalan'])

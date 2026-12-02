@@ -231,3 +231,10 @@ def test_38_provinsi_lengkap():
     assert provinsi.dari_teks('Melayu, Kepulauan Riau')['id'] == 'kepri'
     assert provinsi.dari_teks('Seluruh Indonesia') is None
     assert sum(len(x[1]) for x in provinsi.per_pulau()) == 38
+
+
+def test_ikuti_gerakan_dihapus_dan_alarm_lama_diganti():
+    from gentawaktu.core.challenges import TANTANGAN_UMUM
+    from gentawaktu.core.models import Alarm
+    assert 'dance' not in TANTANGAN_UMUM
+    assert Alarm.from_dict({'id': 1, 'ch': 'dance'}).ch == 'shake'

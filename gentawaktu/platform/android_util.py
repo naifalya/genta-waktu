@@ -7,7 +7,6 @@ PAKET = 'id.genta.gentawaktu'
 Context = autoclass('android.content.Context')
 Intent = autoclass('android.content.Intent')
 PendingIntent = autoclass('android.app.PendingIntent')
-PythonActivity = autoclass('org.kivy.android.PythonActivity')
 SDK = autoclass('android.os.Build$VERSION').SDK_INT
 
 
@@ -16,7 +15,16 @@ def _flag():
 
 
 def intent_aplikasi(ctx, aksi='.BUKA'):
-    it = Intent(ctx, PythonActivity)
+    """Intent untuk membuka aplikasi dari notifikasi / jam alarm sistem.
+
+    Memakai intent peluncur resmi (sama seperti mengetuk ikon aplikasi), jadi selalu menunjuk ke Activity
+    yang benar-benar terdaftar di APK (GentaActivity, lihat java/ dan buildozer.spec). Dulu kelas Activity
+    ditulis manual; bila tidak cocok, mengetuk notifikasi tidak melakukan apa-apa.
+    Aksi (.DERING / .ALARM) membuat GentaActivity tampil di atas layar kunci.
+    """
+    it = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName())
+    if it is None:                                     # cadangan: Activity standar Kivy
+        it = Intent(ctx, autoclass('org.kivy.android.PythonActivity'))
     it.setAction(PAKET + aksi)
     it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP)
     return it
@@ -88,6 +96,32 @@ def notifikasi_biasa(ctx, nid, judul, isi, kanal='genta_agenda', tetap=False, ak
     b.setOngoing(tetap)
     b.setContentIntent(pi)
     nm.notify(nid, b.build())
+
+
+NID_LAYANAN = 1          # sama dengan id notifikasi bawaan layanan python-for-android, sehingga menggantikannya
+
+
+def notifikasi_layanan(svc, isi='Siap membangunkanmu.'):
+    """Ganti notifikasi bawaan layanan ("Genta", tidak bisa diketuk) dengan notifikasi kita sendiri.
+
+    Prioritas rendah (tanpa suara), bisa diketuk untuk membuka aplikasi. Android mewajibkan layanan latar
+    menampilkan satu notifikasi selama berjalan; inilah notifikasi itu.
+    """
+    NotificationManager = autoclass('android.app.NotificationManager')
+    NotificationChannel = autoclass('android.app.NotificationChannel')
+    Builder = autoclass('android.app.Notification$Builder')
+    nm = svc.getSystemService(Context.NOTIFICATION_SERVICE)
+    ch = NotificationChannel('genta_layanan', 'Genta Waktu aktif', NotificationManager.IMPORTANCE_MIN)
+    ch.setShowBadge(False)
+    nm.createNotificationChannel(ch)
+    pi = PendingIntent.getActivity(svc, 7100, intent_aplikasi(svc, '.BUKA'), _flag())
+    b = Builder(svc, 'genta_layanan')
+    b.setSmallIcon(svc.getApplicationInfo().icon)
+    b.setContentTitle('Genta Waktu aktif')
+    b.setContentText(isi)
+    b.setOngoing(True)
+    b.setContentIntent(pi)
+    svc.startForeground(NID_LAYANAN, b.build())
 
 
 def batal_notifikasi(ctx, nid):

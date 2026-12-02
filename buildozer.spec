@@ -9,7 +9,7 @@ version = 3.0.0
 # Sumber yang dibundel ke APK
 source.dir = .
 source.include_exts = py,png,jpg,ogg,wav,otf,ttf,json
-source.exclude_dirs = tests,tools,web,bin,.buildozer,.github,LICENSES,__pycache__
+source.exclude_dirs = tests,tools,web,bin,.buildozer,.github,LICENSES,__pycache__,java
 source.exclude_patterns = README.md,requirements*.txt,pytest.ini
 
 # Python + pustaka. 'android' menyediakan android.permissions & android.runnable
@@ -40,6 +40,12 @@ android.archs = arm64-v8a
 # Kunci versi toolchain agar build stabil (lihat .github/workflows/build-apk.yml)
 p4a.branch = v2024.01.21
 android.ndk = 25b
+
+# Activity sendiri (java/): tampil di atas layar kunci saat alarm berbunyi
+android.add_src = java
+android.entrypoint = id.genta.gentawaktu.GentaActivity
+# Keduanya wajib dipakai bersama untuk Activity sendiri (lihat default.spec Buildozer)
+android.activity_class_name = id.genta.gentawaktu.GentaActivity
 android.allow_backup = True
 android.debug_artifact = apk
 android.release_artifact = apk

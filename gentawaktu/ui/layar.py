@@ -22,7 +22,6 @@ from kivy.uix.floatlayout import FloatLayout
 from kivy.uix.gridlayout import GridLayout
 from kivy.uix.image import Image
 from kivy.uix.screenmanager import Screen
-from kivy.uix.scrollview import ScrollView
 from kivy.uix.stacklayout import StackLayout
 from kivy.uix.widget import Widget
 
@@ -35,6 +34,7 @@ from .widgets import (
     BarisDaftar,
     Celah,
     Cip,
+    GulirAman,
     Ikon,
     Isian,
     Kartu,
@@ -62,9 +62,9 @@ HARI1 = ['M', 'S', 'S', 'R', 'K', 'J', 'S']
 BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
 CH = {'shake': ('Goyang HP', 'Goyangkan HP sampai penuh'), 'math': ('Matematika', 'Jawab beberapa soal hitungan'),
       'tap': ('Ketuk cepat', 'Ketuk terus tanpa jeda'), 'type': ('Ketik pepatah', 'Ketik ulang pepatah Nusantara'),
-      'dance': ('Ikuti gerakan', 'Gerak sesuai instruksi'), 'memory': ('Ingat urutan', 'Ulangi urutan nada & warna'),
+      'memory': ('Ingat urutan', 'Ulangi urutan nada & warna'),
       'mix': ('Acak', 'Pilih otomatis dari tantangan umum'), 'budaya': ('Kuis Budaya Nusantara', 'Jawab kuis seputar budaya')}
-CHI = {'shake': 'ch_shake', 'math': 'ch_math', 'tap': 'ch_tap', 'type': 'ch_type', 'dance': 'ch_dance',
+CHI = {'shake': 'ch_shake', 'math': 'ch_math', 'tap': 'ch_tap', 'type': 'ch_type',
        'memory': 'ch_memory', 'mix': 'ch_mix', 'budaya': 'budaya'}
 KIC = {k: 'k_' + k for k in ('musik', 'tari', 'bahasa', 'kuliner', 'rumah', 'cerita', 'main', 'lain')}
 KPENDEK = {'musik': 'Alat musik', 'tari': 'Tarian', 'bahasa': 'Bahasa', 'kuliner': 'Kuliner', 'rumah': 'Rumah adat',
@@ -106,7 +106,8 @@ def teks_lewati(x):
 def teks_alasan(r, singkat=False):
     d = r.get('dicoba', [])
     if r.get('alasan') == 'tidak_sempat':
-        return 'Tidak sempat berbunyi' + ('' if singkat else ' (HP mati)')
+        from ..core.mesin import penyebab_tidak_sempat
+        return ('Tidak sempat berbunyi · ' if singkat else 'Tidak sempat berbunyi. ') + penyebab_tidak_sempat(r, singkat)
     if singkat:
         return 'Dibangunkan %d×, tak ada respons' % len(d) if len(d) > 1 else 'Tak ada respons'
     return 'Tak ada respons · ' + ' · '.join(d)
@@ -295,7 +296,7 @@ class Halaman(Screen):
         self.add_widget(self.akar)
 
     def gulir(self, bawah=dp(120), atas=SP['sm']):
-        sv = ScrollView(bar_width=0, effect_cls='ScrollEffect')
+        sv = GulirAman(bar_width=0, effect_cls='ScrollEffect')     # roda jam tetap bisa digeser
         isi = Kolom(padding=(SP['xl'], atas, SP['xl'], bawah), spacing=SP['md'])
         sv.add_widget(isi)
         return sv, isi
@@ -364,19 +365,30 @@ class TabAlarm(Halaman):
         langit.add_widget(self.kepala_tab('Alarm', tambah, g, warna=tinta))
         i.add_widget(langit)
         # kartu "Alarm berikutnya": nila, angka kunyit, pita tumpal
-        k = Kartu(warna=C['nila'], garis=(0, 0, 0, 0), radius=R['xl'], padding=(SP['xl'], SP['lg'], dp(118), dp(28)),
-                  spacing=dp(2), bayangan=C['nila_d'], tebal=dp(6))
+        # Susunan kartu:  [teks hitung mundur | ruang Si Genta]  lalu  [lencana · Lewati sekali] selebar kartu.
+        # (Dulu semuanya dihimpit di kolom kiri sehingga kartu memanjang dan tombol tampak berantakan.)
+        k = Kartu(warna=C['nila'], garis=(0, 0, 0, 0), radius=R['xl'], padding=(SP['xl'], SP['lg'], SP['xl'], dp(26)),
+                  spacing=dp(8), bayangan=C['nila_d'], tebal=dp(6))
+        atas = BoxLayout(size_hint_y=None, spacing=dp(8))
+        kol = Kolom(spacing=dp(2), size_hint_x=1)
         self.k_ket = Teks('', 'mini', (1, 1, 1, .78), tebal=True)
         self.k_besar = Teks('', sp(32), C['kunyit'], font=FONT_DISP, tebal=True)
         self.k_sub = Teks('', 'kecil', (1, 1, 1, .88))
         for w in (self.k_ket, self.k_besar, self.k_sub):
-            k.add_widget(w)
+            kol.add_widget(w)
+        atas.add_widget(kol)
+        atas.add_widget(Widget(size_hint_x=None, width=dp(92)))            # tempat Si Genta (digambar di kanvas)
+        kol.bind(minimum_height=lambda w, h: setattr(atas, 'height', max(h, dp(88))))
+        k.add_widget(atas)
+        bawah = BoxLayout(size_hint_y=None, height=dp(34), spacing=dp(8))
         # Si Genta di kartu: wajahnya = kebiasaan bangunmu (core/teman.py), topinya = nada / provinsi asal
         nb0 = self.app.ctl.berikutnya()
         tm = app.ctl.teman()
         if tm['lencana']:
-            k.add_widget(Celah(dp(6)))
-            k.add_widget(lencana_teman(tm))
+            lc = lencana_teman(tm)
+            lc.pos_hint = {'center_y': .5}
+            lc.bind(on_release=lambda *a: app.buka('terlewat'))          # pantau hari bangun kapan saja
+            bawah.add_widget(lc)
         with k.canvas.after:
             PushMatrix()
             putar = Rotate(angle=0)
@@ -402,10 +414,13 @@ class TabAlarm(Halaman):
         nb = self.app.ctl.berikutnya()
         batas = self.app.ctl.atur['mendatang'] or 120
         if nb and (nb[0] - datetime.now()).total_seconds() <= batas * 60:
-            lw = Tombol('Lewati sekali', 'kaca', padat=True, tinggi=dp(40), ukuran='kecil', radius=R['md'])
+            bawah.add_widget(Widget())                                    # Lewati sekali rata kanan
+            lw = Tombol('Lewati sekali', 'kaca', padat=True, tinggi=dp(34), ukuran='mini', radius=dp(17),
+                        pos_hint={'center_y': .5})
             lw.bind(on_release=lambda *x, a=nb[1]: self.app._lewati(a))
-            k.add_widget(Celah(dp(6)))
-            k.add_widget(lw)
+            bawah.add_widget(lw)
+        if bawah.children:
+            k.add_widget(bawah)
         # FYI budaya menempel di bawah kartu seperti laci kecil (tidak melayang di dasar layar)
         if app.fyi_tampil():
             wadah = Kolom(spacing=0)
@@ -479,7 +494,10 @@ class TabAlarm(Halaman):
             self.k_sub.text = ta.label or 'Alarm'
         elif nb:
             t, a = nb
-            self.k_ket.text, self.k_besar.text = 'Bangun dalam', dalam(t, now)
+            sisa = dalam(t, now)
+            # "kurang dari 1 menit" terlalu panjang untuk angka besar: tampilkan "sebentar lagi"
+            self.k_ket.text, self.k_besar.text = ('Berbunyi', 'sebentar lagi') if sisa.startswith('kurang') \
+                else ('Bangun dalam', sisa)
             self.k_sub.text = '%s %s%s' % (HARI[(t.weekday() + 1) % 7], a.time, (' · ' + a.label) if a.label else '')
         elif self.app.ctl.alarms:         # ada alarm, tetapi semuanya dimatikan
             self.k_ket.text, self.k_besar.text, self.k_sub.text = 'Si Genta libur', 'Alarm mati', 'Nyalakan salah satu di bawah'
@@ -489,11 +507,15 @@ class TabAlarm(Halaman):
         self.k_besar.font_size = sp(32) if any(ch.isdigit() for ch in self.k_besar.text) else sp(28)
 
 
+class Lencana(ButtonBehavior, Permukaan):
+    """Lencana yang bisa diketuk (membuka Riwayat alarm: titik minggu ini & terlewat)."""
+
+
 def lencana_teman(tm):
     """Lencana kecil di kartu alarm: 'Bangun bareng N hari' (kunyit) atau 'Mulai lagi besok' (nila muda)."""
     lagi = tm['hitungan'] == 0
-    p = Permukaan(size_hint=(None, None), height=dp(26), warna=C['nila_s'] if lagi else C['kunyit_s'], radius=dp(13),
-                  padding=(dp(11), 0))
+    p = Lencana(size_hint=(None, None), height=dp(28), warna=C['nila_s'] if lagi else C['kunyit_s'], radius=dp(14),
+                padding=(dp(11), 0))
     t = Sebaris(tm['lencana'], 'mini', C['nila_d'] if lagi else C['kunyit_d'], tebal=True, pos_hint={'center_y': .5})
     t.bind(width=lambda *a: setattr(p, 'width', t.width + dp(22)))     # lebar lencana = lebar teks + tepi
     p.add_widget(t)
@@ -784,6 +806,13 @@ class UbahAlarm(Halaman):
         isi.add_widget(self.jam)
         self.hint = Teks('', 'kecil', C['muted'], rata='center')
         isi.add_widget(self.hint)
+        if self.app.ctl.sisa_darurat() <= 0:       # saat mengatur alarm: ingatkan bahwa jatah darurat habis
+            pulih = self.app.ctl.darurat_pulih()
+            pv = Permukaan(otomatis=True, warna=C['mengkudu_s'], radius=R['md'], padding=(SP['md'], SP['sm']))
+            pv.add_widget(Teks('Jatah mode darurat habis%s. Pilih tantangan yang sanggup kamu selesaikan.'
+                               % (' sampai %s' % pulih.strftime('%d/%m %H:%M') if pulih else ''),
+                               'kecil', C['mengkudu_d'], tebal=True))
+            isi.add_widget(pv)
         hari = BoxLayout(size_hint_y=None, height=dp(48), spacing=dp(4))
         self._cip = {}
         for d in URUTAN_HARI:
@@ -980,13 +1009,22 @@ class Pengaturan(Halaman):
         isi.add_widget(Seksi('Saat alarm berbunyi'))
         pilihan('Bunyi paling lama', None, 'bunyi_maks', (1, 3, 5, 10), lambda v: '%d menit' % v)
         pilihan('Cek bangun setelah', None, 'cek_bangun_menit', (2, 3, 5), lambda v: '%d menit' % v)
+        isi.add_widget(Seksi('Mode darurat'))
+        sisa, pulih = app.ctl.sisa_darurat(), app.ctl.darurat_pulih()
+        ket = 'Sisa sekarang: %d' % sisa + (' · pulih %s' % pulih.strftime('%d/%m %H:%M') if pulih else '')
+        pilihan('Jatah per 7 hari', ket, 'jatah_darurat', (1, 2, 3, 5), lambda v: '%dx' % v)
         isi.add_widget(Seksi('Notifikasi'))
         pilihan('Ingatkan sebelum alarm', None, 'mendatang',
                 (0, 15, 30, 60, 120), lambda v: 'Mati' if not v else ('%d menit' % v if v < 60 else '%d jam' % (v // 60)))
-        kd = KotakDaftar()
+        # Riwayat SELALU bisa dibuka (juga saat kosong), bukan hanya lewat pemberitahuan terlewat
+        isi.add_widget(Seksi('Riwayat'))
+        kr = KotakDaftar()
         n = len(app.ctl.status().get('terlewat', []))
-        r = kd.tambah(BarisDaftar('Riwayat terlewat', '%d (7 hari)' % n if n else None))
+        r = kr.tambah(BarisDaftar('Riwayat alarm', ('%d terlewat · 7 hari terakhir' % n) if n else 'Terlewat & kebiasaan bangun'))
         r.bind(on_release=lambda *a: (app.ctl.tandai_terlewat_dilihat(), app.buka('terlewat')))
+        isi.add_widget(kr)
+        isi.add_widget(Seksi('Tampilan'))
+        kd = KotakDaftar()
         kd.tambah(baris_saklar('Langit ikut jam', atur['langit'], lambda v: app.ctl.ubah_pengaturan(langit=v)))
         kd.tambah(baris_saklar('Kurangi animasi', atur['kurangi_animasi'],
                                lambda v: app.ctl.ubah_pengaturan(kurangi_animasi=v)))
@@ -1064,9 +1102,22 @@ class Terlewat(Halaman):
 
     def segarkan(self):
         self.akar.clear_widgets()
-        self.akar.add_widget(KepalaHalaman('Alarm terlewat', 'Kembali', self.app.kembali))
+        self.akar.add_widget(KepalaHalaman('Riwayat alarm', 'Kembali', self.app.kembali))
         sv, isi = self.gulir(dp(40))
         self.akar.add_widget(sv)
+        # kebiasaan bangun (Si Genta teman bangun): hitungan + 30 hari terakhir
+        tm = self.app.ctl.teman()
+        r30 = self.app.ctl.riwayat
+        bangun = sum(1 for v in r30.values() if v == 'bangun')
+        lewat = sum(1 for v in r30.values() if v == 'terlewat')
+        isi.add_widget(Seksi('Kebiasaan bangun'))
+        from .dering import KartuMinggu
+        isi.add_widget(KartuMinggu(tm))             # titik Senin..Minggu, sama seperti di Selamat Pagi
+        kb = KotakDaftar()
+        kb.tambah(BarisDaftar('Bangun bareng %d hari berturut-turut' % tm['hitungan'] if tm['hitungan'] else 'Belum ada hitungan',
+                              '%d hari bangun · %d hari terlewat (catatan 60 hari)' % (bangun, lewat), kanan=None))
+        isi.add_widget(kb)
+        isi.add_widget(Seksi('Terlewat · 7 hari terakhir'))
         rows = list(reversed(self.app.ctl.status().get('terlewat', [])))
         if not rows:
             isi.add_widget(kosong('senang', 'Bersih!', 'Tak ada alarm terlewat.'))

@@ -23,6 +23,10 @@ class JembatanAndroid(Jembatan):
     nama = 'android'
 
     def __init__(self):
+        # Di APK, suara alarm sungguhan SELALU dipegang layanan latar (service/main.py). Ditandai aktif sejak
+        # awal supaya aplikasi tidak ikut memutar suara sendiri (dulu: dering dobel bila layar dering muncul
+        # sebelum layanan sempat dinyalakan). Bila layanan gagal dimulai, mulai_layanan() menurunkannya.
+        self.layanan_aktif = True
         self.act = PythonActivity.mActivity
         self.sdk = Build.SDK_INT
         self._tts = None
@@ -86,10 +90,16 @@ class JembatanAndroid(Jembatan):
         except Exception:
             pass
 
-    def notifikasi(self, judul, isi):
+    def notifikasi(self, judul, isi, kanal='genta_agenda'):
+        """Notifikasi sistem (tampil di luar aplikasi, bisa diketuk untuk membuka aplikasi).
+
+        Memakai NotificationManager langsung (android_util), bukan plyer: plyer memakai kanal tanpa prioritas
+        dan sering tidak muncul di Android 13+.
+        """
         try:
-            from plyer import notification
-            notification.notify(title=judul, message=isi, app_name='Genta Waktu')
+            from .android_util import notifikasi_biasa
+            self._nid = getattr(self, '_nid', 5000) % 5100 + 1
+            notifikasi_biasa(self.act, self._nid, judul, isi, kanal=kanal)
         except Exception as e:
             _log('notifikasi', e)
 

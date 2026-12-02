@@ -1,7 +1,7 @@
 """Widget tantangan untuk mematikan alarm.
 
 Dua kelompok terpisah:
-- TANTANGAN_UMUM_UI  : goyang, matematika, ketuk, ketik pepatah, gerakan, memori (boleh mode acak)
+- TANTANGAN_UMUM_UI  : goyang, matematika, ketuk, ketik pepatah, memori (boleh mode acak)
 - TANTANGAN_BUDAYA_UI: kuis budaya (hanya jika alarm diatur manual ke 'budaya')
 Semua widget digambar di atas kartu terang (palet 'kertas') pada layar dering.
 """
@@ -20,22 +20,50 @@ from kivy.uix.textinput import TextInput
 from ..core import challenges as ch
 from ..core.quiz import KuisBudaya
 from .theme import FONT_BODY, FONT_DISP, MEMORI, SP, C, R
-from .widgets import Bilah, Ikon, Kolom, Permukaan, Teks, Tombol
+from .widgets import Bilah, Kolom, Permukaan, Teks, Tombol
 
 
 def bilah_kertas():
     return Bilah(tinggi=dp(12), isi=C['ring_mid'], latar=(0, 0, 0, .08))
 
 
+class KotakKetik(Permukaan):
+    """Kotak isian di kartu tantangan.
+
+    - Ketuk DI MANA PUN pada kotak = keyboard langsung muncul (tidak perlu tepat di teks, tidak untung-untungan).
+    - tahan_gulir: halaman tidak ikut bergulir saat kotak disentuh (lihat GulirAman), jadi ketukan tidak
+      disangka geseran.
+    """
+
+    tahan_gulir = True
+
+    def on_touch_down(self, t):
+        if self.collide_point(*t.pos) and not self.disabled:
+            self.ti.focus = True
+            return True
+        return super().on_touch_down(t)
+
+
 def isian_kertas(petunjuk='', numerik=False):
-    kotak = Permukaan(size_hint_y=None, height=dp(60), warna=(1, 1, 1, 1), garis=(0, 0, 0, .16),
-                      radius=R['sm'], padding=(dp(4), 0))
-    ti = TextInput(hint_text=petunjuk, multiline=False, write_tab=False, background_normal='',
+    kotak = KotakKetik(size_hint_y=None, height=dp(60), warna=(1, 1, 1, 1), garis=(0, 0, 0, .16),
+                       radius=R['sm'], padding=(dp(4), 0))
+    # Teks panjang terbungkus ke baris berikut (dulu tergulir ke samping sehingga awal kalimat hilang).
+    # Enter tidak membuat baris baru: dibuang lewat filter.
+    if numerik:
+        saring = 'int'
+    else:
+        def saring(teks, dari_undo):
+            return teks.replace('\n', ' ')
+    ti = TextInput(hint_text=petunjuk, multiline=not numerik, write_tab=False, background_normal='',
                    background_active='', background_color=(0, 0, 0, 0), foreground_color=C['ink'],
                    cursor_color=C['ring_mid'], hint_text_color=C['ink_muted'], font_name=FONT_BODY,
-                   font_size=sp(22), halign='center', padding=[dp(12), dp(14)],
-                   input_filter='int' if numerik else None, input_type='number' if numerik else 'text')
+                   font_size=sp(22), halign='center', padding=[dp(12), dp(12)], size_hint_y=None,
+                   pos_hint={'center_y': .5}, input_filter=saring, input_type='number' if numerik else 'text')
+    # Tinggi kotak mengikuti isi teks, dan teks selalu di tengah (dulu: teks di atas, kursor di bawah)
+    ti.bind(minimum_height=lambda w, h: setattr(ti, 'height', h))
+    ti.bind(height=lambda w, h: setattr(kotak, 'height', max(dp(60), h)))
     ti.bind(focus=lambda w, f: setattr(kotak, 'garis', C['ring_mid'] if f else (0, 0, 0, .14)))
+    kotak.ti = ti
     kotak.add_widget(ti)
     return kotak, ti
 
@@ -232,53 +260,6 @@ class Goyang(_BerbasisGerak):
             self.host.selesai()
 
 
-class Gerakan(_BerbasisGerak):
-    judul = 'Ikuti gerakannya!'
-
-    def __init__(self, host, tingkat):
-        super().__init__(host, tingkat)
-        self.langkah = ch.langkah_gerakan(tingkat)
-        self.i, self.p, self._aktif = 0, 0.0, 0
-        self.bilah = bilah_kertas()
-        self.ikon = Ikon('ch_dance', C['ring_mid'], dp(46), pos_hint={'center_x': .5})
-        self.teks = Teks('', 'h2', C['ink'], font=FONT_DISP, tebal=True, rata='center')
-        self.urut = Teks('', 'kecil', C['ink_muted'], rata='center')
-        self.area.add_widget(self.ikon)
-        self.area.add_widget(self.teks)
-        self.area.height = dp(170)
-        for w in (self.bilah, self.area, self.urut, self.status, self.cadangan):
-            self.add_widget(w)
-        self.tampil()
-        self.jadwal(self._langkah, .1, ulang=True)
-
-    def tampil(self):
-        self.teks.text = self.langkah[self.i]
-        self.urut.text = 'Langkah %d dari %d' % (self.i + 1, len(self.langkah))
-        self.bilah.atur(0, animasi=False)
-
-    def gerak(self, kuat):
-        self._aktif = time.time()
-
-    def _langkah(self, *_):
-        g = self.baca()
-        if g is not None:
-            if self.status.text.startswith('Menunggu'):
-                self.status.text = 'Sensor aktif. Pegang HP sambil bergerak.'
-            if abs(g - 9.81) > 3:
-                self._aktif = time.time()
-        aktif = time.time() - self._aktif < .35
-        self.p = min(100, self.p + (3 if self.tingkat == 2 else 4)) if aktif else max(0, self.p - 1.5)
-        self.bilah.atur(self.p / 100, animasi=False)
-        self.ikon.opacity = 1 if aktif else .55
-        if self.p >= 100:
-            self.p, self.i = 0, self.i + 1
-            if self.i >= len(self.langkah):
-                self.host.selesai()
-                return False
-            self.host.efek('ok')
-            self.tampil()
-
-
 class KetikPepatah(Dasar):
     judul = 'Ketik pepatahnya!'
 
@@ -340,7 +321,7 @@ class Memori(Dasar):
         Animation(opacity=.45, d=.35, t='in_quad').start(p)
 
     def putar(self):
-        self.sibuk, self.pos = True, 0
+        self.sibuk, self.posisi = True, 0
         self.urut = ch.urutan_memori(self.tingkat)
         self.bilah.atur(0)
         self.info.text = 'Perhatikan urutannya...'
@@ -356,10 +337,10 @@ class Memori(Dasar):
         if self.sibuk:
             return
         self.nyala(i)
-        if i == self.urut[self.pos]:
-            self.pos += 1
-            self.bilah.atur(self.pos / len(self.urut))
-            if self.pos >= len(self.urut):
+        if i == self.urut[self.posisi]:
+            self.posisi += 1
+            self.bilah.atur(self.posisi / len(self.urut))
+            if self.posisi >= len(self.urut):
                 self.sibuk = True
                 self.jadwal(lambda dt: self.host.selesai(), .4)
         else:
@@ -426,7 +407,7 @@ class KuisBudayaUI(Dasar):
             self.jadwal(self.soal, 1.9)
 
 
-TANTANGAN_UMUM_UI = {'math': Matematika, 'tap': Ketuk, 'shake': Goyang, 'dance': Gerakan,
+TANTANGAN_UMUM_UI = {'math': Matematika, 'tap': Ketuk, 'shake': Goyang,
                      'type': KetikPepatah, 'memory': Memori}
 TANTANGAN_BUDAYA_UI = {'kuis': KuisBudayaUI}
 assert set(TANTANGAN_UMUM_UI) == set(ch.TANTANGAN_UMUM), 'UI tantangan umum harus sama dengan registri inti'

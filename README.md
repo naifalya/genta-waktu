@@ -14,14 +14,14 @@ Kode yang sama berjalan di **Android (APK)** dan di **desktop** (Windows, macOS,
 - **Perilaku alarm yang lengkap** (skenario S1–S10 di `docs/RISET.md`):
   - **Tunda** dengan jeda 3/5/10/15 menit dan jatah 0–5 kali per alarm (bawaan 5 menit × 3). Jatah habis = hanya Matikan.
   - **Tidak ada respons**: setelah *bunyi paling lama* (1/3/5/10 menit) alarm ditunda otomatis dan muncul notifikasi "berbunyi lagi pukul 06:10 (2 dari 3)".
-  - **Terlewat**: setelah bangunkan ulang terakhir, alarm berhenti, muncul notifikasi menetap, spanduk di tab Alarm, dan riwayat 7 hari. Jadwal yang lewat saat HP mati juga dicatat ("tidak sempat berbunyi").
+  - **Terlewat**: setelah bangunkan ulang terakhir, alarm berhenti, muncul notifikasi menetap, spanduk di tab Alarm, dan riwayat 7 hari. Jadwal yang lewat saat HP mati atau saat aplikasi dibekukan penghemat baterai juga dicatat ("tidak sempat berbunyi"), dan penyebabnya dibedakan lewat ID nyala HP. Riwayat (termasuk kebiasaan bangun minggu ini) bisa dibuka kapan saja di **Pengaturan → Riwayat alarm** atau dengan mengetuk lencana "Bangun bareng N hari".
   - **Alarm mendatang** (bawaan 30 menit sebelumnya) dengan **Lewati sekali**; jadwal berulang tetap aktif.
   - **Antrean** bila dua alarm berbunyi bersamaan, dan **Cek bangun** opsional ("Masih bangun?" lalu berdering lagi bila tidak dijawab).
   - **Pemeriksaan keandalan**: izin notifikasi, alarm tepat waktu, layar penuh, optimasi baterai, dan volume alarm.
-- **Tantangan Umum** (bisa dipilih manual atau lewat *mode acak*): goyang HP, soal matematika, ketuk cepat, ketik pepatah, ikuti gerakan, dan ingat urutan nada & warna.
+- **Tantangan Umum** (bisa dipilih manual atau lewat *mode acak*): goyang HP, soal matematika, ketuk cepat, ketik pepatah, dan ingat urutan nada & warna.
 - **Tantangan Budaya Nusantara** (opsional, *hanya* lewat pilihan manual): kuis 8 kategori budaya.
 - **Kesulitan adaptif**: tingkat naik atau turun satu langkah sesuai hasil. Riwayat tantangan umum dan budaya disimpan terpisah.
-- **Mode darurat**: tahan tombol 5 detik, lalu ketik `DARURAT`. Jatahnya 2 kali per 7 hari.
+- **Mode darurat**: tersedia sejak alarm mulai berbunyi (mis. atasan menelepon). Tahan tombol 2 detik, alarm langsung mati tanpa tantangan. Jatahnya bisa diatur di Pengaturan (1, 2, 3, atau 5 kali per 7 hari; bawaan 2). Bila jatah habis, aplikasi mengingatkan saat dibuka dan saat mengatur alarm.
 - **Agenda** dengan pengingat berulang sampai dikonfirmasi, beserta saran nada otomatis dari isi acaranya.
 - **Si Genta teman bangun**: wajah Si Genta di kartu alarm mengikuti kebiasaan bangunmu (tidur, ngantuk, senang, ceria), dengan lencana "Bangun bareng N hari". Ketuk Si Genta: dia bergoyang dan mengucapkan satu kalimat pendek. Selamat Pagi menampilkan hari ke-N + titik minggu ini, dan taburan tumpal pada hari ke-3, 7, 14, 30. Tanpa tugas tambahan dan tanpa hukuman: terlewat hanya membuatnya ngantuk (`core/teman.py`).
 - **38 provinsi**: pilih provinsi asal saat perkenalan atau di Pengaturan. Data tiap provinsi: rumah adat, alat musik, pakaian adat, penutup kepala, sapaan pagi (`gentawaktu/core/data/provinsi.json`).
@@ -94,7 +94,7 @@ python main.py
 
 Data tersimpan di `~/.local/share/genta-waktu` (Linux), `%APPDATA%\GentaWaktu` (Windows), atau `~/Library/Application Support/GentaWaktu` (macOS). Lokasinya bisa diganti dengan variabel `GENTA_DATA_DIR`.
 
-Di desktop tidak ada sensor gerak. Tantangan goyang dan gerakan menerima **geseran kursor/jari yang kuat** di dalam kotak, atau bisa diganti ke ketuk cepat.
+Di desktop tidak ada sensor gerak. Tantangan goyang menerima **geseran kursor/jari yang kuat** di dalam kotak, atau bisa diganti ke ketuk cepat.
 
 ## Menguji
 
@@ -144,7 +144,7 @@ Izin yang dipakai: `VIBRATE`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `POST_NOTIFICAT
 - ⚠️ Perilaku latar Android berbeda-beda antarmerek (mis. Xiaomi, Oppo, Vivo membatasi aplikasi latar). Minta pengguna mengizinkan "Mulai otomatis" dan mematikan optimasi baterai untuk Genta Waktu.
 - ⚠️ **Setelah HP dinyalakan ulang**, buka aplikasi sekali agar layanan dan jadwal alarm terpasang kembali. Dukungan `BOOT_COMPLETED` membutuhkan *BroadcastReceiver* Java tambahan, dan itu belum disertakan.
 - ⚠️ **Target Android 14 (API 34)**: layanan latar wajib mendeklarasikan `foregroundServiceType`. Karena itu proyek ini memakai `android.api = 33`. APK tetap bisa dipasang di Android 14/15. Untuk Play Store yang mewajibkan API 34+, tambahkan tipe layanan sesuai versi python-for-android yang dipakai.
-- Tantangan *Ikuti gerakan* di APK memakai sensor gerak (versi web juga bisa memakai kamera).
+- Tantangan *Ikuti gerakan* dihapus setelah diuji di HP: gerakan badan tidak bisa dibaca dengan andal. Alarm lama yang memakainya otomatis diganti *Goyang HP*.
 
 Panduan langkah demi langkah untuk pemula (menjalankan di laptop, membuat APK lewat GitHub, memasang di HP, dan menjelaskan kode saat presentasi) ada di **`PANDUAN.md`**.
 

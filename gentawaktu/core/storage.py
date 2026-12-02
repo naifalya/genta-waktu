@@ -3,9 +3,12 @@ import json
 import os
 import sys
 import tempfile
+import time
 
 NAMA_DATA = 'genta-waktu.json'
 NAMA_STATUS = 'status-dering.json'
+NAMA_LAYANAN = 'detak-layanan.json'   # ditulis HANYA oleh layanan latar (tidak berebut dengan aplikasi)
+BATAS_DETAK = 25                       # layanan tidur paling lama 20 detik; lebih dari ini = dibekukan
 
 
 def folder_data():
@@ -71,3 +74,14 @@ class Store:
 
     def simpan_status(self, st):
         tulis_json(self.status_path, st)
+
+    # ---------- detak jantung layanan latar ----------
+    def detak_layanan(self, bunyi=None):
+        """Dipanggil layanan setiap putaran. bunyi = identitas dering yang SEDANG diputar layanan (atau None)."""
+        tulis_json(os.path.join(self.folder, NAMA_LAYANAN), {'detak': time.time(), 'bunyi': bunyi})
+
+    def layanan(self):
+        """(hidup, bunyi): hidup = layanan berdetak dalam BATAS_DETAK detik terakhir."""
+        d = baca_json(os.path.join(self.folder, NAMA_LAYANAN), {}) or {}
+        hidup = time.time() - float(d.get('detak') or 0) < BATAS_DETAK
+        return hidup, (d.get('bunyi') if hidup else None)

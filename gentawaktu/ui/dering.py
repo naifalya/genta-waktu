@@ -4,6 +4,7 @@ from datetime import datetime
 
 from kivy.animation import Animation
 from kivy.clock import Clock
+from kivy.core.window import Window
 from kivy.graphics import Color, PopMatrix, PushMatrix, Rectangle, Rotate, Triangle
 from kivy.metrics import dp, sp
 from kivy.properties import NumericProperty
@@ -19,9 +20,9 @@ from ..core.challenges import TINGKAT
 from . import gerak as G
 from . import tantangan
 from .theme import FONT_DISP, SP, C, R, kunci_topi, maskot
-from .widgets import Bilah, Celah, Ikon, Isian, Kartu, Kolom, Permukaan, Teks, Tombol, pita_tumpal
+from .widgets import Bilah, Celah, GulirAman, Ikon, Kartu, Kolom, Permukaan, Sebaris, Teks, Tombol, pita_tumpal
 
-DETIK_DARURAT, DETIK_DARURAT_UJI = 60, 8
+DETIK_TAHAN_DARURAT = 2          # tahan tombol 2 detik: cepat, tapi tidak terpencet tak sengaja
 
 
 class Goyang(Image):
@@ -77,8 +78,10 @@ class LayarDering(Screen):
         app = self.app
         self.alarm, self.uji, self.entri = alarm, uji, entri or {}
         self.sesi = app.ctl.mulai_dering(alarm, uji=uji, entri=entri)
-        # siapa yang memutar suara: layanan latar (Android, alarm sungguhan) atau aplikasi sendiri
-        self.suara_lokal = uji or not self.jembatan.layanan_aktif
+        # Siapa yang memutar suara? Layanan latar bila ia HIDUP (berdetak), selain itu aplikasi sendiri.
+        # Dulu: aplikasi selalu menyerahkan ke layanan, sehingga alarm sunyi bila layanan dibekukan sistem.
+        hidup, _ = app.ctl.store.layanan()
+        self.suara_lokal = uji or not (self.jembatan.layanan_aktif and hidup)
         self._bangun()
         self.t0 = time.time()
         if self.suara_lokal:
@@ -93,6 +96,18 @@ class LayarDering(Screen):
             self._jadwal(lambda dt: self._bacakan(), 1.5)
             self._jadwal(lambda dt: self._bacakan(), 25, True)
         self._jadwal(lambda dt: self._jam(), 1, True)
+        self._jadwal(lambda dt: self.serah_ke_layanan(), 1, True)
+
+    def serah_ke_layanan(self):
+        """Layanan latar bangun dan ikut memutar dering ini: hentikan suara aplikasi agar tidak dobel."""
+        if not self.suara_lokal or self.uji:
+            return
+        bunyi = self.app.ctl.store.layanan()[1]
+        e = self.entri
+        if bunyi and bunyi == '%s#%s' % (e.get('key'), e.get('ke', 1)):
+            self.suara_lokal = False
+            self.app.pemutar.hentikan()
+            self.jembatan.henti_getar()
 
     def _jadwal(self, f, t, ulang=False):
         self._ev.append((Clock.schedule_interval if ulang else Clock.schedule_once)(f, t))
@@ -120,7 +135,7 @@ class LayarDering(Screen):
         self.clear_widgets()
         a, e = self.alarm, self.entri
         putih = C['putih']
-        sv = ScrollView(bar_width=0, effect_cls='ScrollEffect')
+        sv = GulirAman(bar_width=0, effect_cls='ScrollEffect')     # kotak ketik tidak "dicuri" guliran
         isi = Kolom(padding=(SP['xl'], dp(34), SP['xl'], dp(28)), spacing=SP['sm'])
         self.gun = Goyang(source=maskot('panik', kunci_topi(a.sound)), size_hint=(None, None),
                           size=(dp(132), dp(132)), pos_hint={'center_x': .5})
@@ -136,10 +151,11 @@ class LayarDering(Screen):
         info = 'Belum jawab "masih bangun?"' if e.get('cek') else \
             ('Ulang %d/%d' % (e['ke'] - 1, a.tunda_maks) if e.get('ke', 1) > 1 else '')
         if info:
-            chip = Permukaan(otomatis=True, size_hint_x=None, warna=(0, 0, 0, .16), radius=dp(14), padding=(dp(12), dp(4)),
-                             pos_hint={'center_x': .5})
-            t = Teks(info, 'kecil', C['putih'], tebal=True, size_hint_x=None)
-            t.bind(texture_size=lambda w, ts: setattr(chip, 'width', ts[0] + dp(24)))
+            # chip satu baris: lebarnya mengikuti teks (dulu teksnya meluber keluar dari latar chip)
+            chip = Permukaan(size_hint=(None, None), height=dp(30), warna=(0, 0, 0, .16), radius=dp(15),
+                             padding=(dp(14), 0), pos_hint={'center_x': .5})
+            t = Sebaris(info, 'kecil', C['putih'], tebal=True, pos_hint={'center_y': .5})
+            t.bind(width=lambda *a: setattr(chip, 'width', t.width + dp(28)))
             chip.add_widget(t)
             isi.add_widget(chip)
         isi.add_widget(Celah(SP['lg']))
@@ -157,6 +173,11 @@ class LayarDering(Screen):
         elif a.tunda_maks:
             self.aksi.add_widget(Teks('Jatah tunda habis', 'kecil', (1, 1, 1, .85), rata='center'))
         isi.add_widget(self.aksi)
+        # Mode darurat: SEJAK AWAL bisa dipakai (mis. atasan menelepon). Penyeimbangnya: jatah per 7 hari.
+        self.b_darurat = Tombol('Mode darurat', 'teks', ikon='perisai', ukuran='kecil')
+        self.b_darurat.label.color = self.b_darurat.ikon.color = (1, 1, 1, .92)
+        self.b_darurat.bind(on_release=lambda *x: ModalDarurat(self).open())
+        isi.add_widget(self.b_darurat)
         # tantangan (muncul setelah Matikan)
         self.kartu = Kartu(warna=C['paper'], garis=(0, 0, 0, 0), radius=R['xl'], padding=(SP['xl'], SP['xl']),
                            spacing=SP['md'])
@@ -165,10 +186,6 @@ class LayarDering(Screen):
         self.wadah = Kolom(spacing=0)
         for w in (self.l_judul, self.l_tingkat, self.wadah):
             self.kartu.add_widget(w)
-        self.b_darurat = Tombol('Mode darurat', 'teks', ikon='perisai', ukuran='kecil')
-        self.b_darurat.label.color = self.b_darurat.ikon.color = (1, 1, 1, .9)
-        self.b_darurat.opacity, self.b_darurat.disabled = 0, True
-        self.b_darurat.bind(on_release=lambda *x: ModalDarurat(self).open())
         self._isi = isi
         sv.add_widget(isi)
         self.add_widget(sv)
@@ -176,11 +193,11 @@ class LayarDering(Screen):
     def _mulai_tantangan(self):
         isi = self._isi
         isi.remove_widget(self.aksi)
-        self.kartu.opacity, self.kartu.y = 0, self.kartu.y
+        isi.remove_widget(self.b_darurat)
+        self.kartu.opacity = 0
         isi.add_widget(self.kartu)
-        isi.add_widget(self.b_darurat)
+        isi.add_widget(self.b_darurat)            # tetap tersedia di bawah tantangan
         Animation(opacity=1, d=.28, t='out_cubic').start(self.kartu)
-        self._jadwal(lambda dt: self._tampil_darurat(), DETIK_DARURAT_UJI if self.uji else DETIK_DARURAT)
         self._pasang_tantangan(self.sesi.pilihan.jenis if self.sesi.pilihan.grup == 'umum' else None)
 
     def _tunda(self):
@@ -202,10 +219,6 @@ class LayarDering(Screen):
         self.l_tingkat.text = 'Tingkat %s%s' % (TINGKAT[t], ' · disesuaikan otomatis' if self.sesi.disesuaikan else '')
         self.widget = tantangan.buat(self, p, t)
         self.wadah.add_widget(self.widget)
-
-    def _tampil_darurat(self):
-        self.b_darurat.disabled = False
-        Animation(opacity=1, d=.3).start(self.b_darurat)
 
     # ---------- antarmuka untuk widget tantangan ----------
     def atur_judul(self, t):
@@ -253,9 +266,10 @@ class KartuFyi(ButtonBehavior, Kartu):
     def __init__(self, e, **kw):
         from .layar import KIC
         super().__init__(orientation='horizontal', spacing=SP['md'], padding=(SP['md'], SP['md']), **kw)
+        # ikon 28dp tepat di tengah kotak 56dp: pakai padding 14dp (pos_hint center_x diabaikan BoxLayout mendatar)
         kotak = Permukaan(size_hint=(None, None), size=(dp(56), dp(56)), warna=C['kunyit_s'], radius=dp(18),
-                          pos_hint={'center_y': .5})
-        kotak.add_widget(Ikon(KIC[e['k']], C['kunyit_d'], dp(28), pos_hint={'center_y': .5, 'center_x': .5}))
+                          padding=dp(14), pos_hint={'center_y': .5})
+        kotak.add_widget(Ikon(KIC[e['k']], C['kunyit_d'], dp(28)))
         self.add_widget(kotak)
         kol = Kolom(spacing=dp(1), pos_hint={'center_y': .5})
         kol.add_widget(Teks('FYI', 'mini', C['kunyit_d'], tebal=True))
@@ -273,8 +287,8 @@ class KartuMinggu(Kartu):
 
     def __init__(self, tm, **kw):
         super().__init__(padding=(SP['lg'], SP['md']), spacing=dp(10), **kw)
-        self.add_widget(Teks('Hari ke-%d bangun bareng!' % tm['hitungan'], 'judul', font=FONT_DISP, tebal=True,
-                             rata='center'))
+        judul = ('Hari ke-%d bangun bareng!' % tm['hitungan']) if tm['hitungan'] else 'Minggu ini'
+        self.add_widget(Teks(judul, 'judul', font=FONT_DISP, tebal=True, rata='center'))
         baris = BoxLayout(size_hint_y=None, height=dp(52))
         hari_ini = datetime.now().weekday()
         for i, keadaan in enumerate(tm['minggu']):
@@ -350,9 +364,12 @@ class SelamatPagi(Screen):
         gun = Image(source=maskot('ceria' if tm['hitungan'] >= 3 else 'senang', kunci), size_hint=(None, None),
                     size=(dp(150), dp(150)), pos_hint={'center_x': .5})
         isi.add_widget(G.melayang(G.pop(gun, tunda=.12)))
-        chip = Permukaan(otomatis=True, size_hint_x=None, width=dp(150), warna=C['kunyit_s'], radius=dp(14),
-                         padding=(dp(12), dp(4)), pos_hint={'center_x': .5})
-        chip.add_widget(Teks(arti, 'mini', C['kunyit_d'], tebal=True, rata='center'))
+        # chip bahasa · provinsi: lebarnya mengikuti teks (dulu dipatok 150dp sehingga terlipat dua baris)
+        chip = Permukaan(size_hint=(None, None), height=dp(28), warna=C['kunyit_s'], radius=dp(14),
+                         padding=(dp(12), 0), pos_hint={'center_x': .5})
+        lbl = Sebaris(arti, 'mini', C['kunyit_d'], tebal=True, pos_hint={'center_y': .5})
+        lbl.bind(width=lambda *a: setattr(chip, 'width', min(lbl.width + dp(26), Window.width - dp(40))))
+        chip.add_widget(lbl)
         isi.add_widget(G.masuk(chip, tunda=.3))
         pita = Widget(size_hint=(None, None), size=(dp(160), dp(10)), pos_hint={'center_x': .5})
         pita_tumpal(pita, C['kunyit'], dp(10))
@@ -379,68 +396,60 @@ class SelamatPagi(Screen):
 
 
 class ModalDarurat(ModalView):
-    """Lembar bawah mode darurat: tahan 5 detik, lalu ketik DARURAT. Jatah 2x per 7 hari."""
+    """Lembar bawah mode darurat: TAHAN tombol 2 detik, alarm langsung mati.
+
+    Cepat untuk keadaan mendesak (telepon atasan, dsb.), tetapi tidak bisa terpencet tanpa sengaja.
+    Penyeimbangnya adalah jatah per 7 hari (Pengaturan > Jatah mode darurat).
+    """
 
     def __init__(self, layar, **kw):
         super().__init__(size_hint=(1, None), pos_hint={'y': 0}, background='', background_color=(0, 0, 0, 0),
-                         overlay_color=(.17, .11, .08, .45), auto_dismiss=False, **kw)
+                         overlay_color=(.17, .11, .08, .45), auto_dismiss=True, **kw)
         self.layar = layar
-        sisa = layar.app.ctl.sisa_darurat(uji=layar.uji)
+        ctl = layar.app.ctl
+        sisa = ctl.sisa_darurat(uji=layar.uji)
         k = Kartu(warna=C['s1'], garis=(0, 0, 0, 0), radius=R['xl'], spacing=SP['md'], padding=(SP['xl'], SP['xl']))
         k.add_widget(Teks('Mode darurat', 'h2', font=FONT_DISP, tebal=True))
         if sisa <= 0:
-            k.add_widget(Teks('Jatah darurat minggu ini sudah habis. Selesaikan tantangannya, kamu pasti bisa.',
-                              'kecil', C['muted']))
+            pulih = ctl.darurat_pulih()
+            k.add_widget(Teks('Jatah darurat habis%s. Selesaikan tantangannya, kamu pasti bisa.'
+                              % (' (pulih %s)' % pulih.strftime('%d/%m %H:%M') if pulih else ''), 'kecil', C['muted']))
         else:
-            k.add_widget(Teks('Untuk keadaan ketika HP harus segera dipakai. Sisa jatah minggu ini: %dx.' % sisa,
-                              'kecil', C['muted']))
+            k.add_widget(Teks('Matikan tanpa tantangan. Sisa jatah: %d dari %d (per 7 hari).'
+                              % (sisa, ctl.jatah_darurat()), 'kecil', C['muted']))
             self.bilah = Bilah(tinggi=dp(8), isi=C['red'], latar=C['s3'])
             k.add_widget(self.bilah)
-            self.tahan = Tombol('Tahan 5 detik', 'bahaya_penuh', tinggi=dp(56))
+            self.tahan = Tombol('Tahan %d detik untuk mematikan' % DETIK_TAHAN_DARURAT, 'bahaya_penuh', tinggi=dp(60))
             self.tahan.bind(on_press=self._mulai, on_release=self._lepas)
             k.add_widget(self.tahan)
-            self.kata = Isian('', 'Lalu ketik: DARURAT', maks=10)
-            self.kata.disabled = True
-            self.kata.input.bind(text=self._cek)
-            k.add_widget(self.kata)
-            self.ok = Tombol('Matikan alarm', 'primer')
-            self.ok.disabled = True
-            self.ok.bind(on_release=lambda *a: self._matikan())
-            k.add_widget(self.ok)
-        b = Tombol('Kembali ke tantangan', 'sekunder')
+        b = Tombol('Kembali', 'sekunder')
         b.bind(on_release=lambda *a: self._tutup())
         k.add_widget(b)
         self.add_widget(k)
         k.bind(height=lambda *a: setattr(self, 'height', k.height))
-        self._h, self._ev, self._siap = 0, None, False
+        self._h, self._ev, self._selesai = 0, None, False
 
     def _mulai(self, *_):
-        if self._siap:
+        if self._selesai:
             return
         self._h = 0
-        self._ev = Clock.schedule_interval(self._isi, .1)
+        self._ev = Clock.schedule_interval(self._isi, .05)
 
     def _isi(self, dt):
-        self._h += .1
-        self.bilah.atur(self._h / 5, animasi=False)
-        if self._h >= 5:
+        self._h += .05
+        self.bilah.atur(self._h / DETIK_TAHAN_DARURAT, animasi=False)
+        if self._h >= DETIK_TAHAN_DARURAT and not self._selesai:
+            self._selesai = True
             self._ev.cancel()
-            self._siap = True
-            self.tahan.teks = 'Selesai. Ketik kata di bawah'
-            self.tahan.disabled = True
-            self.kata.disabled = False
-            self.kata.input.focus = True
+            self._matikan()
             return False
 
     def _lepas(self, *_):
         if self._ev:
             self._ev.cancel()
-        if not self._siap:
+        if not self._selesai:
             self._h = 0
             self.bilah.atur(0)
-
-    def _cek(self, w, t):
-        self.ok.disabled = not (self._siap and t.strip().upper() == 'DARURAT')
 
     def _matikan(self):
         self.dismiss()
@@ -473,8 +482,10 @@ class PengingatAgenda(ModalView):
         app = self.app
         if app.ctl.sesi:          # alarm sedang berbunyi: jangan menumpuk suara
             return
-        if not app.jembatan.layanan_aktif:
-            app.pemutar.pratinjau(self.item.get('snd', 'chime'), self.item.get('vol', 60) / 100, 4)
+        # Pengingat yang tampil di sini SELALU dibunyikan di sini. Mesin memberi setiap kejadian ke satu proses
+        # saja (aplikasi ATAU layanan), jadi tidak ada suara ganda. Dulu suara diserahkan ke layanan, padahal
+        # layanan tidak pernah menerima pengingat yang sudah ditangkap aplikasi: hasilnya pengingat tanpa suara.
+        app.pemutar.pratinjau(self.item.get('snd', 'chime'), self.item.get('vol', 60) / 100, 4)
         if self.item.get('speak', True):
             Clock.schedule_once(lambda dt: app.jembatan.bicara('Pengingat. ' + self.item['text']), 1.2)
 

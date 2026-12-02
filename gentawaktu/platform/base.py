@@ -26,7 +26,7 @@ class Jembatan:
     def henti_bicara(self):
         pass
 
-    def notifikasi(self, judul, isi):
+    def notifikasi(self, judul, isi, kanal=None):
         try:
             from plyer import notification
             notification.notify(title=judul, message=isi, app_name='Genta Waktu', timeout=8)

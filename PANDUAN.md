@@ -57,7 +57,7 @@ Jendela Genta Waktu terbuka: layar muat, lalu perkenalan 3 langkah (Halo → pil
 pip install -r requirements-dev.txt
 python -m pytest -q
 ```
-Hasil yang diharapkan: `91 passed`. Uji ini memeriksa mesin alarm (tunda, terlewat, antrean, dst.), aturan budaya, 38 provinsi, dan menekan setiap tombol di setiap layar.
+Hasil yang diharapkan: `123 passed`. Uji ini memeriksa mesin alarm (tunda, terlewat, antrean, dst.), aturan budaya, 38 provinsi, dan menekan setiap tombol di setiap layar.
 
 ### Kalau ada masalah
 
@@ -91,7 +91,7 @@ Proyek ini sudah berisi resep build otomatis (`.github/workflows/build-apk.yml`)
 1. Buka repositorimu di github.com → tab **Actions**.
 2. Kalau diminta, klik **I understand my workflows, go ahead and enable them**.
 3. Pilih **Build APK Genta Waktu** di kiri → **Run workflow** → **Run workflow** (tombol hijau).
-4. Tunggu. Ada dua tahap: **uji** (±1 menit, menjalankan 91 uji) lalu **apk** (build pertama 20–40 menit; berikutnya lebih cepat karena tersimpan di cache).
+4. Tunggu. Ada dua tahap: **uji** (±1 menit, menjalankan 123 uji) lalu **apk** (build pertama 20–40 menit; berikutnya lebih cepat karena tersimpan di cache).
 5. Setelah tanda centang hijau, klik nama build-nya → gulir ke bawah ke **Artifacts** → unduh **genta-waktu-apk** (berupa `.zip`).
 6. Ekstrak zip itu. Isinya `gentawaktu-3.0.0-…-debug.apk`.
 
@@ -134,7 +134,8 @@ gentawaktu/
 │   ├── controller.py   penghubung: simpan/ubah alarm, pengaturan, sesi dering
 │   ├── provinsi.py     38 provinsi: topi, sapaan, nada
 │   └── data/*.json     isi budaya & provinsi (bisa diedit tanpa menyentuh kode)
-├── ui/          ← WAJAH: layar Kivy (layar.py, dering.py, kenalan.py, tantangan.py)
+├── ui/          ← WAJAH: satu file per kelompok halaman (tab_alarm.py, ubah_alarm.py, pengaturan.py, …),
+│                 dering.py (alarm berbunyi), tantangan.py, kenalan.py. Daftar isinya: layar.py
 └── platform/    ← TANGAN: fitur khusus HP (getar, notifikasi, alarm sistem)
 service/main.py  ← PENJAGA: layanan latar yang tetap jalan saat aplikasi ditutup
 ```
@@ -149,7 +150,7 @@ Kenapa dibagi begitu? `core/mesin.py` dipakai bersama oleh aplikasi **dan** laya
 4. **Matikan** → pilih tantangan, mis. *Ketik pepatah*. Tunjukkan bahwa kuis budaya **tidak pernah** masuk mode acak.
 5. **Uji alarm sekarang** → layar dering → **Tunda** (jatah berkurang ●●○) → **Matikan** → selesaikan tantangan → **Selamat Pagi** dengan sapaan bahasa daerah + kartu FYI budaya.
 6. **Tab Budaya**: 53 materi, cari, buka detail. Tegaskan: membaca budaya tidak pernah memicu alarm.
-7. Tutup dengan `python -m pytest -q` → **91 passed**.
+7. Tutup dengan `python -m pytest -q` → **123 passed**.
 
 ### D3. Pertanyaan yang mungkin muncul
 
@@ -166,6 +167,9 @@ Dua lapis: `setAlarmClock` milik Android membangunkan HP tepat waktu, dan layana
 **"Data budayanya dari mana?"**
 Tunjukkan `provinsi.json` (kolom `sumber`) dan README bagian *Konten budaya & sumber*. Akui dengan jujur: sapaan lima provinsi ditandai belum pasti dan perlu dicek penutur asli.
 
+**"Aplikasi dan layanan latar menulis file yang sama, apa tidak bentrok?"**
+Tidak, karena ada **kunci file** (`core/storage.py`, `Store.kunci`). Sebelum membaca–mengubah–menyimpan, program memegang kunci; program lain menunggu. Tanpa kunci, alarm yang sudah dimatikan bisa "hidup lagi". Buktinya ada di `tests/test_inti.py`: tanpa kunci ada perubahan yang hilang, dengan kunci 400 dari 400 tercatat.
+
 **"Bagaimana kalau dua alarm berbunyi bersamaan?"**
 Masuk antrean dan berbunyi bergantian (skenario S6 di `docs/RISET.md`, diuji di `tests/test_mesin.py`).
 
@@ -174,4 +178,4 @@ Masuk antrean dan berbunyi bergantian (skenario S6 di `docs/RISET.md`, diuji di 
 - Tangkapan layar siap pakai: `docs/tangkapan/` (buat ulang dengan `python tools/tangkapan_web.py`).
 - Alasan desain dan warna: `docs/DESAIN.md`.
 - Riset fitur, skenario alarm S1–S10, dan sumber: `docs/RISET.md`.
-- Versi web untuk demo cadangan bila HP bermasalah: buka `web/genta-waktu.html` di Chrome (tidak perlu internet).
+- Versi web untuk demo cadangan bila HP bermasalah: buka `web/genta-waktu.html` di Chrome (tidak perlu internet). Sebut sebagai **prototipe desain**: beberapa fitur terbaru (Si Genta teman bangun, atur jatah darurat) hanya ada di APK.

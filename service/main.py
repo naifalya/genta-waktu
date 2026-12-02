@@ -180,28 +180,32 @@ def main():
     while True:
         st = {}
         try:
-            data = store.muat() or {}
-            alarms = [Alarm.from_dict(a) for a in data.get('alarms', [])]
-            agenda = [Agenda.from_dict(g) for g in data.get('agenda', [])]
-            atur = pengaturan_bersih(data.get('pengaturan', {}))
-            now = datetime.now()
-            st = store.status()
-            sebelum = repr(st)
-            ev = mesin.langkah(alarms, agenda, st, now, atur)
-            ubah_alarm = False
-            for e in ev:
-                if e[0] == 'nonaktif':
-                    e[1].on = False
-                    ubah_alarm = True
-                elif e[0] != 'dering':
+            # Baca-ubah-simpan di bawah kunci yang sama dengan aplikasi (core/storage.py: Store.kunci),
+            # dengan data yang dibaca segar, supaya tidak menimpa perubahan aplikasi.
+            with store.kunci():
+                data = store.muat() or {}
+                alarms = [Alarm.from_dict(a) for a in data.get('alarms', [])]
+                agenda = [Agenda.from_dict(g) for g in data.get('agenda', [])]
+                atur = pengaturan_bersih(data.get('pengaturan', {}))
+                now = datetime.now()
+                st = store.status()
+                sebelum = repr(st)
+                ev = mesin.langkah(alarms, agenda, st, now, atur)
+                ubah_alarm = False
+                for e in ev:
+                    if e[0] == 'nonaktif':
+                        e[1].on = False
+                        ubah_alarm = True
+                for a in alarms:
+                    ubah_alarm = mesin.bersihkan_lewati(a, now) or ubah_alarm
+                if ubah_alarm:
+                    data['alarms'] = [a.to_dict() for a in alarms]
+                    store.simpan(data)
+                if repr(st) != sebelum:
+                    store.simpan_status(st)
+            for e in ev:                       # notifikasi setelah kunci dilepas (panggilan Android bisa lambat)
+                if e[0] not in ('nonaktif', 'dering'):
                     kabari(e, info if berbunyi is None else Pengeras())
-            for a in alarms:
-                ubah_alarm = mesin.bersihkan_lewati(a, now) or ubah_alarm
-            if ubah_alarm:
-                data['alarms'] = [a.to_dict() for a in alarms]
-                store.simpan(data)
-            if repr(st) != sebelum:
-                store.simpan_status(st)
             if not st.get('cek_bangun'):
                 au.batal_notifikasi(svc, NID_CEK)
             if not mesin.terlewat_belum_dilihat(st):

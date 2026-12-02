@@ -2,7 +2,6 @@
 daftar berkelompok, kepala halaman Batal/Judul/Simpan, roda jam, saklar, dan kontrol segmen."""
 from kivy.animation import Animation
 from kivy.graphics import Color, Ellipse, Line, Rectangle, RoundedRectangle
-from kivy.graphics.texture import Texture
 from kivy.metrics import dp, sp
 from kivy.properties import BooleanProperty, ColorProperty, NumericProperty, ObjectProperty
 from kivy.uix.behaviors import ButtonBehavior
@@ -24,18 +23,6 @@ def gelap(rgba, k=.12):
 
 def campur(c1, c2, t):
     return tuple(c1[i] + (c2[i] - c1[i]) * t for i in range(4))
-
-
-def tekstur_gradien(warna, vertikal=True):
-    n, titik, buf = 64, len(warna) - 1, bytearray()
-    for i in (range(n - 1, -1, -1) if vertikal else range(n)):
-        t = i / (n - 1) * titik
-        k = min(int(t), titik - 1)
-        buf += bytes(int(max(0, min(1, v)) * 255) for v in campur(warna[k], warna[k + 1], t - k))
-    tex = Texture.create(size=(1, n) if vertikal else (n, 1), colorfmt='rgba')
-    tex.blit_buffer(bytes(buf), colorfmt='rgba', bufferfmt='ubyte')
-    tex.mag_filter = tex.min_filter = 'linear'
-    return tex
 
 
 # ---------------------------------------------------------------- teks & ikon
@@ -153,8 +140,6 @@ class GulirDatar(ScrollView):
     def tambah(self, w):
         self.isi.add_widget(w)
 
-    def kosongkan(self):
-        self.isi.clear_widgets()
 
 
 # ---------------------------------------------------------------- tombol

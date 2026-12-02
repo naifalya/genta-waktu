@@ -3,7 +3,9 @@ import json
 import os
 import sys
 import tempfile
+import threading
 import time
+from contextlib import contextmanager
 
 NAMA_DATA = 'genta-waktu.json'
 NAMA_STATUS = 'status-dering.json'
@@ -60,14 +62,61 @@ class Store:
 
     def __init__(self, folder=None):
         self.folder = folder or folder_data()
+        os.makedirs(self.folder, exist_ok=True)   # berkas kunci dibuat di sini sebelum data pertama ditulis
         self.path = os.path.join(self.folder, NAMA_DATA)
         self.status_path = os.path.join(self.folder, NAMA_STATUS)
+        self._mtime = None                 # waktu ubah berkas data saat terakhir dibaca/ditulis proses ini
+        self._lokal = threading.local()
+
+    @contextmanager
+    def kunci(self):
+        """Kunci antar-proses untuk "baca, ubah, simpan" berkas data & status.
+
+        Aplikasi dan layanan latar menulis berkas yang sama. Tanpa kunci, yang satu bisa menyimpan versi
+        lama dan menimpa perubahan yang lain (mis. dering yang sudah dimatikan hidup lagi).
+        Boleh bersarang di proses yang sama.
+        """
+        n = getattr(self._lokal, 'n', 0)
+        if n:                               # sudah memegang kunci (pemanggilan bersarang)
+            self._lokal.n = n + 1
+            try:
+                yield
+            finally:
+                self._lokal.n = n
+            return
+        try:
+            import fcntl
+        except ImportError:                 # shortcut: Windows tanpa fcntl tidak dikunci; desktop hanya 1 proses
+            fcntl = None
+        with open(os.path.join(self.folder, '.kunci'), 'a') as f:
+            if fcntl:
+                fcntl.flock(f, fcntl.LOCK_EX)
+            self._lokal.n = 1
+            try:
+                yield
+            finally:
+                self._lokal.n = 0
+                if fcntl:
+                    fcntl.flock(f, fcntl.LOCK_UN)
+
+    def _waktu_ubah(self):
+        try:
+            return os.stat(self.path).st_mtime_ns
+        except OSError:
+            return None
 
     def muat(self):
+        self._mtime = self._waktu_ubah()
         return baca_json(self.path, None)
 
     def simpan(self, data):
-        tulis_json(self.path, data)
+        with self.kunci():
+            tulis_json(self.path, data)
+            self._mtime = self._waktu_ubah()
+
+    def diubah_luar(self):
+        """True bila berkas data diubah proses lain sejak terakhir kita baca/tulis."""
+        return self._waktu_ubah() != self._mtime
 
     def status(self):
         return baca_json(self.status_path, {}) or {}

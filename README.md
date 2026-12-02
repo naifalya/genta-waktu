@@ -69,7 +69,14 @@ genta-waktu/
 │   ├── ui/
 │   │   ├── theme.py            # token desain "Pewarna Alam Ceria" (nila, kunyit, mengkudu, soga, mori; Poppins + Inter)
 │   │   ├── widgets.py          # daftar berkelompok, kepala halaman, roda jam, saklar, segmen
-│   │   ├── layar.py            # tab + halaman: ubah alarm, bangunkan ulang, pengaturan, provinsi asal, nada, dst.
+│   │   ├── layar.py            # daftar isi halaman (isinya di file-file di bawah)
+│   │   ├── halaman.py          # dasar bersama: kelas Halaman, teks bantu
+│   │   ├── tab_alarm.py        # Tab Alarm: pemandangan, kartu Si Genta, daftar alarm
+│   │   ├── tab_ingat.py        # Tab Pengingat + Ubah pengingat
+│   │   ├── tab_budaya.py       # Tab Budaya: kategori, daftar, detail
+│   │   ├── ubah_alarm.py       # Ubah alarm, Bangunkan ulang, Cara mematikan, Nada
+│   │   ├── pengaturan.py       # Pengaturan, Provinsi asal, Tentang, Riwayat alarm
+│   │   ├── nav.py              # bilah tab bawah
 │   │   ├── kenalan.py          # layar muat + perkenalan 3 langkah (Halo, provinsi asal, izin)
 │   │   ├── dering.py           # layar dering (Tunda/Matikan), mode darurat, Selamat Pagi, pengingat agenda
 │   │   └── tantangan.py        # 6 tantangan umum + kuis budaya
@@ -79,7 +86,7 @@ genta-waktu/
 ├── tests/test_asap_ui.py       # uji asap SEMUA layar Kivy + setiap tombolnya (memakai tests/kivy_palsu.py)
 ├── tests/uji_web_playwright.py # 26 uji versi web: skenario budaya, alarm, perilaku aplikasi, 38 provinsi
 ├── tools/                      # sumber SVG (ikon, maskot, pemandangan), data provinsi, generator aset & nada
-├── web/genta-waktu.html        # versi web (satu berkas) dengan desain yang sama
+├── web/genta-waktu.html        # PROTOTIPE DESAIN (satu berkas). Produk utamanya adalah APK.
 ├── docs/                       # DESAIN.md, RISET.md (fitur & skenario alarm, sumber), tangkapan layar
 └── .github/workflows/build-apk.yml   # build APK otomatis di GitHub Actions
 ```
@@ -100,7 +107,7 @@ Di desktop tidak ada sensor gerak. Tantangan goyang menerima **geseran kursor/ja
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                         # 91 uji: logika inti, mesin alarm, uji asap semua layar Kivy
+python -m pytest -q                         # 123 uji: logika inti, mesin alarm, uji asap semua layar Kivy
 python tests/uji_web_playwright.py          # opsional: uji versi web (perlu playwright)
 ```
 
@@ -138,7 +145,7 @@ Izin yang dipakai: `VIBRATE`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `POST_NOTIFICAT
 
 - ✅ **Logika inti** lulus uji pytest: keenam skenario budaya, skenario alarm S1–S10 (tunda dibatasi, tunda otomatis 3× lalu terlewat, HP mati, lewati sekali, antrean, cek bangun, darurat, mode uji), adaptif, migrasi data lama, jadwal, agenda.
 - ✅ **Antarmuka Kivy** lulus uji asap: ke-21 keadaan layar dibangun, lalu setiap tombol di tiap layar ditekan satu per satu (dengan dan tanpa provinsi asal), dan semua gambar yang dirujuk ada. Uji ini memakai Kivy tiruan (`tests/kivy_palsu.py`), jadi memastikan *kode berjalan*, bukan *tampilannya*.
-- ✅ **Versi web** lulus 26 uji Playwright di Chrome dengan jam yang dimajukan, termasuk skenario alarm yang sama dan perilaku aplikasi (halaman bertumpuk, Kembali menutup halaman, Kembali diabaikan saat berdering). Versi web memakai port JavaScript dari `core/mesin.py`.
+- ✅ **Versi web** lulus 26 uji Playwright di Chrome dengan jam yang dimajukan, termasuk skenario alarm yang sama dan perilaku aplikasi (halaman bertumpuk, Kembali menutup halaman, Kembali diabaikan saat berdering). Versi web memakai port JavaScript dari `core/mesin.py`. **Catatan:** web adalah prototipe desain dan tidak lagi diperbarui fiturnya. Fitur setelah tes HP (Si Genta teman bangun, atur jatah darurat, riwayat kebiasaan bangun, kunci file aplikasi–layanan) hanya ada di APK.
 - ✅ Seluruh kode Python lolos pemeriksaan statis (ruff: tidak ada nama tak terdefinisi atau impor rusak).
 - ⚠️ **Kivy asli dan APK belum dijalankan atau di-build** di lingkungan tempat proyek ini dibuat, karena Kivy dan Android SDK tidak bisa dipasang di sana. Kodenya sudah lulus uji asap dan ruff, tetapi tata letak dan animasinya belum dilihat langsung di layar Kivy. Jalankan dulu `python main.py` di desktop, lalu build APK lewat GitHub Actions, dan uji di HP sungguhan sebelum dirilis.
 - ⚠️ Perilaku latar Android berbeda-beda antarmerek (mis. Xiaomi, Oppo, Vivo membatasi aplikasi latar). Minta pengguna mengizinkan "Mulai otomatis" dan mematikan optimasi baterai untuk Genta Waktu.

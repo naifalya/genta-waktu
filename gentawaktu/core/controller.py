@@ -113,12 +113,6 @@ class Controller:
         self.simpan()
         return t
 
-    def batal_lewati(self, aid):
-        a = self.alarm(aid)
-        if a:
-            a.lewati = ''
-        self.simpan()
-
     def alarm_terurut(self):
         return sorted(self.alarms, key=lambda a: a.time)
 
@@ -134,10 +128,6 @@ class Controller:
         self.agenda = [g for g in self.agenda if g.id != gid]
         self.simpan()
 
-    def agenda_hari_ini(self, now):
-        ds = now.strftime('%Y-%m-%d')
-        return sorted([g for g in self.agenda if not g.date or g.date == ds], key=lambda g: g.time)
-
     def berikutnya(self, now=None):
         return scheduler.alarm_berikutnya(self.alarms, now or datetime.now())
 
@@ -150,20 +140,24 @@ class Controller:
         ('dering_berakhir', key)  <- dering yang sedang ditampilkan dihentikan oleh mesin/layanan.
         """
         now = now or datetime.now()
-        st = self.store.status()
-        sebelum = repr(st)
-        ev = mesin.langkah(self.alarms, self.agenda, st, now, self.atur)
-        ubah_alarm = False
-        for e in ev:
-            if e[0] == 'nonaktif':
-                e[1].on = False
-                ubah_alarm = True
-        for a in self.alarms:
-            ubah_alarm = mesin.bersihkan_lewati(a, now) or ubah_alarm
-        if ubah_alarm:
-            self.simpan()
-        if repr(st) != sebelum:
-            self.store.simpan_status(st)
+        with self.store.kunci():
+            if self.store.diubah_luar():       # layanan latar mengubah alarm (mis. alarm sekali dimatikan)
+                d = self.store.muat() or {}
+                self.alarms = [Alarm.from_dict(a) for a in d.get('alarms', [])]
+            st = self.store.status()
+            sebelum = repr(st)
+            ev = mesin.langkah(self.alarms, self.agenda, st, now, self.atur)
+            ubah_alarm = False
+            for e in ev:
+                if e[0] == 'nonaktif':
+                    e[1].on = False
+                    ubah_alarm = True
+            for a in self.alarms:
+                ubah_alarm = mesin.bersihkan_lewati(a, now) or ubah_alarm
+            if ubah_alarm:
+                self.simpan()
+            if repr(st) != sebelum:
+                self.store.simpan_status(st)
         out = []
         for e in ev:
             if e[0] == 'nonaktif':
@@ -221,11 +215,12 @@ class Controller:
         if s.uji:
             self.sesi = None
             return now
-        st = self.store.status()
-        t = mesin.tunda(st, self.alarms, now)
-        if t is None:
-            return None
-        self.store.simpan_status(st)
+        with self.store.kunci():
+            st = self.store.status()
+            t = mesin.tunda(st, self.alarms, now)
+            if t is None:
+                return None
+            self.store.simpan_status(st)
         self.sesi = None
         return datetime.fromtimestamp(t['bunyi_pada'])
 
@@ -234,10 +229,11 @@ class Controller:
         s = self.sesi
         if not s or s.uji or not s.key:
             return
-        st = self.store.status()
-        if (st.get('dering') or {}).get('key') == s.key:
-            mesin.respons(st, now or datetime.now())
-            self.store.simpan_status(st)
+        with self.store.kunci():
+            st = self.store.status()
+            if (st.get('dering') or {}).get('key') == s.key:
+                mesin.respons(st, now or datetime.now())
+                self.store.simpan_status(st)
 
     def catat_salah(self):
         if self.sesi:
@@ -261,14 +257,16 @@ class Controller:
             a.on = False
         self.simpan()
         if s.key:
-            st = self.store.status()
-            mesin.matikan(st, self.alarms, now or datetime.now(), hasil, self.atur['cek_bangun_menit'])
-            self.store.simpan_status(st)
+            with self.store.kunci():
+                st = self.store.status()
+                mesin.matikan(st, self.alarms, now or datetime.now(), hasil, self.atur['cek_bangun_menit'])
+                self.store.simpan_status(st)
 
     def jawab_cek_bangun(self):
-        st = self.store.status()
-        mesin.jawab_cek_bangun(st)
-        self.store.simpan_status(st)
+        with self.store.kunci():
+            st = self.store.status()
+            mesin.jawab_cek_bangun(st)
+            self.store.simpan_status(st)
 
     def jatah_darurat(self):
         return int(self.atur.get('jatah_darurat', KUOTA_DARURAT))
@@ -312,14 +310,16 @@ class Controller:
         return mesin.terlewat_belum_dilihat(self.store.status())
 
     def tandai_terlewat_dilihat(self):
-        st = self.store.status()
-        mesin.tandai_dilihat(st)
-        self.store.simpan_status(st)
+        with self.store.kunci():
+            st = self.store.status()
+            mesin.tandai_dilihat(st)
+            self.store.simpan_status(st)
 
     def agenda_selesai(self, key):
-        st = self.store.status()
-        st['agenda'] = [x for x in st.get('agenda', []) if x.get('k') != key]
-        self.store.simpan_status(st)
+        with self.store.kunci():
+            st = self.store.status()
+            st['agenda'] = [x for x in st.get('agenda', []) if x.get('k') != key]
+            self.store.simpan_status(st)
 
     # ---------- budaya (baca saja: tidak menyentuh dering/tantangan) ----------
     @staticmethod

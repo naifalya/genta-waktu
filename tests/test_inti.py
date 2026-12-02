@@ -238,3 +238,56 @@ def test_ikuti_gerakan_dihapus_dan_alarm_lama_diganti():
     from gentawaktu.core.models import Alarm
     assert 'dance' not in TANTANGAN_UMUM
     assert Alarm.from_dict({'id': 1, 'ch': 'dance'}).ch == 'shake'
+
+
+def _tambah_bersamaan(folder, pakai_kunci):
+    """Dua 'program' (Store sendiri-sendiri, seperti aplikasi & layanan) menambah angka yang sama 200x."""
+    import threading
+    import time as _t
+    from contextlib import nullcontext
+
+    from gentawaktu.core.storage import Store
+
+    def kerja():
+        s = Store(folder)
+        for _ in range(200):
+            with (s.kunci() if pakai_kunci else nullcontext()):
+                st = s.status()
+                _t.sleep(0.0005)                # beri kesempatan program lain menyela di tengah
+                st['n'] = st.get('n', 0) + 1
+                s.simpan_status(st)
+    t = [threading.Thread(target=kerja) for _ in range(2)]
+    for x in t:
+        x.start()
+    for x in t:
+        x.join()
+    return Store(folder).status()['n']
+
+
+def test_aplikasi_dan_layanan_tidak_saling_timpa(tmp_path):
+    """Audit #1/#2: tanpa kunci ada perubahan yang hilang; dengan kunci semua 400 tercatat."""
+    import sys
+    if sys.platform.startswith('win'):
+        return                                  # Windows: tanpa fcntl (hanya satu proses di desktop)
+    assert _tambah_bersamaan(str(tmp_path / 'tanpa'), False) < 400       # membuktikan masalahnya nyata
+    assert _tambah_bersamaan(str(tmp_path / 'dengan'), True) == 400
+
+
+def test_aplikasi_memuat_ulang_alarm_yang_diubah_layanan(tmp_path):
+    """Audit #4: layanan mematikan alarm sekali-pakai; aplikasi tidak boleh menghidupkannya lagi."""
+    from gentawaktu.core.controller import Controller
+    from gentawaktu.core.storage import Store
+    c = Controller(Store(str(tmp_path)))
+    c.alarms[0].on = True
+    c.simpan()
+    import time as _t
+    _t.sleep(0.01)
+    layanan = Store(str(tmp_path))              # program lain
+    with layanan.kunci():
+        d = layanan.muat()
+        d['alarms'][0]['on'] = False
+        layanan.simpan(d)
+    c.tick()
+    assert c.alarms[0].on is False
+    c.ubah_pengaturan(langit=False)             # simpan berikutnya dari aplikasi tidak menghidupkannya lagi
+    assert Store(str(tmp_path)).muat()['alarms'][0]['on'] is False
